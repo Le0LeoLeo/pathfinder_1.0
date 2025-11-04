@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">中國大學資料庫</string>
+    <string name="search_hint">搜尋大學名稱</string>
+    <string name="refresh_button">刷新</string>
+    <string name="refreshing">刷新中...</string>
+</resources>
+
+

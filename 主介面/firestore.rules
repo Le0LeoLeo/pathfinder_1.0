@@ -1,0 +1,155 @@
+rules_version = '2';
+
+/**
+ * Firebase Cloud Firestore 安全規則 (開發模式)
+ * 
+ * ⚠️ 警告：此規則僅用於開發/測試環境
+ * ⚠️ 生產環境請使用 docs/firestore.rules 中的完整規則
+ * 
+ * @author Youth Career Guide Team
+ * @since 2024-10-25
+ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================== 大學資料 (完全開放讀取) ====================
+    
+    /**
+     * 大學基本資訊
+     * - 所有人可讀（包括未認證用戶）
+     * - 所有人可寫（測試用，生產環境請限制）
+     */
+    match /universities/{universityId} {
+      allow read: if true;
+      allow write: if true;
+      
+      /**
+       * 學科資訊子集合
+       */
+      match /departments/{departmentId} {
+        allow read, write: if true;
+      }
+      
+      /**
+       * 入學要求子集合
+       */
+      match /admissions/{admissionId} {
+        allow read, write: if true;
+      }
+      
+      /**
+       * 校園設施子集合
+       */
+      match /facilities/{facilityId} {
+        allow read, write: if true;
+      }
+      
+      /**
+       * 大學新聞子集合
+       */
+      match /news/{newsId} {
+        allow read, write: if true;
+      }
+    }
+    
+    // ==================== 使用者資料 (開放模式) ====================
+    
+    /**
+     * 使用者基本資料
+     * - 所有人可讀寫（測試用）
+     */
+    match /users/{userId} {
+      allow read, write: if true;
+      
+      /**
+       * 使用者收藏子集合
+       */
+      match /favorites/{favoriteId} {
+        allow read, write: if true;
+      }
+      
+      /**
+       * 使用者搜尋歷史
+       */
+      match /searchHistory/{historyId} {
+        allow read, write: if true;
+      }
+      
+      /**
+       * 使用者瀏覽記錄
+       */
+      match /viewHistory/{historyId} {
+        allow read, write: if true;
+      }
+    }
+    
+    // ==================== 職涯評測資料 ====================
+    
+    /**
+     * 職涯評測結果
+     */
+    match /assessments/{assessmentId} {
+      allow read, write: if true;
+    }
+    
+    match /assessment_results/{resultId} {
+      allow read, write: if true;
+    }
+    
+    // ==================== 分析數據 ====================
+    
+    /**
+     * 使用分析數據
+     */
+    match /analytics/{document=**} {
+      allow read, write: if true;
+    }
+    
+    /**
+     * 系統日誌
+     */
+    match /_migration_logs/{logId} {
+      allow read, write: if true;
+    }
+    
+    match /_system_logs/{logId} {
+      allow read, write: if true;
+    }
+    
+    // ==================== 預設規則 ====================
+    
+    /**
+     * 預設允許所有操作（測試模式）
+     */
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
+/**
+ * 部署方式：
+ * 
+ * 1. 確保已安裝 Firebase CLI：
+ *    npm install -g firebase-tools
+ * 
+ * 2. 登入 Firebase：
+ *    firebase login
+ * 
+ * 3. 初始化專案（如果尚未初始化）：
+ *    firebase init firestore
+ * 
+ * 4. 部署規則：
+ *    firebase deploy --only firestore:rules
+ * 
+ * 5. 或直接在 Firebase Console 更新：
+ *    https://console.firebase.google.com/project/YOUR_PROJECT/firestore/rules
+ * 
+ * ⚠️ 重要提示：
+ * - 此規則允許任何人讀寫所有數據
+ * - 僅用於開發/測試環境
+ * - 部署到生產環境前請使用 docs/firestore.rules 中的完整規則
+ * - 定期檢查 Firebase Console 的使用量以防濫用
+ */
+

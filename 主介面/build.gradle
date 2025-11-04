@@ -1,0 +1,31 @@
+// 專案根目錄的 build.gradle
+// 定義所有模組共用的依賴和設定
+
+buildscript {
+    ext {
+        compose_version = '1.5.4'
+        kotlin_version = '1.9.20'
+        hilt_version = '2.48'
+        navigation_version = '2.7.4'
+        agp_version = '8.7.3'
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$agp_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "com.google.dagger:hilt-android-gradle-plugin:$hilt_version"
+        // Add the Google services Gradle plugin
+        classpath "com.google.gms:google-services:4.4.4"
+    }
+}
+
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+    id 'com.android.library' version '8.7.3' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.20' apply false
+    id 'com.google.dagger.hilt.android' version '2.48' apply false
+    id 'com.google.devtools.ksp' version '1.9.20-1.0.14' apply false
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_gradient">
+
+    <!-- 主要內容區域 -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+        
+        <LinearLayout 
+            android:orientation="vertical" 
+            android:padding="24dp" 
+            android:layout_width="match_parent" 
+            android:layout_height="wrap_content">
+
+            <!-- 標題區域 -->
+            <TextView
+                android:id="@+id/titleText"
+                android:text="🎤 模擬面試"
+                style="@style/TextAppearance.Material3.HeadlineMedium"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:gravity="center"
+                android:layout_marginBottom="24dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <!-- 對話區域卡片 -->
+            <LinearLayout
+                android:background="@drawable/card_interview_dialogue"
+                android:padding="20dp"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="300dp"
+                android:elevation="4dp"
+                android:outlineProvider="bounds">
+                
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- 對話內容顯示 -->
+                        <TextView
+                            android:id="@+id/dialogueText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="對話將在這裡顯示"
+                            style="@style/TextAppearance.Material3.BodyLarge"
+                            android:padding="16dp"
+                            android:lineSpacingExtra="6dp"
+                            android:textColor="#666666" />
+
+                    </LinearLayout>
+
+                </ScrollView>
+
+            </LinearLayout>
+
+            <!-- 情緒和狀態顯示卡片 -->
+            <LinearLayout
+                android:background="@drawable/card_interview_status"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:elevation="2dp"
+                android:outlineProvider="bounds">
+
+                <!-- 情緒顯示 -->
+                <TextView
+                    android:id="@+id/emotionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="情緒: 中性"
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:gravity="center"
+                    android:textColor="#6A1B9A"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 分隔線 -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E1BEE7"
+                    android:layout_marginVertical="8dp" />
+
+                <!-- 狀態顯示 -->
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="AI正在生成個性化問題..."
+                    style="@style/TextAppearance.Material3.BodyMedium"
+                    android:gravity="center"
+                    android:textColor="#666666" />
+
+            </LinearLayout>
+
+            <!-- 控制按鈕區域 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 開始/停止錄音按鈕 -->
+                <LinearLayout
+                    android:id="@+id/btnStartStop"
+                    android:background="@drawable/button_interview_primary"
+                    android:padding="20dp"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="4dp"
+                    android:outlineProvider="bounds">
+                    
+                    <ImageView
+                        android:id="@+id/btnStartStopIcon"
+                        android:src="@drawable/ic_play_circle"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="12dp"
+                        android:tint="#FFFFFF"/>
+                    
+                    <TextView
+                        android:id="@+id/btnStartStopText"
+                        android:text="開始錄音"
+                        style="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <!-- 暫停/繼續按鈕 -->
+                <LinearLayout
+                    android:id="@+id/btnPauseResume"
+                    android:background="@drawable/button_interview_secondary"
+                    android:padding="20dp"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="2dp"
+                    android:outlineProvider="bounds">
+                    
+                    <ImageView
+                        android:id="@+id/btnPauseResumeIcon"
+                        android:src="@drawable/ic_settings"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="12dp"
+                        android:tint="#666666"/>
+                    
+                    <TextView
+                        android:id="@+id/btnPauseResumeText"
+                        android:text="暫停"
+                        style="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="#333333"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <!-- 結束面試按鈕 -->
+                <LinearLayout
+                    android:id="@+id/btnEndInterview"
+                    android:background="@drawable/button_interview_danger"
+                    android:padding="20dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="2dp"
+                    android:outlineProvider="bounds">
+                    
+                    <ImageView
+                        android:src="@drawable/ic_history"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="12dp"
+                        android:tint="#FFFFFF"/>
+                    
+                    <TextView
+                        android:text="結束面試"
+                        style="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="sort_options">
+        <item>名稱 ↑</item>
+        <item>名稱 ↓</item>
+        <item>排名 ↑</item>
+        <item>排名 ↓</item>
+        <item>學費 ↑</item>
+        <item>學費 ↓</item>
+        <item>外部排名 ↑</item>
+        <item>外部排名 ↓</item>
+        <item>外部分數 ↓</item>
+    </string-array>
+    <string name="app_name">中國大學資料庫</string>
+    <string name="refresh_button">刷新</string>
+    <string name="refreshing">刷新中...</string>
+    <string name="search_hint">搜尋大學名稱</string>
+</resources>

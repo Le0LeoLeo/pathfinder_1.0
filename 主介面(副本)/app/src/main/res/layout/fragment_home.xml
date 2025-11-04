@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.youthcareerguide.app.ui.home.viewmodel.HomeViewModel" />
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/background_gradient">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:elevation="0dp">
+            
+            <!-- 設定按鈕 -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:elevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="end|center_vertical"
+                    android:paddingEnd="16dp"
+                    android:background="@android:color/transparent">
+                    <ImageButton
+                        android:id="@+id/btn_settings"
+                        android:src="@drawable/ic_settings"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="設定"
+                        android:padding="12dp"
+                        android:tint="@color/text_primary" />
+                </LinearLayout>
+            </com.google.android.material.appbar.MaterialToolbar>
+            
+            <com.google.android.material.appbar.CollapsingToolbarLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+                <LinearLayout 
+                    android:orientation="vertical" 
+                    android:padding="@dimen/spacing_medium" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent">
+                    <!-- 日期显示 - 基于 XML 设计规范 -->
+                    <TextView 
+                        android:id="@+id/textViewDate"
+                        android:text="9月26日 週五" 
+                        style="@style/TextAppearance.Material3.BodyMedium" 
+                        android:textColor="@color/text_tertiary" 
+                        android:layout_width="wrap_content" 
+                        android:layout_height="wrap_content"/>
+                    <!-- 用户名显示 -->
+                    <TextView 
+                        android:id="@+id/textViewWelcome"
+                        android:text="歡迎回來，李大！" 
+                        style="@style/TextAppearance.Material3.DisplaySmall" 
+                        android:textStyle="bold" 
+                        android:textColor="@color/text_primary" 
+                        android:layout_width="wrap_content" 
+                        android:layout_height="wrap_content"/>
+                    <!-- 问候语 -->
+                    <TextView 
+                        android:id="@+id/textViewSubtitle"
+                        android:text="準備好探索你的職涯道路了嗎？" 
+                        style="@style/TextAppearance.Material3.BodyLarge" 
+                        android:textColor="@color/text_secondary" 
+                        android:layout_marginTop="2dp" 
+                        android:layout_width="wrap_content" 
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <LinearLayout 
+                    android:orientation="vertical" 
+                    android:padding="@dimen/spacing_medium" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent">
+                    
+                    <!-- 錯誤訊息 -->
+                    <TextView 
+                        android:id="@+id/textViewError"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/glass_card_background"
+                        android:padding="@dimen/spacing_small"
+                        android:textColor="@color/error"
+                        android:visibility="gone"
+                        android:layout_marginBottom="@dimen/spacing_small"/>
+                    
+                    <!-- 激勵橫幅 -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/spacing_medium"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        android:backgroundTint="@color/primary">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/spacing_medium"
+                            android:gravity="center_vertical">
+                            
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="✨ 開始你的職涯規劃旅程"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"/>
+                            
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:src="@drawable/ic_arrow_forward"
+                                android:tint="@color/white"
+                                android:padding="8dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- 每日職涯小貼士 -->
+                    <LinearLayout
+                        android:id="@+id/dailyTipWidget"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/glass_card_background"
+                        android:padding="@dimen/spacing_small"
+                        android:layout_marginBottom="@dimen/spacing_small"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        
+                        <ImageView
+                            android:id="@+id/tipIcon"
+                            android:src="@drawable/ic_lightbulb"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="@dimen/spacing_small"/>
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            
+                            <TextView
+                                android:text="每日職涯小貼士"
+                                style="@style/TextAppearance.Material3.TitleMedium"
+                                android:textColor="@color/text_primary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                            
+                            <HorizontalScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:scrollbars="none"
+                                android:fadingEdge="horizontal"
+                                android:fadingEdgeLength="16dp">
+                                
+                                <TextView
+                                    android:id="@+id/dailyTipText"
+                                    android:text="面試時保持自信，展現你的學習能力和解決問題的思維。"
+                                    style="@style/TextAppearance.Material3.BodyMedium"
+                                    android:textColor="@color/text_secondary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:maxLines="3"
+                                    android:singleLine="false"/>
+                                    
+                            </HorizontalScrollView>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 快速功能標題 -->
+                    <TextView 
+                        android:text="@string/home_quick_features" 
+                        style="@style/TextAppearance.Material3.TitleLarge" 
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="@dimen/spacing_small" 
+                        android:layout_width="wrap_content" 
+                        android:layout_height="wrap_content"/>
+
+                    <!-- 快速功能 RecyclerView (基于 XML 设计规范) -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewQuickActions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/spacing_medium"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_quick_action"
+                        android:visibility="visible" />
+
+                    <!-- 原有的 GridLayout 快速功能（备份，已隐藏） -->
+                    <GridLayout 
+                        android:id="@+id/gridLayoutQuickActions"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content" 
+                        android:columnCount="2" 
+                        android:useDefaultMargins="true"
+                        android:visibility="gone">
+                        <LinearLayout 
+                            android:id="@+id/btn_interview_test" 
+                            android:background="@drawable/glass_card_background" 
+                            android:layout_columnWeight="1" 
+                            android:orientation="vertical" 
+                            android:padding="@dimen/spacing_medium" 
+                            android:gravity="center_vertical" 
+                            android:clickable="true" 
+                            android:focusable="true" 
+                            android:foreground="?android:attr/selectableItemBackground" 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content">
+                            <ImageView 
+                                android:src="@drawable/ic_scan_line" 
+                                android:layout_marginBottom="@dimen/spacing_small" 
+                                android:layout_width="@dimen/icon_size_large" 
+                                android:layout_height="@dimen/icon_size_large"/>
+                            <TextView 
+                                android:text="@string/home_interview_test" 
+                                style="@style/TextAppearance.Material3.TitleSmall" 
+                                android:layout_width="wrap_content" 
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                        <LinearLayout 
+                            android:id="@+id/btn_ai_assistant" 
+                            android:background="@drawable/glass_card_background" 
+                            android:layout_columnWeight="1" 
+                            android:orientation="vertical" 
+                            android:padding="@dimen/spacing_medium" 
+                            android:gravity="center_vertical" 
+                            android:clickable="true" 
+                            android:focusable="true" 
+                            android:foreground="?android:attr/selectableItemBackground" 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content">
+                            <ImageView 
+                                android:src="@drawable/ic_bot" 
+                                android:layout_marginBottom="@dimen/spacing_small" 
+                                android:layout_width="@dimen/icon_size_large" 
+                                android:layout_height="@dimen/icon_size_large"/>
+                            <TextView 
+                                android:text="@string/home_ai_assistant" 
+                                style="@style/TextAppearance.Material3.TitleSmall" 
+                                android:layout_width="wrap_content" 
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                        <LinearLayout 
+                            android:id="@+id/btn_university_data" 
+                            android:background="@drawable/glass_card_background" 
+                            android:layout_columnWeight="1" 
+                            android:orientation="vertical" 
+                            android:padding="@dimen/spacing_medium" 
+                            android:gravity="center_vertical" 
+                            android:clickable="true" 
+                            android:focusable="true" 
+                            android:foreground="?android:attr/selectableItemBackground" 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content">
+                            <ImageView 
+                                android:src="@drawable/ic_school" 
+                                android:layout_marginBottom="@dimen/spacing_small" 
+                                android:layout_width="@dimen/icon_size_large" 
+                                android:layout_height="@dimen/icon_size_large"/>
+                            <TextView 
+                                android:text="@string/home_university_data" 
+                                style="@style/TextAppearance.Material3.TitleSmall" 
+                                android:layout_width="wrap_content" 
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </GridLayout>
+
+
+                    <!-- 最新動態 -->
+                    <TextView 
+                        android:text="🔔 最新動態" 
+                        style="@style/TextAppearance.Material3.TitleLarge" 
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:layout_marginTop="@dimen/spacing_small" 
+                        android:layout_marginBottom="@dimen/spacing_medium" 
+                        android:layout_width="wrap_content" 
+                        android:layout_height="wrap_content"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewRecentActivity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/spacing_medium"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_recent_activity" />
+                    
+                    <!-- 快速統計 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:layout_marginBottom="@dimen/spacing_small"
+                        android:background="@android:color/transparent">
+                        
+                        <TextView 
+                            android:text="📊 學習統計" 
+                            style="@style/TextAppearance.Material3.TitleLarge" 
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="@dimen/spacing_medium" 
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"/>
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@android:color/transparent">
+                            
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="8dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                android:backgroundTint="@color/glass_card_background">
+                                
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:gravity="center"
+                                    android:padding="@dimen/spacing_medium">
+                                    
+                                    <TextView
+                                        android:text="🎯"
+                                        android:textSize="32sp"
+                                        android:layout_marginBottom="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:id="@+id/interviewCount"
+                                        android:text="0"
+                                        android:textSize="32sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/interview_color"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:text="面試次數"
+                                        android:textSize="12sp"
+                                        android:textColor="@color/text_secondary"
+                                        android:layout_marginTop="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                            
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                android:backgroundTint="@color/glass_card_background">
+                                
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:gravity="center"
+                                    android:padding="@dimen/spacing_medium">
+                                    
+                                    <TextView
+                                        android:text="⭐"
+                                        android:textSize="32sp"
+                                        android:layout_marginBottom="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:id="@+id/averageScore"
+                                        android:text="0"
+                                        android:textSize="32sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/ai_color"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:text="平均分數"
+                                        android:textSize="12sp"
+                                        android:textColor="@color/text_secondary"
+                                        android:layout_marginTop="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                            
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                android:backgroundTint="@color/glass_card_background">
+                                
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:gravity="center"
+                                    android:padding="@dimen/spacing_medium">
+                                    
+                                    <TextView
+                                        android:text="📅"
+                                        android:textSize="32sp"
+                                        android:layout_marginBottom="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:id="@+id/studyDays"
+                                        android:text="1"
+                                        android:textSize="32sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/resume_color"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                    
+                                    <TextView
+                                        android:text="使用天數"
+                                        android:textSize="12sp"
+                                        android:textColor="@color/text_secondary"
+                                        android:layout_marginTop="4dp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

@@ -1,0 +1,352 @@
+﻿Configuration on demand is an incubating feature.
+
+> Configure project :app
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+
+> Task :clean UP-TO-DATE
+> Task :feature:ai_assistant:clean
+> Task :feature:interview:clean
+> Task :core:navigation:clean
+> Task :core:navigation:preBuild UP-TO-DATE
+> Task :core:navigation:preDebugBuild UP-TO-DATE
+> Task :core:navigation:generateDebugResValues FROM-CACHE
+> Task :core:navigation:generateDebugResources FROM-CACHE
+> Task :core:common:clean
+> Task :core:common:preBuild UP-TO-DATE
+> Task :core:common:preDebugBuild UP-TO-DATE
+> Task :core:common:generateDebugResValues FROM-CACHE
+> Task :core:navigation:packageDebugResources FROM-CACHE
+> Task :feature:ai_assistant:preBuild UP-TO-DATE
+> Task :feature:ai_assistant:preDebugBuild UP-TO-DATE
+> Task :core:network:clean
+> Task :core:network:preBuild UP-TO-DATE
+> Task :core:network:preDebugBuild UP-TO-DATE
+> Task :feature:ai_assistant:generateDebugResValues FROM-CACHE
+> Task :core:common:generateDebugResources FROM-CACHE
+> Task :feature:ai_assistant:generateDebugResources FROM-CACHE
+> Task :core:network:generateDebugResValues FROM-CACHE
+> Task :core:ui:clean
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :core:network:generateDebugResources FROM-CACHE
+> Task :core:ui:generateDebugResValues FROM-CACHE
+> Task :core:common:packageDebugResources FROM-CACHE
+> Task :feature:interview:preBuild UP-TO-DATE
+> Task :feature:interview:preDebugBuild UP-TO-DATE
+> Task :feature:settings:clean
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :core:ui:generateDebugResources FROM-CACHE
+> Task :feature:settings:generateDebugResValues FROM-CACHE
+> Task :feature:interview:generateDebugResValues FROM-CACHE
+> Task :feature:ai_assistant:packageDebugResources FROM-CACHE
+> Task :feature:settings:generateDebugResources FROM-CACHE
+> Task :feature:interview:generateDebugResources FROM-CACHE
+> Task :feature:settings:packageDebugResources FROM-CACHE
+> Task :core:common:parseDebugLocalResources FROM-CACHE
+> Task :core:network:packageDebugResources FROM-CACHE
+> Task :core:navigation:parseDebugLocalResources FROM-CACHE
+> Task :feature:interview:packageDebugResources FROM-CACHE
+> Task :core:ui:packageDebugResources FROM-CACHE
+> Task :core:network:parseDebugLocalResources FROM-CACHE
+> Task :core:common:generateDebugRFile FROM-CACHE
+> Task :core:navigation:generateDebugRFile FROM-CACHE
+> Task :feature:home:clean
+> Task :feature:home:preBuild UP-TO-DATE
+> Task :feature:home:preDebugBuild UP-TO-DATE
+> Task :core:network:generateDebugRFile FROM-CACHE
+> Task :feature:auth:clean
+> Task :feature:auth:preBuild UP-TO-DATE
+> Task :feature:auth:preDebugBuild UP-TO-DATE
+> Task :feature:home:generateDebugResValues FROM-CACHE
+> Task :feature:auth:generateDebugResValues FROM-CACHE
+> Task :feature:home:generateDebugResources FROM-CACHE
+> Task :feature:auth:generateDebugResources FROM-CACHE
+> Task :feature:home:packageDebugResources FROM-CACHE
+> Task :feature:auth:packageDebugResources FROM-CACHE
+> Task :core:common:writeDebugAarMetadata
+> Task :core:navigation:writeDebugAarMetadata
+> Task :core:network:writeDebugAarMetadata
+> Task :core:common:extractDeepLinksDebug FROM-CACHE
+> Task :core:common:processDebugManifest FROM-CACHE
+> Task :core:navigation:extractDeepLinksDebug FROM-CACHE
+> Task :core:ui:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:interview:dataBindingMergeDependencyArtifactsDebug
+> Task :core:ui:parseDebugLocalResources FROM-CACHE
+> Task :core:navigation:processDebugManifest FROM-CACHE
+> Task :core:network:extractDeepLinksDebug FROM-CACHE
+> Task :feature:ai_assistant:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:home:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:settings:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:interview:parseDebugLocalResources FROM-CACHE
+> Task :feature:auth:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:assessment:clean
+> Task :feature:assessment:preBuild UP-TO-DATE
+> Task :feature:assessment:preDebugBuild UP-TO-DATE
+> Task :feature:home:parseDebugLocalResources FROM-CACHE
+> Task :core:ui:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :feature:auth:parseDebugLocalResources FROM-CACHE
+> Task :feature:settings:parseDebugLocalResources FROM-CACHE
+> Task :feature:assessment:generateDebugResValues FROM-CACHE
+> Task :feature:ai_assistant:parseDebugLocalResources FROM-CACHE
+> Task :core:ui:generateDebugRFile FROM-CACHE
+> Task :feature:home:generateDebugRFile FROM-CACHE
+> Task :feature:auth:generateDebugRFile FROM-CACHE
+> Task :feature:interview:generateDebugRFile FROM-CACHE
+> Task :feature:settings:generateDebugRFile FROM-CACHE
+> Task :core:ui:writeDebugAarMetadata
+> Task :feature:auth:writeDebugAarMetadata
+> Task :feature:interview:writeDebugAarMetadata
+> Task :feature:settings:writeDebugAarMetadata
+> Task :core:ui:extractDeepLinksDebug FROM-CACHE
+> Task :core:network:processDebugManifest FROM-CACHE
+> Task :feature:auth:extractDeepLinksDebug FROM-CACHE
+> Task :feature:assessment:generateDebugResources FROM-CACHE
+> Task :feature:settings:extractDeepLinksDebug FROM-CACHE
+> Task :feature:interview:extractDeepLinksDebug FROM-CACHE
+> Task :feature:home:writeDebugAarMetadata
+> Task :core:common:compileDebugLibraryResources FROM-CACHE
+> Task :feature:home:extractDeepLinksDebug FROM-CACHE
+> Task :feature:ai_assistant:generateDebugRFile FROM-CACHE
+> Task :core:ui:processDebugManifest FROM-CACHE
+> Task :feature:ai_assistant:writeDebugAarMetadata
+> Task :core:navigation:compileDebugLibraryResources FROM-CACHE
+> Task :feature:ai_assistant:extractDeepLinksDebug FROM-CACHE
+> Task :feature:auth:processDebugManifest FROM-CACHE
+> Task :feature:settings:processDebugManifest FROM-CACHE
+> Task :feature:auth:compileDebugLibraryResources FROM-CACHE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors
+> Task :core:ui:compileDebugLibraryResources FROM-CACHE
+> Task :core:navigation:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:settings:compileDebugLibraryResources FROM-CACHE
+> Task :core:ui:checkKotlinGradlePluginConfigurationErrors
+> Task :core:network:compileDebugLibraryResources FROM-CACHE
+> Task :core:network:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:interview:processDebugManifest FROM-CACHE
+> Task :core:ui:javaPreCompileDebug FROM-CACHE
+> Task :feature:home:processDebugManifest FROM-CACHE
+> Task :core:navigation:javaPreCompileDebug FROM-CACHE
+> Task :feature:assessment:packageDebugResources FROM-CACHE
+> Task :feature:auth:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:settings:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:interview:compileDebugLibraryResources FROM-CACHE
+> Task :feature:ai_assistant:processDebugManifest FROM-CACHE
+> Task :feature:interview:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:home:compileDebugLibraryResources FROM-CACHE
+> Task :feature:home:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:settings:javaPreCompileDebug FROM-CACHE
+> Task :feature:ai_assistant:compileDebugLibraryResources FROM-CACHE
+> Task :feature:home:javaPreCompileDebug FROM-CACHE
+> Task :feature:interview:javaPreCompileDebug FROM-CACHE
+> Task :feature:ai_assistant:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:auth:javaPreCompileDebug FROM-CACHE
+> Task :feature:assessment:parseDebugLocalResources FROM-CACHE
+> Task :feature:ai_assistant:javaPreCompileDebug FROM-CACHE
+> Task :feature:assessment:generateDebugRFile FROM-CACHE
+> Task :feature:assessment:extractDeepLinksDebug FROM-CACHE
+> Task :feature:assessment:writeDebugAarMetadata
+> Task :feature:assessment:processDebugManifest FROM-CACHE
+> Task :feature:assessment:compileDebugLibraryResources FROM-CACHE
+> Task :feature:assessment:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:assessment:javaPreCompileDebug FROM-CACHE
+> Task :feature:university:clean
+> Task :feature:university:preBuild UP-TO-DATE
+> Task :feature:university:preDebugBuild UP-TO-DATE
+> Task :feature:university:generateDebugResValues FROM-CACHE
+> Task :feature:university:generateDebugResources FROM-CACHE
+> Task :feature:university:packageDebugResources FROM-CACHE
+> Task :core:common:compileDebugKotlin FROM-CACHE
+> Task :core:common:javaPreCompileDebug FROM-CACHE
+> Task :core:common:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:network:kspDebugKotlin FROM-CACHE
+> Task :core:data:clean
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :feature:university:dataBindingMergeDependencyArtifactsDebug
+> Task :core:data:generateDebugResValues FROM-CACHE
+> Task :feature:university:parseDebugLocalResources FROM-CACHE
+> Task :core:data:generateDebugResources FROM-CACHE
+> Task :feature:university:generateDebugRFile FROM-CACHE
+> Task :feature:university:writeDebugAarMetadata
+> Task :feature:university:extractDeepLinksDebug FROM-CACHE
+> Task :core:data:packageDebugResources FROM-CACHE
+> Task :feature:university:processDebugManifest FROM-CACHE
+> Task :core:common:bundleLibRuntimeToJarDebug
+> Task :core:data:parseDebugLocalResources FROM-CACHE
+> Task :core:network:compileDebugKotlin FROM-CACHE
+> Task :feature:university:compileDebugLibraryResources FROM-CACHE
+> Task :feature:university:checkKotlinGradlePluginConfigurationErrors
+> Task :core:common:bundleLibCompileToJarDebug
+> Task :core:network:javaPreCompileDebug FROM-CACHE
+> Task :core:data:generateDebugRFile FROM-CACHE
+> Task :core:network:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:university:javaPreCompileDebug FROM-CACHE
+> Task :core:data:writeDebugAarMetadata
+> Task :core:data:extractDeepLinksDebug FROM-CACHE
+> Task :core:data:processDebugManifest FROM-CACHE
+> Task :core:data:compileDebugLibraryResources FROM-CACHE
+> Task :feature:university:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:settings:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :feature:auth:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :feature:ai_assistant:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :core:data:javaPreCompileDebug FROM-CACHE
+> Task :feature:home:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :feature:interview:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :core:network:bundleLibCompileToJarDebug
+> Task :core:network:bundleLibRuntimeToJarDebug
+> Task :core:ui:compileDebugKotlin FROM-CACHE
+> Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:navigation:compileDebugKotlin FROM-CACHE
+> Task :core:navigation:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:navigation:bundleLibRuntimeToJarDebug
+> Task :core:navigation:bundleLibCompileToJarDebug
+> Task :feature:resume:clean
+> Task :feature:resume:preBuild UP-TO-DATE
+> Task :feature:resume:preDebugBuild UP-TO-DATE
+> Task :feature:resume:generateDebugResValues FROM-CACHE
+> Task :core:data:kspDebugKotlin FROM-CACHE
+> Task :core:ui:bundleLibRuntimeToJarDebug
+> Task :feature:resume:generateDebugResources
+> Task :core:ui:bundleLibCompileToJarDebug
+> Task :core:data:compileDebugKotlin FROM-CACHE
+> Task :feature:resume:packageDebugResources
+> Task :core:data:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:resume:dataBindingMergeDependencyArtifactsDebug
+> Task :feature:resume:extractDeepLinksDebug FROM-CACHE
+> Task :feature:resume:processDebugManifest FROM-CACHE
+> Task :feature:resume:parseDebugLocalResources
+> Task :feature:resume:writeDebugAarMetadata
+> Task :feature:resume:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :feature:resume:compileDebugLibraryResources
+> Task :feature:resume:generateDebugRFile FROM-CACHE
+> Task :feature:resume:checkKotlinGradlePluginConfigurationErrors
+> Task :feature:resume:javaPreCompileDebug FROM-CACHE
+> Task :core:data:bundleLibRuntimeToJarDebug
+> Task :core:data:bundleLibCompileToJarDebug
+> Task :feature:ai_assistant:compileDebugKotlin NO-SOURCE
+> Task :feature:ai_assistant:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:interview:compileDebugKotlin NO-SOURCE
+> Task :feature:interview:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:ai_assistant:bundleLibCompileToJarDebug
+> Task :feature:interview:bundleLibCompileToJarDebug
+> Task :feature:university:kspDebugKotlin FROM-CACHE
+> Task :feature:home:compileDebugKotlin FROM-CACHE
+> Task :feature:home:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:assessment:kspDebugKotlin FROM-CACHE
+> Task :feature:auth:compileDebugKotlin FROM-CACHE
+> Task :feature:auth:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:settings:compileDebugKotlin FROM-CACHE
+> Task :feature:settings:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:resume:kspDebugKotlin FROM-CACHE
+> Task :feature:assessment:compileDebugKotlin FROM-CACHE
+> Task :feature:assessment:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:university:compileDebugKotlin FROM-CACHE
+> Task :feature:home:bundleLibCompileToJarDebug
+> Task :feature:university:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:auth:bundleLibCompileToJarDebug
+> Task :feature:university:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:resume:compileDebugKotlin FROM-CACHE
+> Task :app:clean
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :feature:university:bundleLibCompileToJarDebug
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResources FROM-CACHE
+> Task :app:processDebugGoogleServices FROM-CACHE
+> Task :feature:resume:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :feature:resume:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:assessment:transformDebugClassesWithAsm
+> Task :feature:assessment:bundleLibCompileToJarDebug
+> Task :app:packageDebugResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :app:dataBindingTriggerDebug
+> Task :app:generateDebugBuildConfig FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :feature:resume:bundleLibCompileToJarDebug
+> Task :app:processDebugResources FROM-CACHE
+> Task :app:kspDebugKotlin FROM-CACHE
+> Task :app:compileDebugKotlin
+.\gradlew : e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/ap
+p/ui/resume/ResumeActivity.kt:207:9 Unresolved reference: Toast
+位於 線路:1 字元:1
++ .\gradlew clean :app:compileDebugKotlin 2>&1 | Out-File -FilePath "bu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (e: file:///D:/A...eference: Toast 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeActivity.kt:210:13 Unresolved reference: Toast
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:136:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:137:25 Cannot find a parameter with this name: dateObtained
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:149:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:150:25 Cannot find a parameter with this name: dateObtained
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:162:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:163:25 Cannot find a parameter with this name: dateObtained
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:176:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:177:25 Cannot find a parameter with this name: dateReceived
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:189:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:190:25 Cannot find a parameter with this name: dateReceived
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:203:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:204:25 Cannot find a parameter with this name: startDateObj
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:216:37 Type mismatch: inferred type is String but Date was e
+xpected
+e: file:///D:/APP_CPA/主介面/app/src/main/java/com/youthcareerguide/app/ui/resume/
+ResumeViewModel.kt:217:25 Cannot find a parameter with this name: startDateObj
+
+> Task :app:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.Gradle
+CompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 56s
+235 actionable tasks: 78 executed, 156 from cache, 1 up-to-date

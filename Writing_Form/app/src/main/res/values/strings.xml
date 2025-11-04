@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">智能履历生成器</string>
+    <string name="welcome_title">欢迎使用智能履历生成器</string>
+    <string name="welcome_subtitle">让AI帮你打造完美履历</string>
+    <string name="upload_file">上传文件</string>
+    <string name="select_template">选择模板</string>
+    <string name="generate_resume">生成履历</string>
+    <string name="manual_input">手动输入</string>
+    <string name="ai_chat">AI助手</string>
+    <string name="my_resumes">我的履历</string>
+    <string name="settings">设置</string>
+    <string name="processing">处理中...</string>
+    <string name="error_network">网络连接失败，请检查网络设置</string>
+    <string name="error_file_read">无法读取文件</string>
+    <string name="success_uploaded">文件上传成功</string>
+    <string name="success_generated">履历生成成功</string>
+</resources>
+

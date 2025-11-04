@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <!-- 按下時的漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#994CAF50"
+                android:centerColor="#664CAF50"
+                android:endColor="#334CAF50" />
+            <corners android:radius="16dp" />
+            <stroke
+                android:width="2dp"
+                android:color="#664CAF50" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <!-- 聚焦時的漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#804CAF50"
+                android:centerColor="#4D4CAF50"
+                android:endColor="#1A4CAF50" />
+            <corners android:radius="16dp" />
+            <stroke
+                android:width="2dp"
+                android:color="#4D4CAF50" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <!-- 正常狀態的漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#664CAF50"
+                android:centerColor="#334CAF50"
+                android:endColor="#1A4CAF50" />
+            <corners android:radius="16dp" />
+            <stroke
+                android:width="2dp"
+                android:color="#334CAF50" />
+        </shape>
+    </item>
+</selector>

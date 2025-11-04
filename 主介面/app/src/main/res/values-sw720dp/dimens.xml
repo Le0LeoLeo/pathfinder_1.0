@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 大平板電腦適配尺寸 -->
+    <dimen name="spacing_tiny">8dp</dimen>
+    <dimen name="spacing_small">16dp</dimen>
+    <dimen name="spacing_medium">32dp</dimen>
+    <dimen name="spacing_large">48dp</dimen>
+    <dimen name="spacing_xlarge">64dp</dimen>
+    
+    <!-- 大平板文字大小 -->
+    <dimen name="text_size_small">16sp</dimen>
+    <dimen name="text_size_medium">18sp</dimen>
+    <dimen name="text_size_large">22sp</dimen>
+    <dimen name="text_size_xlarge">26sp</dimen>
+    <dimen name="text_size_xxlarge">32sp</dimen>
+    
+    <!-- 大平板圖標大小 -->
+    <dimen name="icon_size_small">24dp</dimen>
+    <dimen name="icon_size_medium">32dp</dimen>
+    <dimen name="icon_size_large">40dp</dimen>
+    <dimen name="icon_size_xlarge">56dp</dimen>
+    
+    <!-- 大平板卡片尺寸 -->
+    <dimen name="card_corner_radius">20dp</dimen>
+    <dimen name="card_elevation">8dp</dimen>
+    <dimen name="card_padding">32dp</dimen>
+    
+    <!-- 大平板按鈕尺寸 -->
+    <dimen name="button_height">64dp</dimen>
+    <dimen name="button_height_large">72dp</dimen>
+    <dimen name="button_corner_radius">16dp</dimen>
+    
+    <!-- 大平板輸入框尺寸 -->
+    <dimen name="input_field_height">72dp</dimen>
+    <dimen name="input_field_corner_radius">16dp</dimen>
+    
+    <!-- 大平板列表項目尺寸 -->
+    <dimen name="list_item_height">88dp</dimen>
+    <dimen name="list_item_padding">32dp</dimen>
+    
+    <!-- 大平板底部導航尺寸 -->
+    <dimen name="bottom_nav_height">72dp</dimen>
+    <dimen name="bottom_nav_icon_size">32dp</dimen>
+    
+    <!-- 大平板工具欄尺寸 -->
+    <dimen name="toolbar_height">72dp</dimen>
+    <dimen name="toolbar_padding">32dp</dimen>
+    
+    <!-- 大平板快速功能卡片尺寸 -->
+    <dimen name="quick_action_card_width">240dp</dimen>
+    <dimen name="quick_action_card_height">140dp</dimen>
+</resources>

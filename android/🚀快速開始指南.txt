@@ -1,0 +1,193 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     澳門升學AI諮詢系統 - Android APP 快速開始指南            ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📍 項目位置：D:\Cursor\android\
+
+═══════════════════════════════════════════════════════════════
+
+🚀 三步驟啟動
+
+【步驟 1】在 Android Studio 中打開項目
+   1. 啟動 Android Studio
+   2. File → Open → 選擇 D:\Cursor\android
+   3. 等待 Gradle 同步完成
+
+【步驟 2】啟動 Python 後端（新命令行窗口）
+   cd D:\Cursor\android\backend
+   pip install -r requirements.txt
+   echo "DEEPSEEK_API_KEY=你的密鑰" > .env
+   python web_app.py
+   
+   ✅ 看到 "Running on http://0.0.0.0:5000" 表示成功
+
+【步驟 3】運行 Android APP
+   1. 在 Android Studio 中點擊 Run (綠色播放按鈕)
+   2. 選擇模擬器或真機
+   3. 等待 APP 安裝並啟動
+
+═══════════════════════════════════════════════════════════════
+
+🔑 DEEPSEEK API 密鑰獲取
+
+1. 訪問：https://platform.deepseek.com/
+2. 註冊並登入
+3. 點擊 "API Keys"
+4. 創建新密鑰
+5. 複製密鑰（格式：sk-xxxxxxxxxx）
+6. 配置到 backend\.env 文件
+
+詳細說明：DEEPSEEK_API配置指南.md
+
+═══════════════════════════════════════════════════════════════
+
+📱 Android 端配置
+
+文件：app\src\main\java\com\macau\education\api\ApiConfig.kt
+
+模擬器測試：
+   const val BASE_URL = "http://10.0.2.2:5000"
+
+真機測試（查看電腦 IP：ipconfig）：
+   const val BASE_URL = "http://192.168.x.xxx:5000"
+
+雲端部署後：
+   const val BASE_URL = "https://your-domain.com"
+
+═══════════════════════════════════════════════════════════════
+
+🧪 測試後端是否運行
+
+瀏覽器訪問：http://localhost:5000/health
+
+命令行測試：
+   curl http://localhost:5000/health
+
+預期回應：
+   {"status":"healthy","qa_system":true,"timestamp":"..."}
+
+═══════════════════════════════════════════════════════════════
+
+📦 導出 APK
+
+Debug 版本（測試用）：
+   cd D:\Cursor\android
+   .\gradlew assembleDebug
+   
+   輸出：app\build\outputs\apk\debug\app-debug.apk
+
+Release 版本（發布用）：
+   .\gradlew assembleRelease
+   
+   輸出：app\build\outputs\apk\release\app-release.apk
+   （需要先配置簽名）
+
+═══════════════════════════════════════════════════════════════
+
+🐛 常見問題速查
+
+【問題】Android APP 無法連接後端
+【解決】
+   1. 確認後端正在運行
+   2. 檢查 ApiConfig.BASE_URL
+   3. 模擬器必須用 10.0.2.2 而不是 localhost
+   4. 真機確保與電腦在同一 WiFi
+
+【問題】後端啟動失敗
+【解決】
+   1. pip install -r requirements.txt
+   2. 檢查 .env 或 config.json 中的 API 密鑰
+   3. 確認端口 5000 未被占用
+
+【問題】Gradle 同步失敗
+【解決】
+   1. File → Invalidate Caches / Restart
+   2. 刪除 .gradle 和 build 文件夾
+   3. 重新同步
+
+【問題】DEEPSEEK API 調用失敗
+【解決】
+   1. 檢查 API 密鑰格式（sk-xxx）
+   2. 確認 API 額度充足
+   3. 查看後端日誌：backend\logs\macau_education_qa.log
+
+═══════════════════════════════════════════════════════════════
+
+📚 完整文檔
+
+📱 Android項目結構總覽.md       - 完整項目結構
+   澳門升學AI_Android項目說明.md - 詳細開發指南
+   後端啟動指南.md                - 後端啟動教程
+   
+✅ 項目完成總結.md               - 功能和實現總結
+   README.md                      - 項目概覽
+   使用指南.md                    - 使用教程
+   
+🔑 DEEPSEEK_API配置指南.md       - API 配置詳解
+   系統工作流程說明.md            - 技術流程說明
+   項目總結.md                    - 完整功能列表
+
+═══════════════════════════════════════════════════════════════
+
+📂 關鍵目錄
+
+Android 源碼：    app\src\main\java\com\macau\education\
+API 配置文件：    app\src\main\java\com\macau\education\api\
+Python 後端：     backend\
+升學數據庫：      backend\澳門升學數據庫.json
+後端配置：        backend\config.json
+
+═══════════════════════════════════════════════════════════════
+
+🎯 下一步
+
+□ 在 Android Studio 打開項目
+□ 啟動 Python 後端
+□ 配置 DEEPSEEK API 密鑰  
+□ 運行 APP 測試
+□ 自定義 UI 設計
+□ 添加新功能
+□ 測試和優化
+□ 導出 APK
+
+═══════════════════════════════════════════════════════════════
+
+🎓 系統功能
+
+✅ DEEPSEEK AI 驅動的智能對話
+✅ 結合澳門升學數據庫的精準推薦
+✅ 五大類互動提示詞（探索、個性化、澄清、反思、決策）
+✅ 自動生成引導性問題
+✅ 動態更新用戶檔案
+✅ 個性化院校和專業推薦
+✅ 2025年最新澳門升學數據
+
+═══════════════════════════════════════════════════════════════
+
+💡 重要提示
+
+⚠️ 確保 Python 後端先啟動再運行 Android APP
+⚠️ DEEPSEEK API 密鑰必須配置才能正常工作
+⚠️ 模擬器使用 10.0.2.2，真機使用電腦 IP
+⚠️ 防火牆可能需要允許端口 5000
+
+═══════════════════════════════════════════════════════════════
+
+🎉 項目完成！所有文件已整理到 D:\Cursor\android\
+
+現在可以開始開發了！
+
+如有問題，請參考完整文檔或查看日誌文件進行調試。
+
+*整理完成日期：2025年10月2日*
+
+
+
+
+
+
+
+
+
+
+

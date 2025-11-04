@@ -1,0 +1,592 @@
+[
+  {
+    "id": "simple",
+    "name": "簡約風格",
+    "description": "簡潔明瞭的設計，適合初入職場",
+    "category": "簡約",
+    "previewImage": "template_simple_preview.png",
+    "layout": {
+      "orientation": "vertical",
+      "sections": [
+        {
+          "id": "header",
+          "type": "header",
+          "title": "個人信息",
+          "fields": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": "姓名",
+              "required": true,
+              "style": {
+                "fontSize": 24,
+                "fontWeight": "bold",
+                "color": "#2C3E50"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "contact",
+              "fields": [
+                {
+                  "id": "email",
+                  "type": "email",
+                  "label": "郵箱",
+                  "required": true
+                },
+                {
+                  "id": "phone",
+                  "type": "phone",
+                  "label": "電話",
+                  "required": true
+                },
+                {
+                  "id": "address",
+                  "type": "text",
+                  "label": "地址",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "section",
+          "title": "個人簡介",
+          "fields": [
+            {
+              "id": "summary",
+              "type": "textarea",
+              "label": "簡介",
+              "required": false,
+              "placeholder": "簡要介紹您的專業背景和職業目標"
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "section",
+          "title": "教育背景",
+          "fields": [
+            {
+              "id": "education",
+              "type": "list",
+              "itemType": "education",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "experience",
+          "type": "section",
+          "title": "工作經驗",
+          "fields": [
+            {
+              "id": "workExperience",
+              "type": "list",
+              "itemType": "workExperience",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "skills",
+          "type": "section",
+          "title": "技能專長",
+          "fields": [
+            {
+              "id": "skills",
+              "type": "tags",
+              "label": "技能",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    "colors": {
+      "primary": "#3498DB",
+      "secondary": "#2C3E50",
+      "accent": "#E74C3C",
+      "background": "#FFFFFF",
+      "text": "#2C3E50",
+      "textSecondary": "#7F8C8D"
+    },
+    "fonts": {
+      "primary": "Roboto",
+      "secondary": "Roboto",
+      "sizes": {
+        "title": 24,
+        "subtitle": 18,
+        "body": 14,
+        "caption": 12
+      }
+    }
+  },
+  {
+    "id": "professional",
+    "name": "專業風格",
+    "description": "商務專業的設計，適合中高級職位",
+    "category": "專業",
+    "previewImage": "template_professional_preview.png",
+    "layout": {
+      "orientation": "vertical",
+      "sections": [
+        {
+          "id": "header",
+          "type": "header",
+          "title": "個人信息",
+          "fields": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": "姓名",
+              "required": true,
+              "style": {
+                "fontSize": 28,
+                "fontWeight": "bold",
+                "color": "#1A252F"
+              }
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "label": "職位",
+              "required": false,
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "medium",
+                "color": "#34495E"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "contact",
+              "fields": [
+                {
+                  "id": "email",
+                  "type": "email",
+                  "label": "郵箱",
+                  "required": true
+                },
+                {
+                  "id": "phone",
+                  "type": "phone",
+                  "label": "電話",
+                  "required": true
+                },
+                {
+                  "id": "linkedin",
+                  "type": "url",
+                  "label": "LinkedIn",
+                  "required": false
+                },
+                {
+                  "id": "website",
+                  "type": "url",
+                  "label": "個人網站",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "section",
+          "title": "職業概述",
+          "fields": [
+            {
+              "id": "summary",
+              "type": "textarea",
+              "label": "概述",
+              "required": false,
+              "placeholder": "描述您的專業背景、核心競爭力和職業目標"
+            }
+          ]
+        },
+        {
+          "id": "experience",
+          "type": "section",
+          "title": "工作經驗",
+          "fields": [
+            {
+              "id": "workExperience",
+              "type": "list",
+              "itemType": "workExperience",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "section",
+          "title": "教育背景",
+          "fields": [
+            {
+              "id": "education",
+              "type": "list",
+              "itemType": "education",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "skills",
+          "type": "section",
+          "title": "核心技能",
+          "fields": [
+            {
+              "id": "skills",
+              "type": "tags",
+              "label": "技能",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "achievements",
+          "type": "section",
+          "title": "主要成就",
+          "fields": [
+            {
+              "id": "achievements",
+              "type": "list",
+              "itemType": "achievement",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    "colors": {
+      "primary": "#1A252F",
+      "secondary": "#34495E",
+      "accent": "#E67E22",
+      "background": "#FFFFFF",
+      "text": "#1A252F",
+      "textSecondary": "#7F8C8D"
+    },
+    "fonts": {
+      "primary": "Roboto",
+      "secondary": "Roboto",
+      "sizes": {
+        "title": 28,
+        "subtitle": 20,
+        "body": 14,
+        "caption": 12
+      }
+    }
+  },
+  {
+    "id": "creative",
+    "name": "創意風格",
+    "description": "富有創意的設計，適合設計和創意行業",
+    "category": "創意",
+    "previewImage": "template_creative_preview.png",
+    "layout": {
+      "orientation": "vertical",
+      "sections": [
+        {
+          "id": "header",
+          "type": "header",
+          "title": "個人信息",
+          "fields": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": "姓名",
+              "required": true,
+              "style": {
+                "fontSize": 26,
+                "fontWeight": "bold",
+                "color": "#8E44AD"
+              }
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "label": "職位",
+              "required": false,
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "medium",
+                "color": "#9B59B6"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "contact",
+              "fields": [
+                {
+                  "id": "email",
+                  "type": "email",
+                  "label": "郵箱",
+                  "required": true
+                },
+                {
+                  "id": "phone",
+                  "type": "phone",
+                  "label": "電話",
+                  "required": true
+                },
+                {
+                  "id": "portfolio",
+                  "type": "url",
+                  "label": "作品集",
+                  "required": false
+                },
+                {
+                  "id": "behance",
+                  "type": "url",
+                  "label": "Behance",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "section",
+          "title": "創意理念",
+          "fields": [
+            {
+              "id": "summary",
+              "type": "textarea",
+              "label": "理念",
+              "required": false,
+              "placeholder": "分享您的創意理念和設計哲學"
+            }
+          ]
+        },
+        {
+          "id": "portfolio",
+          "type": "section",
+          "title": "作品展示",
+          "fields": [
+            {
+              "id": "portfolio",
+              "type": "list",
+              "itemType": "portfolio",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "experience",
+          "type": "section",
+          "title": "工作經驗",
+          "fields": [
+            {
+              "id": "workExperience",
+              "type": "list",
+              "itemType": "workExperience",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "skills",
+          "type": "section",
+          "title": "技能工具",
+          "fields": [
+            {
+              "id": "skills",
+              "type": "tags",
+              "label": "技能",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "section",
+          "title": "教育背景",
+          "fields": [
+            {
+              "id": "education",
+              "type": "list",
+              "itemType": "education",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    "colors": {
+      "primary": "#8E44AD",
+      "secondary": "#9B59B6",
+      "accent": "#E74C3C",
+      "background": "#FFFFFF",
+      "text": "#2C3E50",
+      "textSecondary": "#7F8C8D"
+    },
+    "fonts": {
+      "primary": "Roboto",
+      "secondary": "Roboto",
+      "sizes": {
+        "title": 26,
+        "subtitle": 18,
+        "body": 14,
+        "caption": 12
+      }
+    }
+  },
+  {
+    "id": "modern",
+    "name": "現代風格",
+    "description": "現代簡約的設計，適合科技和互聯網行業",
+    "category": "現代",
+    "previewImage": "template_modern_preview.png",
+    "layout": {
+      "orientation": "vertical",
+      "sections": [
+        {
+          "id": "header",
+          "type": "header",
+          "title": "個人信息",
+          "fields": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": "姓名",
+              "required": true,
+              "style": {
+                "fontSize": 30,
+                "fontWeight": "bold",
+                "color": "#2C3E50"
+              }
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "label": "職位",
+              "required": false,
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "medium",
+                "color": "#3498DB"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "contact",
+              "fields": [
+                {
+                  "id": "email",
+                  "type": "email",
+                  "label": "郵箱",
+                  "required": true
+                },
+                {
+                  "id": "phone",
+                  "type": "phone",
+                  "label": "電話",
+                  "required": true
+                },
+                {
+                  "id": "github",
+                  "type": "url",
+                  "label": "GitHub",
+                  "required": false
+                },
+                {
+                  "id": "linkedin",
+                  "type": "url",
+                  "label": "LinkedIn",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "section",
+          "title": "專業概述",
+          "fields": [
+            {
+              "id": "summary",
+              "type": "textarea",
+              "label": "概述",
+              "required": false,
+              "placeholder": "簡潔地描述您的專業背景和技術專長"
+            }
+          ]
+        },
+        {
+          "id": "experience",
+          "type": "section",
+          "title": "工作經驗",
+          "fields": [
+            {
+              "id": "workExperience",
+              "type": "list",
+              "itemType": "workExperience",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "projects",
+          "type": "section",
+          "title": "項目經驗",
+          "fields": [
+            {
+              "id": "projects",
+              "type": "list",
+              "itemType": "project",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "skills",
+          "type": "section",
+          "title": "技術技能",
+          "fields": [
+            {
+              "id": "skills",
+              "type": "tags",
+              "label": "技能",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "section",
+          "title": "教育背景",
+          "fields": [
+            {
+              "id": "education",
+              "type": "list",
+              "itemType": "education",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    "colors": {
+      "primary": "#2C3E50",
+      "secondary": "#3498DB",
+      "accent": "#E74C3C",
+      "background": "#FFFFFF",
+      "text": "#2C3E50",
+      "textSecondary": "#7F8C8D"
+    },
+    "fonts": {
+      "primary": "Roboto",
+      "secondary": "Roboto",
+      "sizes": {
+        "title": 30,
+        "subtitle": 20,
+        "body": 14,
+        "caption": 12
+      }
+    }
+  }
+]

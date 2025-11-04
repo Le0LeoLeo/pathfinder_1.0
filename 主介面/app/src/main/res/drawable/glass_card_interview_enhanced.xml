@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    
+    <!-- 增強半透明背景漸變 -->
+    <gradient
+        android:type="radial"
+        android:gradientRadius="300dp"
+        android:centerX="0.5"
+        android:centerY="0.5"
+        android:startColor="@color/glass_light_80"
+        android:centerColor="@color/glass_light_50"
+        android:endColor="@color/glass_light_30" />
+    
+    <!-- 圓角 -->
+    <corners android:radius="24dp" />
+    
+    <!-- 半透明邊框 -->
+    <stroke
+        android:width="2dp"
+        android:color="@color/glass_light_60" />
+    
+</shape>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 橫屏模式適配尺寸 -->
+    <dimen name="spacing_tiny">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+    <dimen name="spacing_xlarge">24dp</dimen>
+    
+    <!-- 橫屏文字大小 -->
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_medium">14sp</dimen>
+    <dimen name="text_size_large">16sp</dimen>
+    <dimen name="text_size_xlarge">18sp</dimen>
+    <dimen name="text_size_xxlarge">20sp</dimen>
+    
+    <!-- 橫屏圖標大小 -->
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_medium">20dp</dimen>
+    <dimen name="icon_size_large">24dp</dimen>
+    <dimen name="icon_size_xlarge">32dp</dimen>
+    
+    <!-- 橫屏卡片尺寸 -->
+    <dimen name="card_corner_radius">8dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    
+    <!-- 橫屏按鈕尺寸 -->
+    <dimen name="button_height">40dp</dimen>
+    <dimen name="button_height_large">48dp</dimen>
+    <dimen name="button_corner_radius">6dp</dimen>
+    
+    <!-- 橫屏輸入框尺寸 -->
+    <dimen name="input_field_height">48dp</dimen>
+    <dimen name="input_field_corner_radius">6dp</dimen>
+    
+    <!-- 橫屏列表項目尺寸 -->
+    <dimen name="list_item_height">56dp</dimen>
+    <dimen name="list_item_padding">12dp</dimen>
+    
+    <!-- 橫屏底部導航尺寸 -->
+    <dimen name="bottom_nav_height">48dp</dimen>
+    <dimen name="bottom_nav_icon_size">20dp</dimen>
+    
+    <!-- 橫屏工具欄尺寸 -->
+    <dimen name="toolbar_height">48dp</dimen>
+    <dimen name="toolbar_padding">12dp</dimen>
+</resources>

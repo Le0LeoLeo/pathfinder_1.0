@@ -1,0 +1,38 @@
+# 澳門升學AI諮詢系統 - Python依賴包
+
+# Web框架
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# HTTP請求
+requests==2.31.0
+
+# 數據處理
+dataclasses-json==0.6.1
+
+# 日誌和配置
+python-dotenv==1.0.0
+
+# 開發和測試工具
+pytest==7.4.2
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.0.0
+
+# 安全
+cryptography==41.0.4
+
+# 性能優化
+gunicorn==21.2.0
+
+# 可選：如果需要數據庫支持
+# SQLAlchemy==2.0.21
+# Flask-SQLAlchemy==3.0.5
+
+# 可選：如果需要Redis緩存
+# redis==5.0.0
+# Flask-Caching==2.1.0
+
+# 可選：如果需要更多NLP功能
+# jieba==0.42.1
+# opencc-python-reimplemented==0.1.7

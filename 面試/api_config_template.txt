@@ -1,0 +1,18 @@
+# 百度AI API 配置模板
+# 請將以下占位符替換為您的真實API信息
+
+# 獲取方式：
+# 1. 訪問 https://ai.baidu.com/
+# 2. 註冊並登錄
+# 3. 創建應用或使用現有應用
+# 4. 在應用管理頁面獲取以下信息
+
+APP_ID=your_app_id_here
+API_KEY=your_api_key_here
+SECRET_KEY=your_secret_key_here
+
+# 注意事項：
+# - APP ID 通常是數字
+# - API Key 通常是24位字符串
+# - Secret Key 通常是32位字符串
+# - 請確保應用已啟用語音識別和TTS服務

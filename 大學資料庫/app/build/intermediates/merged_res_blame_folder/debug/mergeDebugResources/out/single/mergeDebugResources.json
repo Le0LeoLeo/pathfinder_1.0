@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-debug-44:\\layout_activity_main.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-main-46:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.example.unidb.app-debug-44:/drawable_ic_university_tsinghua.xml.flat",
+        "source": "com.example.unidb.app-main-46:/drawable/ic_university_tsinghua.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-debug-44:\\drawable_ic_university_default.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-main-46:\\drawable\\ic_university_default.xml"
+    },
+    {
+        "merged": "com.example.unidb.app-debug-44:/drawable_ic_university_peking.xml.flat",
+        "source": "com.example.unidb.app-main-46:/drawable/ic_university_peking.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-debug-44:\\drawable_some_id.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-main-46:\\drawable\\some_id.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-debug-44:\\drawable_ic_university_placeholder.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-main-46:\\drawable\\ic_university_placeholder.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-debug-44:\\layout_item_university.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\9.0-milestone-1\\com.example.unidb.app-main-46:\\layout\\item_university.xml"
+    }
+]

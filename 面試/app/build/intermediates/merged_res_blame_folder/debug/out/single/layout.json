@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.interviewapp-mergeDebugResources-53:/layout/activity_main.xml",
+        "source": "com.interviewapp-main-56:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.interviewapp-mergeDebugResources-53:/layout/activity_settings.xml",
+        "source": "com.interviewapp-main-56:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.interviewapp-mergeDebugResources-53:/layout/activity_user_survey.xml",
+        "source": "com.interviewapp-main-56:/layout/activity_user_survey.xml"
+    },
+    {
+        "merged": "com.interviewapp-mergeDebugResources-53:/layout/activity_interview.xml",
+        "source": "com.interviewapp-main-56:/layout/activity_interview.xml"
+    }
+]

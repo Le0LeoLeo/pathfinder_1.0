@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳門升學AI諮詢系統</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 80vh;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #f39c12;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .user-profile {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .profile-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: #f39c12;
+        }
+
+        .recommendations {
+            flex-grow: 1;
+        }
+
+        .recommendations h3 {
+            margin-bottom: 15px;
+            color: #f39c12;
+        }
+
+        .rec-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .rec-item h4 {
+            color: #f39c12;
+            margin-bottom: 5px;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+        }
+
+        .chat-header {
+            background: #34495e;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header h2 {
+            font-weight: 300;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .message.user .message-content {
+            background: #3498db;
+            color: white;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 15px;
+            font-size: 1.2rem;
+        }
+
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .chat-input {
+            background: white;
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-group {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .chat-input input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input input:focus {
+            border-color: #3498db;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quick-btn {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            max-width: 70%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #bdc3c7;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                width: 95%;
+                height: 95vh;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .chat-messages {
+                padding: 20px;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        .welcome-screen i {
+            font-size: 4rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .welcome-screen h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .welcome-screen p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li i {
+            font-size: 1rem;
+            color: #2ecc71;
+            margin-right: 10px;
+            width: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 側邊欄 -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>澳門升學AI</h1>
+                <p>你的專屬升學顧問</p>
+            </div>
+
+            <div class="user-profile">
+                <h3 style="margin-bottom: 15px; color: #f39c12;">用戶檔案</h3>
+                <div class="profile-item">
+                    <i class="fas fa-book"></i>
+                    <span id="tme-subjects">TME科目：未設定</span>
+                </div>
+                <div class="profile-item">
+                    <i class="fas fa-heart"></i>
+                    <span id="interests">興趣領域：未設定</span>
+                </div>
+                <div class="profile-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="study-preference">升學偏好：未設定</span>
+                </div>
+                <div class="profile-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span id="interaction-stage">對話階段：探索中</span>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3><i class="fas fa-lightbulb"></i> 個性化推薦</h3>
+                <div id="recommendations-list">
+                    <p style="opacity: 0.7; font-size: 0.85rem;">開始對話後會顯示個性化推薦</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 聊天區域 -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2><i class="fas fa-comments"></i> 升學諮詢</h2>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>AI顧問在線</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-screen" id="welcome-screen">
+                    <i class="fas fa-robot"></i>
+                    <h3>歡迎使用澳門升學AI諮詢系統！</h3>
+                    <p>我是你的專屬升學顧問，專門幫助澳門學生探索最適合的升學路徑。<br>
+                    無論你是準備JAE考試、TME考試，還是考慮海外升學，我都能為你提供個性化的建議。</p>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 基於澳門升學數據的專業分析</li>
+                        <li><i class="fas fa-check"></i> 個性化升學路徑規劃</li>
+                        <li><i class="fas fa-check"></i> 本地及海外院校比較</li>
+                        <li><i class="fas fa-check"></i> JAE/TME考試策略建議</li>
+                        <li><i class="fas fa-check"></i> 職業發展前景分析</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="quick-actions" id="quick-actions">
+                    <button class="quick-btn" onclick="sendQuickMessage('我是高三學生，想了解升學選擇')">
+                        <i class="fas fa-graduation-cap"></i> 升學諮詢
+                    </button>
+                    <button class="quick-btn" onclick="sendQuickMessage('幫我比較澳門本地大學')">
+                        <i class="fas fa-university"></i> 院校比較
+                    </button>
+                    <button class="quick-btn" onclick="sendQuickMessage('我想了解JAE考試策略')">
+                        <i class="fas fa-clipboard-check"></i> 考試策略
+                    </button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="message-input" placeholder="輸入你的問題..." 
+                           onkeypress="handleKeyPress(event)">
+                </div>
+                <button class="send-btn" id="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userId = 'user_' + Math.random().toString(36).substr(2, 9);
+        let conversationStarted = false;
+        let messageCount = 0;
+
+        // 頁面載入時自動顯示歡迎消息
+        window.addEventListener('DOMContentLoaded', async function() {
+            // 自動獲取歡迎消息
+            await getWelcomeMessage();
+        });
+
+        // 獲取歡迎消息
+        async function getWelcomeMessage() {
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        message: '開始對話',
+                        is_first_message: true
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // 隱藏歡迎畫面，顯示AI歡迎消息
+                    document.getElementById('welcome-screen').style.display = 'none';
+                    addMessage('ai', data.response);
+                    conversationStarted = true;
+                }
+            } catch (error) {
+                console.error('獲取歡迎消息失敗:', error);
+            }
+        }
+
+        // 發送訊息
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // 如果還沒開始對話，先獲取歡迎消息
+            if (!conversationStarted) {
+                await getWelcomeMessage();
+            }
+
+            // 顯示用戶訊息
+            addMessage('user', message);
+            input.value = '';
+            messageCount++;
+            
+            // 禁用發送按鈕
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+            
+            // 顯示打字指示器
+            showTypingIndicator();
+
+            try {
+                // 調用DEEPSEEK API生成回應
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        message: message,
+                        is_first_message: false
+                    })
+                });
+
+                const data = await response.json();
+                
+                // 隱藏打字指示器
+                hideTypingIndicator();
+                
+                if (data.success) {
+                    // 顯示AI回應
+                    addMessage('ai', data.response);
+                    
+                    // 更新用戶檔案
+                    if (data.profile) {
+                        updateUserProfile(data.profile);
+                    }
+                    
+                    // 更新推薦
+                    if (data.recommendations) {
+                        updateRecommendations(data.recommendations);
+                    }
+                } else {
+                    let errorMsg = data.response || data.error || '抱歉，系統暫時無法回應。請稍後再試。';
+                    addMessage('ai', errorMsg);
+                    console.error('API Error:', data.error);
+                }
+            } catch (error) {
+                hideTypingIndicator();
+                addMessage('ai', '連接錯誤，請檢查網絡連接或DEEPSEEK API配置。');
+                console.error('Error:', error);
+            }
+            
+            // 重新啟用發送按鈕
+            sendBtn.disabled = false;
+        }
+
+        // 快速發送訊息
+        function sendQuickMessage(message) {
+            document.getElementById('message-input').value = message;
+            sendMessage();
+        }
+
+        // 添加訊息到聊天區域
+        function addMessage(type, content) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.innerHTML = type === 'ai' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = formatMessage(content);
+            
+            if (type === 'ai') {
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(messageContent);
+            } else {
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(avatar);
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // 格式化訊息內容
+        function formatMessage(content) {
+            // 將換行符轉換為 <br>
+            content = content.replace(/\n/g, '<br>');
+            
+            // 不再處理表情符號和Markdown，後端已經清理過了
+            // 保持純文本顯示
+            
+            return content;
+        }
+
+        // 顯示打字指示器
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai';
+            typingDiv.id = 'typing-indicator';
+            
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-indicator" style="display: flex;">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                    <span style="margin-left: 10px; color: #7f8c8d;">AI正在思考...</span>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // 隱藏打字指示器
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // 更新用戶檔案
+        function updateUserProfile(profile) {
+            if (profile.tme_subjects && profile.tme_subjects.length > 0) {
+                document.getElementById('tme-subjects').textContent = 
+                    `TME科目：${profile.tme_subjects.join(', ')}`;
+            }
+            
+            if (profile.interests && profile.interests.length > 0) {
+                document.getElementById('interests').textContent = 
+                    `興趣領域：${profile.interests.join(', ')}`;
+            }
+            
+            if (profile.study_preferences && profile.study_preferences.location) {
+                document.getElementById('study-preference').textContent = 
+                    `升學偏好：${profile.study_preferences.location}`;
+            }
+        }
+
+        // 更新推薦
+        function updateRecommendations(recommendations) {
+            const container = document.getElementById('recommendations-list');
+            
+            if (recommendations.length === 0) {
+                container.innerHTML = '<p style="opacity: 0.7; font-size: 0.85rem;">暫無推薦</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            recommendations.forEach(rec => {
+                const recDiv = document.createElement('div');
+                recDiv.className = 'rec-item';
+                recDiv.innerHTML = `
+                    <h4>${rec.title}</h4>
+                    <p>${rec.reason}</p>
+                    ${rec.details ? `<small style="opacity: 0.8;">${rec.details}</small>` : ''}
+                `;
+                container.appendChild(recDiv);
+            });
+        }
+
+        // 處理鍵盤事件
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>

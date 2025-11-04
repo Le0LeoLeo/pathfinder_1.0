@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resume_app_name">履歷生成器</string>
+    <string name="resume_welcome_title">歡迎來到履歷生成器！</string>
+    <string name="resume_welcome_subtitle">使用 AI 技術輕鬆創建、編輯和優化您的專業履歷</string>
+    <string name="resume_quick_start">快速開始</string>
+    <string name="resume_upload_file">上傳文件</string>
+    <string name="resume_select_template">選擇模板</string>
+    <string name="resume_edit_resume">履歷編寫</string>
+    <string name="resume_recent_resumes">最近履歷</string>
+    <string name="resume_recommended_templates">推薦模板</string>
+    <string name="resume_view_details">查看詳情</string>
+    <string name="resume_updated_on">更新於</string>
+    <string name="resume_file_type_not_supported">不支持的文件類型。請上傳 PDF, DOC, 或圖片文件。</string>
+    <string name="resume_file_size_too_large">文件大小超過限制 (10MB)</string>
+    <string name="resume_ocr_extraction_failed">OCR 提取失敗</string>
+    <string name="resume_ai_analysis_failed">AI 分析失敗</string>
+    <string name="resume_file_copy_failed">複製文件失敗</string>
+</resources>

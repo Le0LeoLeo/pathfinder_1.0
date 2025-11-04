@@ -1,0 +1,300 @@
+# 臨時修復補丁 - DocumentUploadViewModel
+# 文件位置: feature/resume/src/main/java/com/youthcareerguide/feature/resume/ui/viewmodel/DocumentUploadViewModel.kt
+
+## 問題描述
+當前 DocumentUploadViewModel 只保存文件元數據，但不提取文件內容（extractedText 為 null）。
+
+## 快速修復方案
+
+在 DocumentUploadViewModel.kt 中，找到 `uploadDocument` 函數的第 64-168 行，在創建 ResumeDataEntity 之前添加以下代碼：
+
+### 添加位置：第 62 行之後
+
+```kotlin
+// 3. 創建履歷數據實體 (暫時保存文件信息，OCR 將在後台處理)
+_uiState.value = _uiState.value.copy(uploadProgress = 0.6f)
+
+// 🔥 臨時修復：生成模擬的提取內容
+val mockExtractedText = buildString {
+    appendLine("=== 文件信息 ===")
+    appendLine("文件名：$fileName")
+    appendLine("文件類型：${fileExtension.uppercase()}")
+    appendLine("文件大小：${String.format("%.2f", fileSize / 1024.0)} KB")
+    appendLine("上傳時間：${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(currentDate)}")
+    appendLine()
+    appendLine("=== 識別狀態 ===")
+    appendLine("✅ 文件已成功上傳")
+    appendLine("⏳ OCR 文字識別功能開發中...")
+    appendLine()
+    appendLine("--- 說明 ---")
+    appendLine("完整的 OCR 功能正在集成中，目前顯示的是文件基本信息。")
+    appendLine("完成後將自動識別：")
+    appendLine("  • PDF 文檔內容")
+    appendLine("  • 圖片中的文字")
+    appendLine("  • 證書、成績單等結構化信息")
+    appendLine()
+    appendLine("臨時解決方案：")
+    appendLine("  1. 使用「手動輸入資料」功能")
+    appendLine("  2. 或稍後更新後重新上傳")
+}
+
+val currentDate = Date()
+```
+
+### 修改 ResumeDataEntity 創建部分（第 64-168 行）
+
+將：
+```kotlin
+extractedText = null,        // 沒有提取文字
+ocrConfidence = null,        // 沒有OCR置信度
+aiProcessed = false,         // 沒有AI處理
+
+isComplete = false,          
+completeness = 20,
+```
+
+改為：
+```kotlin
+extractedText = mockExtractedText,  // 🔥 使用模擬內容
+ocrConfidence = null,               // OCR 待實現
+aiProcessed = false,                // AI 待實現
+
+isComplete = false,                 // 標記為待完成
+completeness = 40,                  // 提升到 40%（有基本信息）
+```
+
+### 修改描述字段
+
+將：
+```kotlin
+description = "從文件導入: $fileName",
+```
+
+改為：
+```kotlin
+description = "[臨時] 文件已上傳，OCR 功能開發中",
+```
+
+### 修改標籤
+
+將：
+```kotlin
+tags = "[\"已上傳\"]",
+```
+
+改為：
+```kotlin
+tags = "[\"已上傳\",\"待識別\",\"OCR開發中\"]",
+```
+
+## 完整修改後的代碼片段
+
+```kotlin
+/**
+ * 上传文档
+ */
+fun uploadDocument(uri: Uri) {
+    viewModelScope.launch {
+        try {
+            _uiState.value = _uiState.value.copy(
+                isUploading = true,
+                uploadProgress = 0f,
+                errorMessage = null
+            )
+
+            // 1. 处理文件导入
+            _uiState.value = _uiState.value.copy(uploadProgress = 0.2f)
+            val importResult = fileImportManager.processFileImport(uri).getOrElse { error ->
+                throw Exception("文件處理失敗: ${error.message}")
+            }
+
+            // 2. 獲取文件信息
+            _uiState.value = _uiState.value.copy(uploadProgress = 0.4f)
+            val fileName = importResult.fileName
+            val fileSize = importResult.fileSize
+            val fileExtension = importResult.fileExtension
+
+            // 3. 創建履歷數據實體
+            _uiState.value = _uiState.value.copy(uploadProgress = 0.6f)
+            
+            // 🔥 臨時修復：生成模擬的提取內容
+            val currentDate = Date()
+            val mockExtractedText = buildString {
+                appendLine("=== 文件信息 ===")
+                appendLine("文件名：$fileName")
+                appendLine("文件類型：${fileExtension.uppercase()}")
+                appendLine("文件大小：${String.format("%.2f", fileSize / 1024.0)} KB")
+                appendLine("上傳時間：${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(currentDate)}")
+                appendLine()
+                appendLine("=== 識別狀態 ===")
+                appendLine("✅ 文件已成功上傳")
+                appendLine("⏳ OCR 文字識別功能開發中...")
+                appendLine()
+                appendLine("--- 說明 ---")
+                appendLine("完整的 OCR 功能正在集成中，目前顯示的是文件基本信息。")
+                appendLine("完成後將自動識別：")
+                appendLine("  • PDF 文檔內容")
+                appendLine("  • 圖片中的文字")
+                appendLine("  • 證書、成績單等結構化信息")
+                appendLine()
+                appendLine("臨時解決方案：")
+                appendLine("  1. 使用「手動輸入資料」功能")
+                appendLine("  2. 或稍後更新後重新上傳")
+            }
+            
+            val resumeData = ResumeDataEntity(
+                id = UUID.randomUUID().toString(),
+                userId = "current_user",
+                
+                // 基本信息
+                type = determineDataType(fileName, fileExtension),
+                category = null,
+                title = fileName.substringBeforeLast('.'),
+                subtitle = null,
+                organization = null,
+                description = "[臨時] 文件已上傳，OCR 功能開發中",  // 🔥 修改
+                details = null,
+                
+                // 日期信息
+                date = currentDate,
+                startDate = null,
+                endDate = null,
+                duration = null,
+                validUntil = null,
+                isExpired = false,
+                
+                // 文件信息
+                filePath = uri.toString(),
+                fileType = fileExtension.uppercase(),
+                fileSize = fileSize,
+                thumbnailPath = null,
+                additionalFiles = null,
+                
+                // OCR 和 AI 處理
+                extractedText = mockExtractedText,  // 🔥 使用模擬內容
+                ocrConfidence = null,
+                aiProcessed = false,
+                aiOptimizedDescription = null,
+                keywords = null,
+                aiSuggestions = null,
+                
+                // 重要性和評分
+                importance = 3,
+                relevanceScore = null,
+                impactScore = null,
+                uniquenessScore = null,
+                overallScore = null,
+                
+                // 成績/等級信息
+                grade = null,
+                gradeType = null,
+                rank = null,
+                gpa = null,
+                percentile = null,
+                
+                // 技能相關
+                skillLevel = null,
+                proficiency = null,
+                yearsOfExperience = null,
+                certifiedBy = null,
+                
+                // 項目相關
+                projectRole = null,
+                teamSize = null,
+                technologies = null,
+                outcomes = null,
+                projectUrl = null,
+                
+                // 義工相關
+                volunteerType = null,
+                beneficiaries = null,
+                hoursContributed = null,
+                impactDescription = null,
+                
+                // 獎項相關
+                awardLevel = null,
+                competitionType = null,
+                participants = null,
+                winnerCount = null,
+                prize = null,
+                
+                // 完整度和驗證
+                isComplete = false,
+                completeness = 40,  // 🔥 提升到 40%
+                isVerified = false,
+                verifiedBy = null,
+                verifiedAt = null,
+                verificationCode = null,
+                
+                // 顯示和排序
+                displayOrder = 0,
+                isPinned = false,
+                isHighlighted = false,
+                color = null,
+                tags = "[\"已上傳\",\"待識別\",\"OCR開發中\"]",  // 🔥 修改
+                
+                // 隱私和分享
+                isPublic = true,
+                shareableLink = null,
+                accessCount = 0,
+                
+                // 元數據
+                createdAt = currentDate,
+                updatedAt = currentDate,
+                lastAccessedAt = null,
+                source = "文件上傳（臨時）",  // 🔥 修改
+                sourceId = importResult.uri.toString(),
+                notes = "OCR 功能開發中，當前為臨時數據",  // 🔥 新增
+                metadata = null
+            )
+
+            // 4. 保存到數據庫
+            _uiState.value = _uiState.value.copy(uploadProgress = 0.8f)
+            resumeDataRepository.createResumeData(resumeData)
+
+            // 5. 添加到已上傳列表
+            _uiState.value = _uiState.value.copy(uploadProgress = 1.0f)
+            val uploadedFile = UploadedFile(
+                id = resumeData.id,
+                name = fileName,
+                size = fileSize,
+                status = "已完成（待識別）"  // 🔥 修改狀態提示
+            )
+
+            _uiState.value = _uiState.value.copy(
+                isUploading = false,
+                isUploadComplete = true,
+                uploadedFiles = _uiState.value.uploadedFiles + uploadedFile,
+                uploadProgress = null
+            )
+
+        } catch (e: Exception) {
+            _uiState.value = _uiState.value.copy(
+                isUploading = false,
+                errorMessage = "上傳失敗: ${e.message}",
+                uploadProgress = null
+            )
+        }
+    }
+}
+```
+
+## 效果
+
+應用此補丁後：
+- ✅ 用戶上傳文件後能看到內容（模擬的信息說明）
+- ✅ 明確告知用戶「OCR 功能開發中」
+- ✅ 提供臨時解決方案建議
+- ✅ 不會讓用戶覺得「功能壞了」
+
+## 後續完整實現
+
+當 OCR 功能完成後，只需：
+1. 移除 `mockExtractedText` 部分
+2. 添加真實的 OCR 調用
+3. 更新相關字段
+
+完整實現方案請參考：
+📄 `🔥 功能缺失診斷報告 - 新履歷表.md` 中的「方案 1」和「方案 2」
+
+

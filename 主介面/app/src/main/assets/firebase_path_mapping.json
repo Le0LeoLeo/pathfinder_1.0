@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "description": "Firebase 路徑映射配置文件",
+  "mappings": [
+    {
+      "appPath": "universities",
+      "firebasePath": "uni/uni/uni",
+      "description": "大學資料集合 - 三層路徑結構 /uni/uni/uni/",
+      "enabled": true
+    },
+    {
+      "appPath": "app/users",
+      "firebasePath": "users/data",
+      "description": "用戶資料 - 舊系統路徑適配",
+      "enabled": true
+    },
+    {
+      "appPath": "departments",
+      "firebasePath": "depts",
+      "description": "學科資料集合",
+      "enabled": false
+    },
+    {
+      "appPath": "user_favorites",
+      "firebasePath": "favorites",
+      "description": "用戶收藏",
+      "enabled": true
+    }
+  ],
+  "environments": {
+    "development": {
+      "prefix": "dev_",
+      "description": "開發環境路徑前綴"
+    },
+    "production": {
+      "prefix": "",
+      "description": "生產環境無前綴"
+    },
+    "testing": {
+      "prefix": "test_",
+      "description": "測試環境路徑前綴"
+    }
+  }
+}
+

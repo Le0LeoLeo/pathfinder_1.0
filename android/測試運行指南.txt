@@ -1,0 +1,188 @@
+═══════════════════════════════════════════════
+  澳門升學人格測試系統 - 測試運行指南
+═══════════════════════════════════════════════
+
+【快速啟動】
+
+方式1：使用啟動腳本（Mac/Linux）
+  cd android
+  ./start_quiz_system.sh
+
+方式2：手動啟動（Windows/Mac/Linux）
+  cd android/backend
+  python web_app.py
+
+方式3：測試核心系統
+  cd android/backend
+  python personality_quiz_system.py
+
+
+【訪問地址】
+
+人格測試頁面：
+  http://localhost:5000/quiz
+
+主聊天系統：
+  http://localhost:5000/
+
+系統健康檢查：
+  http://localhost:5000/health
+
+
+【測試流程】
+
+1. 啟動服務器
+   → 看到 "啟動網頁服務器: http://localhost:5000"
+
+2. 打開瀏覽器
+   → 訪問 http://localhost:5000/quiz
+
+3. 點擊「開始測試」
+   → 進入第1題
+
+4. 依次回答10道問題
+   → 每題選擇一個答案
+   → 可以點「上一題」返回修改
+
+5. 查看結果
+   → 人格類型分析
+   → 推薦專業列表
+   → 詳細匹配原因
+
+
+【10道測試問題】
+
+第1題：您的學習階段（高一/高二/高三）
+第2題：TME選修科目（可多選）
+第3題：小組合作角色 → 測外向性
+第4題：學習方式偏好 → 測感知方式
+第5題：決策考量因素 → 測思考方式
+第6題：時間管理風格 → 測判斷方式
+第7題：職業興趣領域
+第8題：升學地點偏好
+第9題：壓力應對方式
+第10題：課外活動類型
+
+
+【示例測試】
+
+場景：商科傾向學生
+
+Q1: 高三
+Q2: 經濟、英文
+Q3: 參與討論，會分享自己的看法
+Q4: 先了解整體框架，再深入細節
+Q5: 就業前景和薪資水平
+Q6: 提前規劃，按計劃完成
+Q7: 金融投資銀行
+Q8: 澳門本地
+Q9: 制定計劃，逐步解決
+Q10: 社團組織活動
+
+結果預期：
+→ 人格類型：ENTJ（指揮官）
+→ Top推薦：
+  1. 國際整合工商管理 - UM (95%匹配)
+  2. 金融學 - UM (90%匹配)
+  3. 經濟學 - 人大 (85%匹配)
+
+
+【API測試】
+
+使用curl測試（終端）：
+
+# 開始測試
+curl -X POST http://localhost:5000/quiz/start \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"test123"}'
+
+# 回答第1題
+curl -X POST http://localhost:5000/quiz/answer \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"test123","question_id":"background","answer":"high3"}'
+
+# 返回上一題
+curl -X POST http://localhost:5000/quiz/previous \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"test123"}'
+
+
+【檢查系統狀態】
+
+訪問健康檢查：
+  http://localhost:5000/health
+
+應該看到：
+{
+  "status": "healthy",
+  "qa_system": true,
+  "quiz_system": true,
+  "timestamp": "..."
+}
+
+
+【常見問題】
+
+問：啟動失敗，提示找不到Flask
+答：安裝依賴
+   pip install flask flask-cors
+
+問：頁面顯示"人格測試系統未初始化"
+答：檢查後端日誌，確認quiz_system成功載入
+
+問：測試完成後沒有結果
+答：檢查瀏覽器控制台（F12），查看API錯誤
+
+問：想重新測試
+答：刷新頁面或點擊「重新測試」按鈕
+
+
+【文件位置】
+
+核心系統：
+  android/backend/personality_quiz_system.py
+
+Web接口：
+  android/backend/web_app.py
+
+測試頁面：
+  android/backend/templates/quiz.html
+
+Android服務：
+  android/app/src/main/java/.../PersonalityQuizService.kt
+
+文檔：
+  android/人格測試系統說明.md
+  android/人格測試系統-快速開始.md
+  android/README-人格測試系統.md
+
+
+【系統功能】
+
+✓ 10道精心設計的問題
+✓ 16種MBTI人格類型
+✓ 10個澳門升學專業
+✓ 智能匹配算法（4個維度）
+✓ 詳細分析報告
+✓ 真實錄取數據支持
+✓ 響應式Web界面
+✓ RESTful API
+✓ 可返回修改答案
+✓ 實時進度顯示
+
+
+【下一步】
+
+1. 試用測試系統
+2. 查看結果報告
+3. 測試API接口
+4. 閱讀詳細文檔
+5. 整合到主系統
+
+
+═══════════════════════════════════════════════
+開始測試：http://localhost:5000/quiz
+詳細文檔：人格測試系統說明.md
+═══════════════════════════════════════════════
+
+

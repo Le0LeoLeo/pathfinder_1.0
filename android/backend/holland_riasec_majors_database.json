@@ -1,0 +1,1057 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "update_date": "2025-10-03",
+    "description": "澳門升學專業數據庫 - 整合霍蘭德職業興趣測驗（RIASEC）",
+    "data_sources": [
+      "2023-2024年保送生錄取名單（2,579人）",
+      "2024-2025年全國聯招錄取數據",
+      "澳門高中畢業生升學調查（23-24學年）",
+      "霍蘭德職業興趣測驗理論"
+    ]
+  },
+
+  "trends": {
+    "rising_rate_2023_24": "95.7%",
+    "rising_to_university_2023_24": "94.7%",
+    "admission_rate_2025_joint": "4.5%",
+    "admission_rate_2024_joint": "9.7%",
+    "preserved_total_2024": 1305,
+    "preserved_total_2023": 1274,
+    "four_schools_exam_total_2025": 193,
+    "four_schools_exam_universities_2025": 20,
+    "local_rising_rate": "47.2%",
+    "mainland_rising_rate": "38.0%",
+    "insight": "本地升學重新成為首選，保送機會(1305人)遠大於聯招(6人)，四校聯考提供193個額外升學名額"
+  },
+
+  "riasec_framework": {
+    "R": {
+      "name_zh": "實際型（Realistic）",
+      "name_en": "Realistic",
+      "description": "喜歡動手操作、使用工具、機械工作，偏好具體實務",
+      "traits": ["動手能力強", "邏輯思維", "技術導向", "喜歡實作"],
+      "suitable_careers": ["工程師", "技術人員", "電腦硬件", "建築師"]
+    },
+    "I": {
+      "name_zh": "研究型（Investigative）",
+      "name_en": "Investigative",
+      "description": "喜歡觀察、學習、研究、分析、評估或解決問題",
+      "traits": ["分析能力強", "好奇心", "邏輯推理", "研究精神"],
+      "suitable_careers": ["科學家", "研究員", "數據分析師", "醫生"]
+    },
+    "A": {
+      "name_zh": "藝術型（Artistic）",
+      "name_en": "Artistic",
+      "description": "富有創造力和藝術才能，喜歡自我表達和美感追求",
+      "traits": ["創意思維", "藝術感知", "表達能力", "獨立思考"],
+      "suitable_careers": ["設計師", "藝術家", "作家", "音樂家"]
+    },
+    "S": {
+      "name_zh": "社會型（Social）",
+      "name_en": "Social",
+      "description": "喜歡與人互動、幫助他人、教導和關懷",
+      "traits": ["同理心", "溝通能力", "團隊合作", "服務精神"],
+      "suitable_careers": ["教師", "護士", "諮詢師", "社工"]
+    },
+    "E": {
+      "name_zh": "企業型（Enterprising）",
+      "name_en": "Enterprising",
+      "description": "喜歡領導、影響他人、銷售和管理",
+      "traits": ["領導力", "說服力", "決策能力", "目標導向"],
+      "suitable_careers": ["經理", "銷售", "律師", "企業家"]
+    },
+    "C": {
+      "name_zh": "事務型（Conventional）",
+      "name_en": "Conventional",
+      "description": "喜歡有規則的工作、數據處理、細節管理",
+      "traits": ["組織能力", "細心", "執行力", "精確性"],
+      "suitable_careers": ["會計師", "行政人員", "銀行職員", "審計師"]
+    }
+  },
+
+  "majors": [
+    {
+      "id": "major_001",
+      "name": "經濟學類",
+      "universities": ["北京大學", "中國人民大學", "復旦大學", "南開大學"],
+      "holland_types": ["I", "E"],
+      "holland_primary": "I",
+      "admissions_2023": 45,
+      "admissions_2024": 52,
+      "total_admissions": 97,
+      "pathway": "保送",
+      "employment_rate": "90%",
+      "average_salary_mop": 16000,
+      "macau_industry": "金融業、政府部門、經濟研究",
+      "description": "分析經濟現象、制定經濟政策、從事金融投資",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "中國人民大學": {
+          "admissions_2024": 20,
+          "programs": ["經濟學類", "金融學類"],
+          "rank": "985/211",
+          "specialty": "經濟金融專業頂尖"
+        },
+        "復旦大學": {
+          "admissions_2024": 30,
+          "programs": ["經濟管理試驗班"],
+          "rank": "985/211"
+        }
+      },
+      "tme_preference": ["經濟", "數學"],
+      "personality_match": ["INTJ", "ENTJ", "INTP", "ENTP"]
+    },
+    {
+      "id": "major_002",
+      "name": "計算機類",
+      "universities": ["清華大學", "北京郵電大學", "電子科技大學", "南京大學"],
+      "holland_types": ["I", "R"],
+      "holland_primary": "I",
+      "admissions_2023": 38,
+      "admissions_2024": 48,
+      "total_admissions": 86,
+      "pathway": "保送",
+      "employment_rate": "95%",
+      "average_salary_mop": 18000,
+      "macau_industry": "智慧城市、博彩數位化、科技創新",
+      "description": "軟件開發、人工智能、數據科學、信息系統",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "清華大學": {
+          "admissions_2024": 21,
+          "programs": ["工科試驗班類"],
+          "rank": "985/211",
+          "specialty": "理工科頂尖"
+        },
+        "北京郵電大學": {
+          "admissions_2024": 7,
+          "programs": ["計算機科學與技術", "軟件工程"],
+          "rank": "211"
+        }
+      },
+      "tme_preference": ["數學", "資訊科技"],
+      "personality_match": ["INTJ", "INTP", "ISTJ", "ISTP"]
+    },
+    {
+      "id": "major_003",
+      "name": "法學",
+      "universities": ["中國政法大學", "北京大學", "南京大學", "武漢大學"],
+      "holland_types": ["E", "I"],
+      "holland_primary": "E",
+      "admissions_2023": 35,
+      "admissions_2024": 40,
+      "total_admissions": 75,
+      "pathway": "保送",
+      "employment_rate": "85%",
+      "average_salary_mop": 15000,
+      "macau_industry": "律師事務所、政府法務、博彩監管",
+      "description": "法律研究、法律服務、司法實務",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "中國政法大學": {
+          "admissions_2024": 6,
+          "programs": ["法學"],
+          "rank": "211",
+          "specialty": "法學專業排名第一"
+        }
+      },
+      "tme_preference": ["中文", "英文"],
+      "personality_match": ["ENTJ", "INTJ", "ESTJ", "ENTP"]
+    },
+    {
+      "id": "major_004",
+      "name": "工商管理類",
+      "universities": ["中山大學", "復旦大學", "浙江大學", "南開大學"],
+      "holland_types": ["E", "C"],
+      "holland_primary": "E",
+      "admissions_2023": 32,
+      "admissions_2024": 38,
+      "total_admissions": 70,
+      "pathway": "保送",
+      "employment_rate": "88%",
+      "average_salary_mop": 17000,
+      "macau_industry": "企業管理、博彩業管理、商業諮詢",
+      "description": "企業管理、市場營銷、人力資源、戰略規劃",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "中山大學": {
+          "admissions_2024": 130,
+          "programs": ["工商管理類"],
+          "rank": "985/211",
+          "specialty": "澳門學生首選，錄取最多"
+        }
+      },
+      "tme_preference": ["經濟", "英文"],
+      "personality_match": ["ENTJ", "ESTJ", "ENFJ", "ENTP"]
+    },
+    {
+      "id": "major_005",
+      "name": "臨床醫學",
+      "universities": ["復旦大學", "上海交通大學", "中南大學", "四川大學"],
+      "holland_types": ["I", "S"],
+      "holland_primary": "I",
+      "admissions_2023": 50,
+      "admissions_2024": 55,
+      "total_admissions": 105,
+      "pathway": "保送",
+      "employment_rate": "98%",
+      "average_salary_mop": 20000,
+      "macau_industry": "醫院、私人診所、醫療保健",
+      "description": "臨床診斷治療、醫學研究（多為5年制）",
+      "study_duration": "5年（部分8年制）",
+      "key_universities_detail": {
+        "復旦大學": {
+          "admissions_2024": 30,
+          "programs": ["臨床醫學（五年制）", "臨床醫學（八年制）"],
+          "rank": "985/211"
+        },
+        "上海交通大學": {
+          "admissions_2024": 30,
+          "programs": ["臨床醫學（英語班，學費19500元/年）"],
+          "rank": "985/211"
+        }
+      },
+      "tme_preference": ["數學", "英文"],
+      "personality_match": ["INTJ", "ISTJ", "INFJ", "ISFJ"]
+    },
+    {
+      "id": "major_006",
+      "name": "中醫學",
+      "universities": ["北京中醫藥大學", "廣州中醫藥大學", "南京中醫藥大學"],
+      "holland_types": ["I", "S"],
+      "holland_primary": "I",
+      "admissions_2023": 27,
+      "admissions_2024": 31,
+      "total_admissions": 58,
+      "pathway": "保送",
+      "employment_rate": "92%",
+      "average_salary_mop": 15000,
+      "macau_industry": "中醫診所、醫院中醫科、中藥業",
+      "description": "中醫診斷治療、針灸推拿、中藥學",
+      "study_duration": "5年",
+      "key_universities_detail": {
+        "北京中醫藥大學": {
+          "admissions_2024": 20,
+          "programs": ["中醫學"],
+          "rank": "211",
+          "specialty": "中醫藥頂尖學府"
+        },
+        "廣州中醫藥大學": {
+          "admissions_2024": 20,
+          "programs": ["中醫學"],
+          "specialty": "華南地區優勢"
+        }
+      },
+      "tme_preference": ["中文", "數學"],
+      "personality_match": ["ISFJ", "INFJ", "ISTJ", "INTJ"]
+    },
+    {
+      "id": "major_007",
+      "name": "護理學",
+      "universities": ["南京醫科大學", "南方醫科大學", "四川大學"],
+      "holland_types": ["S", "R"],
+      "holland_primary": "S",
+      "admissions_2023": 40,
+      "admissions_2024": 45,
+      "total_admissions": 85,
+      "pathway": "保送",
+      "employment_rate": "99%",
+      "average_salary_mop": 13000,
+      "macau_industry": "醫院、養老護理、社區醫療",
+      "description": "臨床護理、健康管理、護理教育",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "南京醫科大學": {
+          "admissions_2024": 15,
+          "programs": ["護理學"],
+          "specialty": "醫學類名校"
+        },
+        "南方醫科大學": {
+          "admissions_2024": 25,
+          "programs": ["護理學", "助產學"],
+          "specialty": "華南醫學強校"
+        }
+      },
+      "tme_preference": ["英文"],
+      "personality_match": ["ISFJ", "ESFJ", "INFJ", "ENFJ"]
+    },
+    {
+      "id": "major_008",
+      "name": "學前教育/小學教育",
+      "universities": ["華南師範大學", "北京師範大學", "華東師範大學", "南京師範大學"],
+      "holland_types": ["S", "A"],
+      "holland_primary": "S",
+      "admissions_2023": 60,
+      "admissions_2024": 65,
+      "total_admissions": 125,
+      "pathway": "保送",
+      "employment_rate": "95%",
+      "average_salary_mop": 12000,
+      "macau_industry": "學校、幼兒園、教育機構",
+      "description": "幼兒/小學教育、課程設計、兒童發展",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "華南師範大學": {
+          "admissions_2024": 55,
+          "programs": ["學前教育", "小學教育", "漢語言文學（師範）"],
+          "rank": "211",
+          "specialty": "澳門學生師範首選"
+        },
+        "北京師範大學": {
+          "admissions_2024": 25,
+          "programs": ["教育學類", "心理學"],
+          "rank": "985/211"
+        }
+      },
+      "tme_preference": ["中文", "英文"],
+      "personality_match": ["ENFJ", "ESFJ", "INFJ", "ISFJ"]
+    },
+    {
+      "id": "major_009",
+      "name": "新聞傳播學",
+      "universities": ["中國傳媒大學", "北京大學", "復旦大學", "南京師範大學"],
+      "holland_types": ["A", "E"],
+      "holland_primary": "A",
+      "admissions_2023": 25,
+      "admissions_2024": 30,
+      "total_admissions": 55,
+      "pathway": "保送",
+      "employment_rate": "82%",
+      "average_salary_mop": 14000,
+      "macau_industry": "媒體、公關、廣告、自媒體",
+      "description": "新聞採編、媒體運營、傳播策略",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "中國傳媒大學": {
+          "admissions_2024": 5,
+          "programs": ["新聞學", "傳播學"],
+          "rank": "211",
+          "specialty": "傳媒專業第一"
+        }
+      },
+      "tme_preference": ["中文", "英文"],
+      "personality_match": ["ENFP", "ENTP", "INFP", "ENFJ"]
+    },
+    {
+      "id": "major_010",
+      "name": "設計藝術類",
+      "universities": ["北京服裝學院", "北京電影學院", "中央美術學院"],
+      "holland_types": ["A"],
+      "holland_primary": "A",
+      "admissions_2023": 12,
+      "admissions_2024": 15,
+      "total_admissions": 27,
+      "pathway": "保送",
+      "employment_rate": "75%",
+      "average_salary_mop": 13000,
+      "macau_industry": "設計公司、文創產業、廣告業",
+      "description": "視覺設計、服裝設計、環境設計、動畫",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "北京服裝學院": {
+          "admissions_2024": 10,
+          "programs": ["服裝與服飾設計", "動畫", "視覺傳達設計", "環境設計"],
+          "specialty": "服裝設計專業"
+        },
+        "北京電影學院": {
+          "admissions_2024": 5,
+          "programs": ["電影學（製片與市場）"],
+          "specialty": "電影專業頂尖"
+        }
+      },
+      "tme_preference": ["藝術"],
+      "personality_match": ["ISFP", "INFP", "ESFP", "ENFP"]
+    },
+    {
+      "id": "major_011",
+      "name": "金融學",
+      "universities": ["中央財經大學", "上海財經大學", "對外經濟貿易大學"],
+      "holland_types": ["E", "I"],
+      "holland_primary": "E",
+      "admissions_2023": 35,
+      "admissions_2024": 42,
+      "total_admissions": 77,
+      "pathway": "保送",
+      "employment_rate": "92%",
+      "average_salary_mop": 19000,
+      "macau_industry": "銀行、投資、保險、證券",
+      "description": "金融投資、風險管理、資產管理",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "中央財經大學": {
+          "admissions_2024": 10,
+          "programs": ["金融學類", "財政學類"],
+          "rank": "211",
+          "specialty": "財經類頂尖"
+        },
+        "上海財經大學": {
+          "admissions_2024": 11,
+          "programs": ["金融學"],
+          "rank": "211"
+        }
+      },
+      "tme_preference": ["經濟", "數學"],
+      "personality_match": ["ENTJ", "ESTJ", "INTJ", "ENTP"]
+    },
+    {
+      "id": "major_012",
+      "name": "會計學",
+      "universities": ["中山大學", "上海財經大學", "中央財經大學"],
+      "holland_types": ["C", "E"],
+      "holland_primary": "C",
+      "admissions_2023": 28,
+      "admissions_2024": 32,
+      "total_admissions": 60,
+      "pathway": "保送",
+      "employment_rate": "94%",
+      "average_salary_mop": 14000,
+      "macau_industry": "會計事務所、企業財務、審計",
+      "description": "財務會計、審計、稅務、管理會計",
+      "study_duration": "4年",
+      "tme_preference": ["數學", "經濟"],
+      "personality_match": ["ISTJ", "ESTJ", "INTJ", "ENTJ"]
+    },
+    {
+      "id": "major_013",
+      "name": "電子信息類",
+      "universities": ["電子科技大學", "西安電子科技大學", "北京郵電大學"],
+      "holland_types": ["R", "I"],
+      "holland_primary": "R",
+      "admissions_2023": 30,
+      "admissions_2024": 35,
+      "total_admissions": 65,
+      "pathway": "保送",
+      "employment_rate": "93%",
+      "average_salary_mop": 17000,
+      "macau_industry": "通訊業、電子製造、智慧城市",
+      "description": "電子工程、通訊技術、嵌入式系統",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "電子科技大學": {
+          "admissions_2024": 7,
+          "programs": ["電子信息類"],
+          "rank": "985/211",
+          "specialty": "電子信息第一"
+        }
+      },
+      "tme_preference": ["數學", "資訊科技"],
+      "personality_match": ["INTJ", "INTP", "ISTP", "ISTJ"]
+    },
+    {
+      "id": "major_014",
+      "name": "外國語言文學類",
+      "universities": ["北京外國語大學", "上海外國語大學", "北京語言大學"],
+      "holland_types": ["A", "S"],
+      "holland_primary": "A",
+      "admissions_2023": 32,
+      "admissions_2024": 38,
+      "total_admissions": 70,
+      "pathway": "保送",
+      "employment_rate": "86%",
+      "average_salary_mop": 13000,
+      "macau_industry": "翻譯、教育、外貿、旅遊",
+      "description": "英語、日語、法語、葡語、翻譯",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "北京外國語大學": {
+          "admissions_2024": 10,
+          "programs": ["外交學", "法語", "英語", "葡萄牙語"],
+          "rank": "211",
+          "specialty": "外語第一"
+        },
+        "上海外國語大學": {
+          "admissions_2024": 12,
+          "programs": ["英語", "日語", "法語"],
+          "rank": "211"
+        }
+      },
+      "tme_preference": ["英文", "中文"],
+      "personality_match": ["INFP", "ENFP", "INFJ", "ENFJ"]
+    },
+    {
+      "id": "major_015",
+      "name": "心理學",
+      "universities": ["北京師範大學", "華東師範大學", "西南大學"],
+      "holland_types": ["I", "S"],
+      "holland_primary": "I",
+      "admissions_2023": 18,
+      "admissions_2024": 22,
+      "total_admissions": 40,
+      "pathway": "保送",
+      "employment_rate": "85%",
+      "average_salary_mop": 13500,
+      "macau_industry": "諮詢服務、企業HR、學校輔導",
+      "description": "心理諮詢、發展心理學、應用心理學",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "北京師範大學": {
+          "admissions_2024": 25,
+          "programs": ["心理學"],
+          "rank": "985/211",
+          "specialty": "心理學排名第一"
+        }
+      },
+      "tme_preference": ["英文"],
+      "personality_match": ["INFJ", "INFP", "ENFJ", "INTP"]
+    },
+    {
+      "id": "major_016",
+      "name": "國際整合工商管理（澳門大學）",
+      "universities": ["澳門大學"],
+      "holland_types": ["E", "I"],
+      "holland_primary": "E",
+      "admissions_2023": 80,
+      "admissions_2024": 85,
+      "total_admissions": 165,
+      "pathway": "本地升學",
+      "employment_rate": "96%",
+      "average_salary_mop": 18000,
+      "macau_industry": "博彩業管理、金融業、跨國企業",
+      "description": "澳門本地頂尖商管專業，國際化程度高",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "澳門大學": {
+          "admissions_2024": 85,
+          "programs": ["國際整合工商管理"],
+          "rank": "澳門第一",
+          "specialty": "國際認證，雙語教學"
+        }
+      },
+      "tme_preference": ["經濟", "英文"],
+      "personality_match": ["ENTJ", "ESTJ", "ENTP", "INTJ"]
+    },
+    {
+      "id": "major_017",
+      "name": "酒店管理（澳門旅遊學院）",
+      "universities": ["澳門旅遊學院"],
+      "holland_types": ["E", "S"],
+      "holland_primary": "E",
+      "admissions_2023": 120,
+      "admissions_2024": 130,
+      "total_admissions": 250,
+      "pathway": "本地升學",
+      "employment_rate": "98%",
+      "average_salary_mop": 15000,
+      "macau_industry": "五星酒店、會展業、旅遊業",
+      "description": "直接對接澳門旅遊博彩業，就業率極高",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "澳門旅遊學院": {
+          "admissions_2024": 130,
+          "programs": ["酒店管理", "旅遊管理", "會展策劃"],
+          "specialty": "澳門旅遊業人才搖籃"
+        }
+      },
+      "tme_preference": ["英文", "經濟"],
+      "personality_match": ["ESFP", "ENFP", "ESTP", "ESFJ"]
+    },
+    {
+      "id": "major_018",
+      "name": "電腦科學（澳門科技大學）",
+      "universities": ["澳門科技大學"],
+      "holland_types": ["I", "R"],
+      "holland_primary": "I",
+      "admissions_2023": 90,
+      "admissions_2024": 100,
+      "total_admissions": 190,
+      "pathway": "本地升學",
+      "employment_rate": "97%",
+      "average_salary_mop": 17000,
+      "macau_industry": "科技創新、博彩IT、金融科技",
+      "description": "澳門科技類熱門專業，AI和大數據方向",
+      "study_duration": "4年",
+      "key_universities_detail": {
+        "澳門科技大學": {
+          "admissions_2024": 100,
+          "programs": ["電腦科學", "人工智能", "軟件工程"],
+          "specialty": "科技創新導向"
+        }
+      },
+      "tme_preference": ["數學", "資訊科技"],
+      "personality_match": ["INTJ", "INTP", "ISTJ", "ISTP"]
+    },
+    {
+      "id": "major_019",
+      "name": "傳播學（澳門大學）",
+      "universities": ["澳門大學"],
+      "holland_types": ["A", "E"],
+      "holland_primary": "A",
+      "admissions_2023": 60,
+      "admissions_2024": 65,
+      "total_admissions": 125,
+      "pathway": "本地升學",
+      "employment_rate": "88%",
+      "average_salary_mop": 14000,
+      "macau_industry": "媒體、公關、廣告、數位行銷",
+      "description": "澳門傳媒人才培養基地，實踐機會多",
+      "study_duration": "4年",
+      "tme_preference": ["英文", "中文"],
+      "personality_match": ["ENFP", "ENTP", "INFP", "ENFJ"]
+    },
+    {
+      "id": "major_020",
+      "name": "葡語研究（澳門大學）",
+      "universities": ["澳門大學"],
+      "holland_types": ["A", "S"],
+      "holland_primary": "A",
+      "admissions_2023": 35,
+      "admissions_2024": 40,
+      "total_admissions": 75,
+      "pathway": "本地升學",
+      "employment_rate": "92%",
+      "average_salary_mop": 15000,
+      "macau_industry": "中葡貿易、外交、翻譯、教育",
+      "description": "利用澳門中葡雙語優勢，特色專業",
+      "study_duration": "4年",
+      "tme_preference": ["英文", "中文"],
+      "personality_match": ["INFP", "ENFP", "INFJ", "ISFP"]
+    }
+  ],
+
+  "joint_exam_statistics": {
+    "2024": {
+      "total_applicants": 175,
+      "total_admitted": 17,
+      "admission_rate": "9.7%",
+      "by_major": {
+        "藝術與人文": 8,
+        "商業行政法律": 5,
+        "農業林業漁業獸醫": 2,
+        "信息與通信技術": 1,
+        "工程製造建築": 1
+      }
+    },
+    "2025": {
+      "total_applicants": 134,
+      "total_admitted": 6,
+      "admission_rate": "4.5%",
+      "by_major": {
+        "藝術與人文": 3,
+        "商業行政法律": 1,
+        "信息與通信技術": 1,
+        "衛生福利": 1
+      },
+      "insight": "競爭加劇，錄取人數大幅下降"
+    }
+  },
+
+  "major_distribution_2023_24": {
+    "商業行政法律": {"count": 885, "percentage": "20.8%", "rank": 1},
+    "衛生福利": {"count": 855, "percentage": "20.1%", "rank": 2},
+    "藝術與人文": {"count": 555, "percentage": "13.1%", "rank": 3},
+    "社會科學新聞信息": {"count": 457, "percentage": "10.8%", "rank": 4},
+    "教育": {"count": 369, "percentage": "8.7%", "rank": 5},
+    "信息通信技術": {"count": 358, "percentage": "8.4%", "rank": 6},
+    "服務行業": {"count": 285, "percentage": "6.7%", "rank": 7},
+    "工程製造建築": {"count": 261, "percentage": "6.1%", "rank": 8}
+  },
+
+  "four_schools_exam_pathway": {
+    "introduction": {
+      "policy_year": 2018,
+      "description": "獲國家教育部批准，內地部分高校自2018年起以試點方式採認澳門'四校聯考'成績錄取澳門學生",
+      "exam_full_name": "澳門四高校聯合入學考試（語言科及數學科）",
+      "exam_subjects": ["語言科", "數學科"],
+      "total_universities_2025": 20,
+      "total_quota_2025": 193,
+      "new_universities_2025": ["中國地質大學（武漢）", "香港中文大學（深圳）"],
+      "advantage": "各高校會根據'四校聯考'成績自行訂定最低錄取分數線或面試等要求"
+    },
+
+    "requirements": {
+      "identity": [
+        "持有效澳門居民身份證",
+        "持《港澳居民來往內地通行證》"
+      ],
+      "exam": "參加應屆'四校聯考'",
+      "documents": [
+        "'四校聯考'科目成績",
+        "'澳門四高校聯合入學考試（語言科及數學科）'聲明書（用以核查成績）",
+        "其他高校要求文件"
+      ],
+      "university_specific": "符合相關高校報考資格"
+    },
+
+    "application_process": {
+      "step1": "參加應屆澳門四校聯考",
+      "step2": "獲取語言科及數學科成績",
+      "step3": "準備聲明書（用以核查成績）",
+      "step4": "按各高校要求直接向高校報名",
+      "step5": "提交四校聯考成績及所需文件",
+      "step6": "等待高校審核及可能的面試",
+      "step7": "獲取錄取通知",
+      "note": "藝術類、體育類專業考生可能需按高校要求參加專業考試"
+    },
+
+    "universities_2025": [
+      {
+        "province": "天津",
+        "sequence": 1,
+        "name": "南開大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "25/05/2025-10/06/2025",
+        "riasec_majors": ["I-E", "I", "A-E"],
+        "suitable_holland": ["I型", "E型", "A型"],
+        "major_examples": ["經濟學", "數學", "化學", "歷史學", "哲學"]
+      },
+      {
+        "province": "上海",
+        "sequence": 2,
+        "name": "復旦大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "15-31/05/2025",
+        "riasec_majors": ["I-E", "I", "I-S", "A-E"],
+        "suitable_holland": ["I型", "E型", "S型", "A型"],
+        "major_examples": ["經濟學", "醫學", "新聞傳播", "法學", "數學"]
+      },
+      {
+        "province": "浙江",
+        "sequence": 3,
+        "name": "浙江大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "05-16/06/2025",
+        "riasec_majors": ["I-R", "I-E", "R-I"],
+        "suitable_holland": ["I型", "R型", "E型"],
+        "major_examples": ["計算機科學", "電氣工程", "機械工程", "醫學", "管理學"]
+      },
+      {
+        "province": "福建",
+        "sequence": 4,
+        "name": "廈門大學",
+        "quota": 10,
+        "type": "985",
+        "registration_period": "10-30/05/2025",
+        "riasec_majors": ["I-E", "E-I", "I"],
+        "suitable_holland": ["I型", "E型"],
+        "major_examples": ["經濟學", "會計學", "化學", "海洋科學", "法學"]
+      },
+      {
+        "province": "福建",
+        "sequence": 5,
+        "name": "華僑大學",
+        "quota": 30,
+        "type": "雙一流",
+        "registration_period": "至15/06/2025",
+        "riasec_majors": ["E-I", "I-E", "S-A"],
+        "suitable_holland": ["E型", "I型", "S型", "A型"],
+        "major_examples": ["工商管理", "建築學", "土木工程", "旅遊管理", "華文教育"],
+        "note": "名額最多的雙一流高校之一，適合多種興趣類型"
+      },
+      {
+        "province": "福建",
+        "sequence": 6,
+        "name": "福州大學",
+        "quota": 30,
+        "type": "211",
+        "registration_period": "至30/05/2025",
+        "riasec_majors": ["R-I", "I-R", "E-C"],
+        "suitable_holland": ["R型", "I型", "E型", "C型"],
+        "major_examples": ["化學工程", "電氣工程", "土木工程", "計算機", "會計學"],
+        "note": "工科強校，名額充足"
+      },
+      {
+        "province": "湖北",
+        "sequence": 7,
+        "name": "武漢大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "01-15/06/2025",
+        "riasec_majors": ["I-E", "I-S", "E-I"],
+        "suitable_holland": ["I型", "E型", "S型"],
+        "major_examples": ["經濟學", "法學", "測繪工程", "遙感科學", "醫學"]
+      },
+      {
+        "province": "湖北",
+        "sequence": 8,
+        "name": "華中科技大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "至31/05/2025",
+        "riasec_majors": ["I-R", "R-I", "I-S"],
+        "suitable_holland": ["I型", "R型", "S型"],
+        "major_examples": ["機械工程", "電氣工程", "計算機科學", "臨床醫學", "光電信息"]
+      },
+      {
+        "province": "湖北",
+        "sequence": 9,
+        "name": "華中師範大學",
+        "quota": 5,
+        "type": "211",
+        "registration_period": "26-30/05/2025",
+        "riasec_majors": ["S-A", "I-S", "A-E"],
+        "suitable_holland": ["S型", "A型", "I型"],
+        "major_examples": ["教育學", "心理學", "中文", "歷史學", "新聞傳播"]
+      },
+      {
+        "province": "湖北",
+        "sequence": 10,
+        "name": "湖北大學",
+        "quota": 5,
+        "type": "雙一流",
+        "registration_period": "至10/06/2025",
+        "riasec_majors": ["I", "S-A", "E-I"],
+        "suitable_holland": ["I型", "S型", "E型", "A型"],
+        "major_examples": ["材料科學", "化學", "生物學", "教育學", "新聞傳播"]
+      },
+      {
+        "province": "湖北",
+        "sequence": 11,
+        "name": "中國地質大學（武漢）",
+        "quota": 38,
+        "type": "211",
+        "registration_period": "至10/06/2025",
+        "new_2025": true,
+        "riasec_majors": ["R-I", "I", "E-I"],
+        "suitable_holland": ["R型", "I型", "E型"],
+        "major_examples": ["地質學", "地球物理學", "資源勘查工程", "環境科學", "寶石及材料工藝學"],
+        "specialty": "地質、資源、環境科學國內頂尖",
+        "note": "2025年新增，名額最多（38個），適合對地球科學感興趣的學生"
+      },
+      {
+        "province": "湖南",
+        "sequence": 12,
+        "name": "中南大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "01-15/06/2025",
+        "riasec_majors": ["I-S", "R-I", "I-E"],
+        "suitable_holland": ["I型", "R型", "S型"],
+        "major_examples": ["臨床醫學", "材料科學", "礦業工程", "冶金工程", "交通運輸"]
+      },
+      {
+        "province": "廣東",
+        "sequence": 13,
+        "name": "中山大學",
+        "quota": 10,
+        "type": "985",
+        "registration_period": "01-12/06/2025",
+        "riasec_majors": ["I-E", "I-S", "E-I", "A-E"],
+        "suitable_holland": ["I型", "E型", "S型", "A型"],
+        "major_examples": ["臨床醫學", "工商管理", "經濟學", "中文", "歷史學"],
+        "note": "廣東省最佳綜合性大學，距離澳門近"
+      },
+      {
+        "province": "廣東",
+        "sequence": 14,
+        "name": "暨南大學",
+        "quota": 30,
+        "type": "211",
+        "registration_period": "12-23/05/2025",
+        "riasec_majors": ["E-I", "I-E", "A-E", "S-A"],
+        "suitable_holland": ["E型", "I型", "A型", "S型"],
+        "major_examples": ["新聞傳播", "經濟學", "工商管理", "臨床醫學", "華文教育"],
+        "specialty": "華僑最高學府",
+        "note": "名額充足，適合多種專業方向"
+      },
+      {
+        "province": "廣東",
+        "sequence": 15,
+        "name": "華南師範大學",
+        "quota": 5,
+        "type": "211",
+        "registration_period": "05-20/05/2025",
+        "riasec_majors": ["S-A", "I-S", "A-E"],
+        "suitable_holland": ["S型", "A型", "I型"],
+        "major_examples": ["教育學", "心理學", "體育學", "中文", "外語"]
+      },
+      {
+        "province": "廣東",
+        "sequence": 16,
+        "name": "廣州大學",
+        "quota": 5,
+        "type": "雙一流",
+        "registration_period": "01-12/06/2025",
+        "riasec_majors": ["I", "E-I", "S-A"],
+        "suitable_holland": ["I型", "E型", "S型", "A型"],
+        "major_examples": ["土木工程", "網絡空間安全", "教育學", "新聞傳播", "設計學"]
+      },
+      {
+        "province": "廣東",
+        "sequence": 17,
+        "name": "華南理工大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "至30/05/2025",
+        "riasec_majors": ["R-I", "I-R", "E-I"],
+        "suitable_holland": ["R型", "I型", "E型"],
+        "major_examples": ["建築學", "機械工程", "化學工程", "計算機科學", "材料科學"]
+      },
+      {
+        "province": "廣東",
+        "sequence": 18,
+        "name": "華南農業大學",
+        "quota": 20,
+        "type": "雙一流",
+        "registration_period": "02-13/06/2025",
+        "riasec_majors": ["R-I", "I", "S"],
+        "suitable_holland": ["R型", "I型", "S型"],
+        "major_examples": ["農學", "園藝", "動物醫學", "食品科學", "風景園林"],
+        "note": "名額較多，適合對農業、生命科學感興趣的學生"
+      },
+      {
+        "province": "廣東",
+        "sequence": 19,
+        "name": "香港中文大學（深圳）",
+        "quota": 5,
+        "type": "新型大學",
+        "registration_period": "至31/05/2025 17:00",
+        "new_2025": true,
+        "riasec_majors": ["I-E", "E-I", "I"],
+        "suitable_holland": ["I型", "E型"],
+        "major_examples": ["經濟學", "金融學", "計算機科學", "電子工程", "翻譯學"],
+        "specialty": "國際化辦學、全英文授課、與香港中大學位互認",
+        "note": "2025年新增，國際化程度高，全英授課"
+      },
+      {
+        "province": "陝西",
+        "sequence": 20,
+        "name": "西安交通大學",
+        "quota": 5,
+        "type": "985",
+        "registration_period": "15-31/05/2025",
+        "riasec_majors": ["I-R", "E-I", "R-I"],
+        "suitable_holland": ["I型", "R型", "E型"],
+        "major_examples": ["能源動力", "電氣工程", "機械工程", "管理科學", "醫學"]
+      }
+    ],
+
+    "statistics": {
+      "by_type": {
+        "985工程": {
+          "count": 10,
+          "quota": 65,
+          "universities": ["南開大學", "復旦大學", "浙江大學", "廈門大學", "武漢大學", "華中科技大學", "中南大學", "中山大學", "華南理工大學", "西安交通大學"]
+        },
+        "211工程": {
+          "count": 6,
+          "quota": 113,
+          "universities": ["福州大學", "華中師範大學", "中國地質大學（武漢）", "暨南大學", "華南師範大學"]
+        },
+        "雙一流": {
+          "count": 4,
+          "quota": 55,
+          "universities": ["華僑大學", "湖北大學", "廣州大學", "華南農業大學"]
+        },
+        "新型大學": {
+          "count": 1,
+          "quota": 5,
+          "universities": ["香港中文大學（深圳）"]
+        }
+      },
+      "by_region": {
+        "廣東": {
+          "count": 7,
+          "quota": 80,
+          "advantage": "距離澳門最近，生活便利，升學首選區域"
+        },
+        "湖北": {
+          "count": 5,
+          "quota": 58,
+          "advantage": "教育資源豐富，名校雲集"
+        },
+        "福建": {
+          "count": 3,
+          "quota": 70,
+          "advantage": "名額充足，華僑大學、福州大學各30名額"
+        },
+        "其他": {
+          "count": 5,
+          "quota": 30,
+          "universities": ["天津", "上海", "浙江", "湖南", "陝西"]
+        }
+      },
+      "top_quota_universities": [
+        {"name": "中國地質大學（武漢）", "quota": 38, "type": "211", "note": "2025年新增，名額最多"},
+        {"name": "華僑大學", "quota": 30, "type": "雙一流", "note": "適合多種專業"},
+        {"name": "福州大學", "quota": 30, "type": "211", "note": "工科強校"},
+        {"name": "暨南大學", "quota": 30, "type": "211", "note": "華僑最高學府"},
+        {"name": "華南農業大學", "quota": 20, "type": "雙一流", "note": "農業生命科學"}
+      ]
+    },
+
+    "application_strategy": {
+      "recommended_combination": "3衝刺 + 5穩妥 + 3保底（共11所高校）",
+      "sprint_universities": {
+        "description": "985頂尖高校，名額少但聲譽高",
+        "list": ["復旦大學", "浙江大學", "中山大學", "武漢大學", "華中科技大學"],
+        "quota_total": 30,
+        "success_rate": "10-20%"
+      },
+      "stable_universities": {
+        "description": "211或雙一流高校，名額較多",
+        "list": ["暨南大學", "華僑大學", "福州大學", "華南師範大學", "華中師範大學"],
+        "quota_total": 75,
+        "success_rate": "40-60%"
+      },
+      "safety_universities": {
+        "description": "名額充足，錄取機會大",
+        "list": ["中國地質大學（武漢）", "華南農業大學", "湖北大學", "廣州大學"],
+        "quota_total": 68,
+        "success_rate": "70-90%"
+      },
+      "tips": [
+        "同時準備保送和四校聯考，雙重保障",
+        "優先申請名額多的高校（30名額以上）",
+        "注意各高校報名時間不同，建議制作時間表",
+        "華南地區高校（廣東、福建）距離近，生活便利",
+        "提前準備四校聯考成績聲明書",
+        "藝術體育類專業需額外準備專業考試",
+        "關注新增高校：中國地質大學38名額、香港中大（深圳）國際化"
+      ]
+    },
+
+    "comparison_with_other_pathways": {
+      "保送生": {
+        "quota_2024": 1305,
+        "advantage": "名額最多，競爭相對溫和",
+        "difficulty": "中等",
+        "priority": "第1優先",
+        "recommendation": "首選升學路徑"
+      },
+      "四校聯考": {
+        "quota_2025": 193,
+        "advantage": "直接採認成績，高校選擇20所，包含多所985/211名校",
+        "difficulty": "中等",
+        "priority": "第2優先",
+        "recommendation": "與保送同時準備，增加錄取機會"
+      },
+      "本地升學": {
+        "quota": "約2000+",
+        "advantage": "在家就讀，費用較低，本地認可度高",
+        "difficulty": "容易",
+        "priority": "第3優先",
+        "recommendation": "保底選擇，UM/MUST質量優良"
+      },
+      "聯招": {
+        "quota_2025": 6,
+        "advantage": "高校選擇最多",
+        "difficulty": "極難（4.5%錄取率）",
+        "priority": "第5優先",
+        "recommendation": "不推薦作為主要升學路徑"
+      }
+    },
+
+    "priority_ranking": "第1優先：保送（1305人）> 第2優先：四校聯考（193人）> 第3優先：本地升學（UM/MUST/IFTM）> 第4優先：台港海外 > 第5優先：聯招（6人，慎重）",
+
+    "contact": {
+      "department": "教育及青年發展局（DSEDJ）",
+      "phone": "83972860",
+      "email": "exam@dsedj.gov.mo",
+      "website": "https://www.dsedj.gov.mo"
+    },
+
+    "important_notes": [
+      "四校聯考成績聲明書必須準備，用於高校核查成績",
+      "各高校會自行訂定最低錄取分數線或面試要求",
+      "藝術類、體育類專業可能需要參加專業考試",
+      "報名時間各高校不同，5月至6月為主要報名期",
+      "2025年新增2所高校：中國地質大學（武漢）38名額、香港中文大學（深圳）5名額",
+      "建議同時申請多所高校，採用'衝刺-穩妥-保底'策略"
+    ]
+  }
+}
+

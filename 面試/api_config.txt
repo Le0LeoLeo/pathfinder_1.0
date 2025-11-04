@@ -1,0 +1,11 @@
+# 百度AI API 配置
+# 使用您之前提供的千帆API密鑰
+
+# 千帆API配置
+QIANFAN_API_KEY=bce-v3/ALTAK-karvq9B488zcunFR6MY8a/63aba77346c68bd79586adce333d65e6ca9dcd61
+
+# 注意：千帆API使用不同的認證方式，不需要APP ID和Secret Key
+# 但我們仍需要百度AI開放平台的配置用於語音服務
+APP_ID=your_app_id_here
+API_KEY=your_api_key_here
+SECRET_KEY=your_secret_key_here

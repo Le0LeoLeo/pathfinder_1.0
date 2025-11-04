@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.youthcareerguide.app.ui.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_interview"
+            app:destination="@id/navigation_interview" />
+        <action
+            android:id="@+id/action_home_to_ai_assistant"
+            app:destination="@id/navigation_ai_assistant" />
+        <action
+            android:id="@+id/action_home_to_resume"
+            app:destination="@id/navigation_resume" />
+        <action
+            android:id="@+id/action_home_to_university"
+            app:destination="@id/navigation_university" />
+        <action
+            android:id="@+id/action_home_to_settings"
+            app:destination="@id/navigation_settings" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_interview"
+        android:name="com.youthcareerguide.app.ui.interview.InterviewFragment"
+        android:label="@string/nav_interview"
+        tools:layout="@layout/fragment_interview">
+        <action
+            android:id="@+id/action_interview_to_interview_history"
+            app:destination="@id/navigation_interview_history" />
+        <action
+            android:id="@+id/action_interview_to_interview_settings"
+            app:destination="@id/navigation_interview_settings" />
+        <action
+            android:id="@+id/action_interview_to_home"
+            app:destination="@id/navigation_home" />
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/navigation_ai_assistant"
+        android:name="com.youthcareerguide.app.ui.ai_assistant.AiAssistantFragment"
+        android:label="@string/nav_assistant"
+        tools:layout="@layout/fragment_ai_assistant">
+        <action
+            android:id="@+id/action_ai_assistant_to_home"
+            app:destination="@id/navigation_home" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_resume"
+        android:name="com.youthcareerguide.app.ui.resume.ResumeFragment"
+        android:label="履歷編寫"
+        tools:layout="@layout/fragment_resume">
+        <action
+            android:id="@+id/action_resume_to_home"
+            app:destination="@id/navigation_home" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_university"
+        android:name="com.youthcareerguide.app.ui.university.UniversityFragment"
+        android:label="@string/nav_university"
+        tools:layout="@layout/fragment_university">
+        <action
+            android:id="@+id/action_university_to_home"
+            app:destination="@id/navigation_home" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.youthcareerguide.app.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_edit_profile"
+            app:destination="@id/navigation_edit_profile" />
+    </fragment>
+
+    <!-- 子頁面 -->
+    <fragment
+        android:id="@+id/navigation_interview_settings"
+        android:name="com.youthcareerguide.app.ui.interview.InterviewSettingsFragment"
+        android:label="面試設定"
+        tools:layout="@layout/fragment_interview_settings">
+        <action
+            android:id="@+id/action_interview_settings_to_interview"
+            app:destination="@id/navigation_interview" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_interview_history"
+        android:name="com.youthcareerguide.app.ui.interview.InterviewHistoryFragment"
+        android:label="面試記錄"
+        tools:layout="@layout/fragment_interview_history">
+        <action
+            android:id="@+id/action_interview_history_to_interview"
+            app:destination="@id/navigation_interview" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_edit_profile"
+        android:name="com.youthcareerguide.app.ui.settings.EditProfileFragment"
+        android:label="編輯個人資料"
+        tools:layout="@layout/fragment_edit_profile">
+        <action
+            android:id="@+id/action_edit_profile_to_settings"
+            app:destination="@id/navigation_settings" />
+    </fragment>
+
+</navigation>

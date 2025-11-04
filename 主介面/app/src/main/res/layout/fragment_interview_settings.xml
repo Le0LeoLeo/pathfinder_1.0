@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+面試設定子頁面佈局
+- 使用 MaterialSwitch 實現開關。
+- 使用 SeekBar 實現滑塊。
+-->
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="面試設定"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:titleCentered="true" />
+        
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            
+            <!-- 語音設置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/glass_card_background"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView android:text="語音設置" style="@style/TextAppearance.Material3.TitleMedium"/>
+                <TextView android:text="語音速度" android:layout_marginTop="8dp"/>
+                <SeekBar android:id="@+id/seekbar_speed" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                <TextView android:text="語音音調" android:layout_marginTop="8dp"/>
+                <SeekBar android:id="@+id/seekbar_pitch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- AI 設置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/glass_card_background"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView android:text="AI 設置" style="@style/TextAppearance.Material3.TitleMedium"/>
+                 <!-- 其他滑塊 -->
+            </LinearLayout>
+
+            <!-- 其他設置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:background="@drawable/glass_card_background"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_auto_save"
+                    android:text="自動儲存記錄"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"/>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_emotion_detection"
+                    android:text="情緒檢測"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_save"
+                android:text="儲存設定"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:backgroundTint="@color/button_primary_light"
+                android:textColor="@android:color/white"/>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

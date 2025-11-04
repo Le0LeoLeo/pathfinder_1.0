@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/background_gradient"
+    android:padding="@dimen/spacing_large">
+
+    <!-- 標題 -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🎤 模擬面試"
+        style="@style/TextAppearance.Material3.DisplaySmall"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/spacing_large"
+        android:textColor="@color/on_background" />
+
+    <!-- 測試半透明按鈕 -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/test_glass_button"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="測試半透明按鈕"
+        android:textColor="@android:color/white"
+        android:background="@drawable/glass_button_primary"
+        android:layout_marginBottom="@dimen/spacing_medium" />
+
+
+    <!-- 整合的對話區域 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="@dimen/spacing_large"
+        app:cardCornerRadius="@dimen/card_corner_radius"
+        app:cardElevation="@dimen/card_elevation"
+        app:cardBackgroundColor="@color/surface">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="@dimen/spacing_medium">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 對話內容顯示 -->
+                <TextView
+                    android:id="@+id/dialogueText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="💬 對話將在這裡顯示"
+                    style="@style/TextAppearance.Material3.BodyLarge"
+                    android:background="@drawable/dialogue_content_background"
+                    android:padding="@dimen/spacing_medium"
+                    android:layout_marginBottom="@dimen/spacing_small"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/on_surface"
+                    android:elevation="2dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 反饋區域已移除 - 反饋將在面試完成後顯示 -->
+
+    <!-- 情緒顯示 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_medium"
+        app:cardCornerRadius="@dimen/card_corner_radius"
+        app:cardElevation="@dimen/card_elevation"
+        app:cardBackgroundColor="@color/surface">
+
+        <TextView
+            android:id="@+id/emotionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="😊 情緒: 中性"
+            style="@style/TextAppearance.Material3.TitleMedium"
+            android:gravity="center"
+            android:textColor="@color/primary"
+            android:padding="@dimen/spacing_small"
+            android:layout_marginBottom="@dimen/spacing_small" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 狀態顯示 -->
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="✅ 準備開始"
+        style="@style/TextAppearance.Material3.TitleMedium"
+        android:gravity="center"
+        android:textColor="@color/on_surface"
+        android:background="@drawable/status_background"
+        android:padding="@dimen/spacing_small"
+        android:layout_marginBottom="@dimen/spacing_large"
+        android:elevation="2dp" />
+
+    <!-- 按鈕區域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/spacing_medium">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartStop"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height_large"
+            android:layout_weight="1"
+            android:text="🎙️ 開始錄音"
+            android:layout_marginEnd="@dimen/spacing_medium"
+            app:backgroundTint="@android:color/transparent"
+            app:rippleColor="@color/glass_primary_30"
+            android:background="@drawable/simple_glass_button_primary"
+            android:textColor="@android:color/white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPauseResume"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height_large"
+            android:layout_weight="1"
+            android:text="⏸️ 暫停"
+            android:layout_marginStart="@dimen/spacing_medium"
+            app:backgroundTint="@android:color/transparent"
+            app:rippleColor="@color/glass_dark_30"
+            android:background="@drawable/simple_glass_button_outlined"
+            android:textColor="@android:color/white" />
+
+    </LinearLayout>
+
+    <!-- 結束面試按鈕 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEndInterview"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height_large"
+        android:text="🏁 結束面試"
+        app:backgroundTint="@android:color/transparent"
+        app:rippleColor="@color/glass_dark_30"
+        android:background="@drawable/simple_glass_button_outlined"
+        android:textColor="@android:color/white" />
+
+</LinearLayout>

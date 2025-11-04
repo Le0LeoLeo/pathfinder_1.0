@@ -1,0 +1,326 @@
+rules_version = '2';
+
+/**
+ * Firebase Cloud Firestore 安全規則
+ * 
+ * 功能：
+ * - 基於角色的訪問控制 (RBAC)
+ * - 資料驗證
+ * - 防止未授權訪問
+ * 
+ * 角色定義：
+ * - admin: 完整權限
+ * - editor: 可編輯大學資料
+ * - student: 可讀取資料，管理個人收藏
+ * - guest: 僅可讀取公開資料
+ * 
+ * @author Youth Career Guide Team
+ * @since 2024-10-25
+ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================== 輔助函數 ====================
+    
+    /**
+     * 檢查用戶是否已認證
+     */
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    /**
+     * 檢查用戶是否為管理員
+     */
+    function isAdmin() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    /**
+     * 檢查用戶是否為編輯者或管理員
+     */
+    function isEditor() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor'];
+    }
+    
+    /**
+     * 檢查用戶是否為學生
+     */
+    function isStudent() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student';
+    }
+    
+    /**
+     * 檢查用戶是否為資料擁有者
+     */
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    /**
+     * 驗證資料大小限制
+     */
+    function isValidSize(data, maxSize) {
+      return request.resource.size <= maxSize;
+    }
+    
+    /**
+     * 驗證字串長度
+     */
+    function isValidString(str, minLen, maxLen) {
+      return str is string && str.size() >= minLen && str.size() <= maxLen;
+    }
+    
+    /**
+     * 驗證必填欄位
+     */
+    function hasRequiredFields(data, fields) {
+      return fields.hasAll(data.keys());
+    }
+    
+    // ==================== 大學資料 ====================
+    
+    /**
+     * 大學基本資訊
+     * - 所有人可讀
+     * - 僅編輯者可寫
+     */
+    match /universities/{universityId} {
+      // 讀取權限：公開
+      allow read: if true;
+      
+      // 寫入權限：僅編輯者
+      allow create: if isEditor() && 
+                       isValidUniversity(request.resource.data);
+      
+      allow update: if isEditor() && 
+                       isValidUniversity(request.resource.data);
+      
+      // 刪除權限：僅管理員
+      allow delete: if isAdmin();
+      
+      /**
+       * 學科資訊子集合
+       */
+      match /departments/{departmentId} {
+        allow read: if true;
+        allow write: if isEditor() && 
+                        isValidDepartment(request.resource.data);
+      }
+      
+      /**
+       * 入學要求子集合
+       */
+      match /admissions/{admissionId} {
+        allow read: if true;
+        allow write: if isEditor() && 
+                        isValidAdmission(request.resource.data);
+      }
+      
+      /**
+       * 校園設施子集合
+       */
+      match /facilities/{facilityId} {
+        allow read: if true;
+        allow write: if isEditor();
+      }
+      
+      /**
+       * 大學新聞子集合
+       */
+      match /news/{newsId} {
+        allow read: if true;
+        allow write: if isEditor() && 
+                        isValidNews(request.resource.data);
+        
+        // 允許已認證用戶更新瀏覽數和點讚數
+        allow update: if isAuthenticated() && 
+                         onlyUpdatingMetrics(request.resource.data);
+      }
+    }
+    
+    // ==================== 使用者資料 ====================
+    
+    /**
+     * 使用者基本資料
+     * - 僅擁有者可讀寫
+     * - 管理員可讀取所有用戶資料
+     */
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      
+      allow create: if isAuthenticated() && 
+                       isOwner(userId) &&
+                       isValidUserData(request.resource.data);
+      
+      allow update: if isOwner(userId) && 
+                       isValidUserData(request.resource.data) &&
+                       !('role' in request.resource.data.diff(resource.data).affectedKeys());
+      
+      allow delete: if isOwner(userId) || isAdmin();
+      
+      /**
+       * 使用者收藏子集合
+       */
+      match /favorites/{favoriteId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      /**
+       * 使用者搜尋歷史
+       */
+      match /searchHistory/{historyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      /**
+       * 使用者瀏覽記錄
+       */
+      match /viewHistory/{historyId} {
+        allow read, write: if isOwner(userId);
+        
+        // 自動清理超過 30 天的記錄
+        allow delete: if isOwner(userId) || 
+                         (isAdmin() && 
+                          resource.data.createdAt < request.time - duration.value(30, 'd'));
+      }
+    }
+    
+    // ==================== 分析數據 ====================
+    
+    /**
+     * 使用分析數據
+     * - 僅管理員可訪問
+     */
+    match /analytics/{document=**} {
+      allow read, write: if isAdmin();
+    }
+    
+    /**
+     * 系統日誌
+     * - 僅管理員可訪問
+     */
+    match /_migration_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+    
+    match /_system_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+    
+    // ==================== 資料驗證函數 ====================
+    
+    /**
+     * 驗證大學資料格式
+     */
+    function isValidUniversity(data) {
+      return hasRequiredFields(data, ['id', 'name', 'city']) &&
+             isValidString(data.name, 2, 100) &&
+             isValidString(data.city, 2, 50) &&
+             (
+               !('type' in data) || 
+               data.type in ['PUBLIC', 'PRIVATE', 'TECHNICAL', 'VOCATIONAL']
+             );
+    }
+    
+    /**
+     * 驗證學科資料格式
+     */
+    function isValidDepartment(data) {
+      return hasRequiredFields(data, ['id', 'universityId', 'name', 'category']) &&
+             isValidString(data.name, 2, 100) &&
+             isValidString(data.category, 2, 50);
+    }
+    
+    /**
+     * 驗證入學要求資料格式
+     */
+    function isValidAdmission(data) {
+      return hasRequiredFields(data, ['id', 'universityId', 'year', 'level']) &&
+             data.year is int &&
+             data.year >= 2020 &&
+             data.year <= 2030 &&
+             data.level in ['UNDERGRADUATE', 'GRADUATE', 'PHD'];
+    }
+    
+    /**
+     * 驗證新聞資料格式
+     */
+    function isValidNews(data) {
+      return hasRequiredFields(data, ['id', 'universityId', 'title', 'category']) &&
+             isValidString(data.title, 5, 200) &&
+             isValidString(data.category, 2, 50);
+    }
+    
+    /**
+     * 驗證使用者資料格式
+     */
+    function isValidUserData(data) {
+      return hasRequiredFields(data, ['uid', 'email', 'role']) &&
+             data.email is string &&
+             data.email.matches('.*@.*\\..*') &&
+             data.role in ['admin', 'editor', 'student', 'guest'];
+    }
+    
+    /**
+     * 檢查是否只更新了新聞的 metrics（瀏覽數、點讚數）
+     */
+    function onlyUpdatingMetrics(newData) {
+      let affectedKeys = newData.diff(resource.data).affectedKeys();
+      return affectedKeys.hasOnly(['metadata']) &&
+             (
+               !('metadata' in newData) ||
+               newData.metadata.diff(resource.data.metadata).affectedKeys()
+                 .hasOnly(['views', 'likes'])
+             );
+    }
+    
+    // ==================== 速率限制（防止濫用）====================
+    
+    /**
+     * 限制寫入速率
+     * 注意：Firestore 本身沒有內建速率限制，
+     * 實際應用中應結合 Firebase App Check 和 Cloud Functions
+     */
+    
+    // ==================== 預設規則 ====================
+    
+    /**
+     * 預設拒絕所有未匹配的路徑
+     */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/**
+ * 使用說明：
+ * 
+ * 1. 部署規則：
+ *    firebase deploy --only firestore:rules
+ * 
+ * 2. 測試規則：
+ *    - 使用 Firebase Console 的規則模擬器
+ *    - 或使用 Firebase Emulator Suite 進行本地測試
+ * 
+ * 3. 監控規則：
+ *    - 在 Firebase Console 查看規則使用情況
+ *    - 啟用 Firestore 審核日誌
+ * 
+ * 4. 最佳實踐：
+ *    - 定期審查和更新規則
+ *    - 使用 Firebase App Check 防止未授權的 API 訪問
+ *    - 啟用 Cloud Functions 進行額外驗證
+ *    - 監控異常訪問模式
+ * 
+ * 5. 效能考量：
+ *    - 規則中的 get() 呼叫會增加延遲和成本
+ *    - 考慮使用自訂聲明 (Custom Claims) 來儲存角色資訊
+ *    - 使用快取策略減少不必要的規則檢查
+ */
+

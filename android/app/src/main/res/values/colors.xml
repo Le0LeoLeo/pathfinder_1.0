@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- 澳门主题色彩 -->
+    <color name="macau_red">#D52B1E</color>
+    <color name="macau_green">#0066CC</color>
+    <color name="macau_gold">#FFD700</color>
+    <color name="macau_blue">#1E3A8A</color>
+    
+    <!-- Material Design 3 色彩 -->
+    <color name="md_theme_light_primary">#D52B1E</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#1E3A8A</color>
+    <color name="md_theme_light_onPrimaryContainer">#FFFFFF</color>
+    <color name="md_theme_light_secondary">#1E3A8A</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#FFD700</color>
+    <color name="md_theme_light_onSecondaryContainer">#000000</color>
+    <color name="md_theme_light_tertiary">#FFD700</color>
+    <color name="md_theme_light_onTertiary">#000000</color>
+    <color name="md_theme_light_tertiaryContainer">#0066CC</color>
+    <color name="md_theme_light_onTertiaryContainer">#FFFFFF</color>
+    <color name="md_theme_light_error">#BA1A1A</color>
+    <color name="md_theme_light_errorContainer">#FFDAD6</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+    <color name="md_theme_light_background">#FAFAFA</color>
+    <color name="md_theme_light_onBackground">#1A1A1A</color>
+    <color name="md_theme_light_surface">#FAFAFA</color>
+    <color name="md_theme_light_onSurface">#1A1A1A</color>
+    <color name="md_theme_light_surfaceVariant">#F0F0F0</color>
+    <color name="md_theme_light_onSurfaceVariant">#666666</color>
+    <color name="md_theme_light_outline">#73777F</color>
+    <color name="md_theme_light_inverseOnSurface">#F1F0F4</color>
+    <color name="md_theme_light_inverseSurface">#313033</color>
+    <color name="md_theme_light_inversePrimary">#D52B1E</color>
+    
+    <!-- 简化版本 -->
+    <color name="primary">#D52B1E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#1E3A8A</color>
+    <color name="on_primary_container">#FFFFFF</color>
+    <color name="secondary">#1E3A8A</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#FFD700</color>
+    <color name="on_secondary_container">#000000</color>
+    <color name="tertiary">#FFD700</color>
+    <color name="on_tertiary">#000000</color>
+    <color name="tertiary_container">#0066CC</color>
+    <color name="on_tertiary_container">#FFFFFF</color>
+    <color name="error">#BA1A1A</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="error_on_container">#410002</color>
+    <color name="background">#FAFAFA</color>
+    <color name="on_background">#1A1A1A</color>
+    <color name="surface">#FAFAFA</color>
+    <color name="on_surface">#1A1A1A</color>
+    <color name="surface_variant">#F0F0F0</color>
+    <color name="on_surface_variant">#666666</color>
+    <color name="outline">#73777F</color>
+    <color name="surface_inverse">#313033</color>
+    <color name="on_surface_inverse">#F1F0F4</color>
+    <color name="primary_inverse">#D52B1E</color>
+</resources>
+
+
+
+

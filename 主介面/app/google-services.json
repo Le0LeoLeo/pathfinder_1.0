@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "182638554959",
+    "project_id": "cpaapp-8c4d6",
+    "storage_bucket": "cpaapp-8c4d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:182638554959:android:6b8e754849c2b44cc1df3a",
+        "android_client_info": {
+          "package_name": "com.youthcareerguide.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAArNThrMJ2LZ0QixT4MGCgZ7ZrrxN541s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

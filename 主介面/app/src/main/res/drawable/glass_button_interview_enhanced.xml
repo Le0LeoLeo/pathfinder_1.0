@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <!-- 按下時的增強漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="@color/glass_interview_80"
+                android:centerColor="@color/glass_interview_60"
+                android:endColor="@color/glass_interview_40" />
+            <corners android:radius="20dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/glass_interview_60" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <!-- 聚焦時的增強漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="@color/glass_interview_70"
+                android:centerColor="@color/glass_interview_50"
+                android:endColor="@color/glass_interview_30" />
+            <corners android:radius="20dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/glass_interview_50" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <!-- 正常狀態的增強漸層效果 -->
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="@color/glass_interview_60"
+                android:centerColor="@color/glass_interview_40"
+                android:endColor="@color/glass_interview_20" />
+            <corners android:radius="20dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/glass_interview_40" />
+        </shape>
+    </item>
+</selector>

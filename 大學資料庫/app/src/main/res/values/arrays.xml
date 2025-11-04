@@ -1,0 +1,15 @@
+<resources>
+    <string-array name="sort_options">
+        <item>名稱 ↑</item>
+        <item>名稱 ↓</item>
+        <item>排名 ↑</item>
+        <item>排名 ↓</item>
+        <item>學費 ↑</item>
+        <item>學費 ↓</item>
+        <item>外部排名 ↑</item>
+        <item>外部排名 ↓</item>
+        <item>外部分數 ↓</item>
+    </string-array>
+</resources>
+
+

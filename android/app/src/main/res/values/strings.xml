@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">澳門升學AI助手</string>
+    <string name="chat_title">AI智能諮詢</string>
+    <string name="send_message">發送消息</string>
+    <string name="clear_chat">清空聊天</string>
+    <string name="input_hint">請輸入您的問題...</string>
+    <string name="ai_thinking">AI正在思考中...</string>
+    <string name="quick_actions">快速提問</string>
+    <string name="welcome_message">歡迎使用澳門升學AI助手！</string>
+</resources>
+
+
+
+

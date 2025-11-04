@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.unidb.app-mergeDebugResources-43:/layout/item_university.xml",
+        "source": "com.example.unidb.app-main-46:/layout/item_university.xml"
+    },
+    {
+        "merged": "com.example.unidb.app-mergeDebugResources-43:/layout/activity_main.xml",
+        "source": "com.example.unidb.app-main-46:/layout/activity_main.xml"
+    }
+]

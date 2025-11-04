@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 應用內部文件 -->
+    <files-path name="internal_files" path="." />
+    
+    <!-- 外部儲存下載目錄 -->
+    <external-path name="downloads" path="Download/YouthCareerGuide/" />
+    
+    <!-- 外部儲存文件 -->
+    <external-path name="external_files" path="." />
+    
+    <!-- 快取目錄 -->
+    <cache-path name="cache_files" path="." />
+</paths>

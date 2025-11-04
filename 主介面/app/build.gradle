@@ -1,0 +1,253 @@
+// 主應用程式模組的 build.gradle
+// 這是整個 App 的入口點，整合所有功能模組
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.devtools.ksp'
+    id 'dagger.hilt.android.plugin'
+    id 'kotlin-parcelize'
+    // Add the Google services Gradle plugin
+    id 'com.google.gms.google-services'
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+android {
+    namespace 'com.youthcareerguide.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.youthcareerguide.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+
+    // API 配置 - 从 local.properties 读取
+    def localProps = new Properties()
+    def localPropsFile = rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+        localProps.load(new FileInputStream(localPropsFile))
+        def qianfanKey = localProps.getProperty('BAIDU_QIANFAN_API_KEY', "")
+        def qianfanSecret = localProps.getProperty('BAIDU_QIANFAN_SECRET_KEY', "")
+        def deepSeekKey = localProps.getProperty('DEEPSEEK_API_KEY', "")
+        def baiduOcrKey = localProps.getProperty('BAIDU_OCR_API_KEY', "")
+        def baiduOcrSecret = localProps.getProperty('BAIDU_OCR_SECRET_KEY', "")
+        def serpApiKey = localProps.getProperty('SERPAPI_KEY', "")
+        buildConfigField 'String', 'BAIDU_QIANFAN_API_KEY', '"' + qianfanKey + '"'
+        buildConfigField 'String', 'BAIDU_QIANFAN_SECRET_KEY', '"' + qianfanSecret + '"'
+        buildConfigField 'String', 'DEEPSEEK_API_KEY', '"' + deepSeekKey + '"'
+        buildConfigField 'String', 'BAIDU_OCR_API_KEY', '"' + baiduOcrKey + '"'
+        buildConfigField 'String', 'BAIDU_OCR_SECRET_KEY', '"' + baiduOcrSecret + '"'
+        buildConfigField 'String', 'SERPAPI_KEY', '"' + serpApiKey + '"'
+    } else {
+        // 默认值（仅用于开发，请配置 local.properties）
+        buildConfigField 'String', 'BAIDU_QIANFAN_API_KEY', '""'
+        buildConfigField 'String', 'BAIDU_QIANFAN_SECRET_KEY', '""'
+        buildConfigField 'String', 'DEEPSEEK_API_KEY', '""'
+        buildConfigField 'String', 'BAIDU_OCR_API_KEY', '""'
+        buildConfigField 'String', 'BAIDU_OCR_SECRET_KEY', '""'
+        buildConfigField 'String', 'SERPAPI_KEY', '""'
+    }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        // 确保使用 UTF-8 编码编译 Java 文件
+        encoding = 'UTF-8'
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+        // Kotlin 编译器默认使用 UTF-8，但显式设置更清晰
+        freeCompilerArgs += ['-Xjvm-default=all']
+    }
+
+    buildFeatures {
+        compose true
+        viewBinding true
+        dataBinding true
+        buildConfig true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.4'
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    // 核心模組
+    implementation project(':core:common')
+    implementation project(':core:data')
+    implementation project(':core:ui')
+    implementation project(':core:navigation')
+    implementation project(':core:network')
+
+    // 功能模組
+    implementation project(':feature:home')
+    implementation project(':feature:settings')
+    implementation project(':feature:interview')
+    implementation project(':feature:ai_assistant')
+    implementation project(':feature:university')
+    implementation project(':feature:auth')
+    implementation project(':feature:resume')
+    implementation project(':feature:assessment')
+
+    // Android 核心依賴
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.activity:activity-compose:1.8.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // Jetpack Compose
+    implementation "androidx.compose.ui:ui:1.5.4"
+    implementation "androidx.compose.ui:ui-tooling-preview:1.5.4"
+    implementation "androidx.compose.material3:material3:1.2.1"
+    implementation "androidx.compose.material:material-icons-extended:1.5.4"
+    implementation "androidx.compose.foundation:foundation:1.5.4"
+    implementation "androidx.compose.runtime:runtime-livedata:1.5.4"
+
+    // Accompanist Pager for swipeable pages
+    implementation "com.google.accompanist:accompanist-pager:0.32.0"
+    implementation "com.google.accompanist:accompanist-pager-indicators:0.32.0"
+
+    // Navigation
+    implementation "androidx.navigation:navigation-compose:2.7.4"
+    implementation "androidx.navigation:navigation-fragment-ktx:2.7.4"
+    implementation "androidx.navigation:navigation-ui-ktx:2.7.4"
+
+    // ViewModel 和 LiveData
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+
+    // Room 資料庫 (app模組需要直接依賴)
+    implementation 'androidx.room:room-runtime:2.6.0'
+    implementation 'androidx.room:room-ktx:2.6.0'
+    ksp 'androidx.room:room-compiler:2.6.0'
+
+    // 面試功能依賴
+    // 百度AI SDK（排除舊版BouncyCastle）
+    implementation('com.baidu.aip:java-sdk:4.16.8') {
+        exclude group: 'org.bouncycastle', module: 'bcprov-jdk15on'
+        exclude group: 'org.bouncycastle', module: 'bcpkix-jdk15on'
+    }
+
+    // 網路請求
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // JSoup (網頁爬取)
+    implementation 'org.jsoup:jsoup:1.17.2'
+
+    // TensorFlow Lite (情緒檢測) - 使用較新版本避免衝突
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
+
+    // WebView (JavaScript情緒檢測)
+    implementation 'androidx.webkit:webkit:1.8.0'
+
+    // 音頻處理
+    implementation 'androidx.media:media:1.7.0'
+
+    // 權限處理
+    implementation 'com.karumi:dexter:6.2.3'
+
+    // 圖片處理
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // JSON處理
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // PDF 處理 - 使用 iText 專業 PDF 生成
+    implementation 'com.itextpdf:itext7-core:7.2.5'
+    implementation 'com.itextpdf:html2pdf:4.0.5'
+    
+    // 圖片處理和轉換
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.github.bumptech.glide:compose:1.0.0-beta01'
+    
+    // 圖片裁剪和壓縮
+    implementation 'com.github.yalantis:ucrop:2.2.8'
+    implementation 'id.zelory:compressor:3.0.1'
+    
+    // 加密存儲（保護敏感數據）
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    
+    // Coil 圖片加載（用於 Compose）
+    implementation 'io.coil-kt:coil-compose:2.5.0'
+    
+    // ML Kit OCR（中文識別）
+    implementation 'com.google.mlkit:text-recognition:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.0'
+
+    // 異步處理
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // 解決依賴衝突
+    implementation 'com.google.guava:guava:31.1-android'
+    configurations.all {
+        exclude group: 'com.google.guava', module: 'listenablefuture'
+        
+        // 彻底解决 BouncyCastle 版本冲突（iText 1.72 vs 百度SDK 1.70）
+        resolutionStrategy {
+            eachDependency { DependencyResolveDetails details ->
+                if (details.requested.group == 'org.bouncycastle') {
+                    // 将所有 jdk15on 版本替换为 jdk15to18
+                    def targetName = details.requested.name.replace('jdk15on', 'jdk15to18')
+                    details.useTarget "org.bouncycastle:${targetName}:1.72"
+                    details.because 'Force all BouncyCastle to 1.72 jdk15to18 for iText and Baidu SDK compatibility'
+                }
+            }
+        }
+    }
+
+    // Hilt 依賴注入
+    implementation "com.google.dagger:hilt-android:2.48"
+    ksp "com.google.dagger:hilt-compiler:2.48"
+    implementation 'androidx.hilt:hilt-navigation-compose:1.1.0'
+
+    // Firebase - 零成本方案（只使用 Auth 和 Firestore）
+    // Import the Firebase BoM
+    implementation platform('com.google.firebase:firebase-bom:33.5.1')
+    // Firebase Authentication (免費無限用戶)
+    implementation('com.google.firebase:firebase-auth-ktx')
+    // Firebase Firestore (免費 50,000 讀取/天)
+    implementation('com.google.firebase:firebase-firestore-ktx')
+    // ❌ 不添加 firebase-storage（零成本方案使用外部圖片 URL）
+    // ❌ 不添加 firebase-analytics（可選）
+
+    // 測試依賴
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.5.4"
+    debugImplementation "androidx.compose.ui:ui-tooling:1.5.4"
+    debugImplementation "androidx.compose.ui:ui-test-manifest:1.5.4"
+}

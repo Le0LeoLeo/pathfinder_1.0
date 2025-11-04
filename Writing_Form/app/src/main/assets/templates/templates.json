@@ -1,0 +1,79 @@
+[
+  {
+    "id": "simple",
+    "name": "简约",
+    "nameEn": "Simple",
+    "description": "简洁明了，适合各类职位",
+    "style": {
+      "primaryColor": "#2C3E50",
+      "secondaryColor": "#7F8C8D",
+      "textColor": "#2C3E50",
+      "backgroundColor": "#FFFFFF",
+      "fontFamily": "sans-serif",
+      "headerFontSize": 24.0,
+      "normalFontSize": 12.0,
+      "lineSpacing": 1.2,
+      "sectionSpacing": 16.0,
+      "layoutType": "single_column"
+    },
+    "sections": ["summary", "education", "workExperience", "skills", "projects"]
+  },
+  {
+    "id": "professional",
+    "name": "专业",
+    "nameEn": "Professional",
+    "description": "专业正式，适合企业应聘",
+    "style": {
+      "primaryColor": "#1A5490",
+      "secondaryColor": "#5B9BD5",
+      "textColor": "#000000",
+      "backgroundColor": "#FFFFFF",
+      "fontFamily": "serif",
+      "headerFontSize": 26.0,
+      "normalFontSize": 11.0,
+      "lineSpacing": 1.3,
+      "sectionSpacing": 18.0,
+      "layoutType": "header_content"
+    },
+    "sections": ["education", "workExperience", "skills", "projects", "achievements"]
+  },
+  {
+    "id": "creative",
+    "name": "创意",
+    "nameEn": "Creative",
+    "description": "富有创意，适合设计类职位",
+    "style": {
+      "primaryColor": "#E74C3C",
+      "secondaryColor": "#F39C12",
+      "textColor": "#2C3E50",
+      "backgroundColor": "#ECF0F1",
+      "fontFamily": "sans-serif",
+      "headerFontSize": 28.0,
+      "normalFontSize": 12.0,
+      "lineSpacing": 1.4,
+      "sectionSpacing": 20.0,
+      "layoutType": "two_column"
+    },
+    "sections": ["summary", "skills", "workExperience", "projects", "education"]
+  },
+  {
+    "id": "modern",
+    "name": "现代",
+    "nameEn": "Modern",
+    "description": "现代简洁，适合技术岗位",
+    "style": {
+      "primaryColor": "#27AE60",
+      "secondaryColor": "#16A085",
+      "textColor": "#2C3E50",
+      "backgroundColor": "#FFFFFF",
+      "fontFamily": "sans-serif",
+      "headerFontSize": 25.0,
+      "normalFontSize": 11.5,
+      "lineSpacing": 1.25,
+      "sectionSpacing": 17.0,
+      "layoutType": "single_column"
+    },
+    "sections": ["summary", "skills", "workExperience", "projects", "education", "achievements"]
+  }
+]
+

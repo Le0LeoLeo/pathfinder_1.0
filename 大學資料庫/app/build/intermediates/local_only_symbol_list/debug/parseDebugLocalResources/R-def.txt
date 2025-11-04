@@ -1,0 +1,25 @@
+R_DEF: Internal format may change without notice
+local
+array sort_options
+drawable ic_university_default
+drawable ic_university_peking
+drawable ic_university_placeholder
+drawable ic_university_tsinghua
+drawable some_id
+id btnRefresh
+id imgUniversity
+id recyclerView
+id searchView
+id some_id
+id spinnerSort
+id topBar
+id txtCity
+id txtImageDescription
+id txtInfo
+id txtName
+layout activity_main
+layout item_university
+string app_name
+string refresh_button
+string refreshing
+string search_hint

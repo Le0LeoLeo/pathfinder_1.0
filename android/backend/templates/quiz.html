@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳門升學人格測試</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang TC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            height: 8px;
+            margin: 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .welcome-screen {
+            text-align: center;
+        }
+
+        .welcome-screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .welcome-screen ul {
+            text-align: left;
+            max-width: 500px;
+            margin: 30px auto;
+            list-style: none;
+        }
+
+        .welcome-screen li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-screen {
+            display: none;
+        }
+
+        .question-title {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .result-screen {
+            display: none;
+        }
+
+        .personality-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .personality-code {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .personality-name {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .personality-desc {
+            opacity: 0.95;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .dimensions {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dimensions h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .dimension-item {
+            margin-bottom: 15px;
+        }
+
+        .dimension-label {
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .dimension-bar {
+            background: #e9ecef;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .dimension-bar-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            transition: width 1s ease;
+        }
+
+        .majors-list {
+            margin-top: 30px;
+        }
+
+        .major-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .major-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .major-name {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .match-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .major-university {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .match-reasons {
+            margin: 15px 0;
+        }
+
+        .match-reasons li {
+            color: #666;
+            margin: 8px 0;
+            padding-left: 5px;
+        }
+
+        .major-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .major-detail-item {
+            color: #666;
+        }
+
+        .major-detail-label {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .analysis-text {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #333;
+            margin-top: 20px;
+            font-family: 'Microsoft YaHei', monospace;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading::after {
+            content: '...';
+            display: inline-block;
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>澳門升學人格測試</h1>
+            <p>發現最適合您的升學專業</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- 歡迎畫面 -->
+        <div class="content welcome-screen" id="welcomeScreen">
+            <h2>歡迎參加澳門升學人格測試</h2>
+            <p>通過10道精心設計的問題，我們將：</p>
+            <ul>
+                <li>✓ 分析您的性格特質（MBTI人格類型）</li>
+                <li>✓ 了解您的學習風格和學術偏好</li>
+                <li>✓ 識別您的職業興趣方向</li>
+                <li>✓ 推薦最匹配的澳門升學專業</li>
+            </ul>
+            <p style="margin-top: 30px;">測試約需5分鐘，請根據真實情況作答。</p>
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="startQuiz()">開始測試</button>
+            </div>
+        </div>
+
+        <!-- 問題畫面 -->
+        <div class="content question-screen" id="questionScreen">
+            <div class="question-title" id="questionTitle"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>上一題</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>下一題</button>
+            </div>
+        </div>
+
+        <!-- 結果畫面 -->
+        <div class="content result-screen" id="resultScreen">
+            <div class="personality-card">
+                <div class="personality-code" id="personalityCode"></div>
+                <div class="personality-name" id="personalityName"></div>
+                <div class="personality-desc" id="personalityDesc"></div>
+            </div>
+
+            <div class="dimensions" id="dimensionsContainer"></div>
+
+            <h2 style="color: #333; margin-bottom: 20px;">為您推薦的升學專業</h2>
+            <div class="majors-list" id="majorsList"></div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="location.reload()">重新測試</button>
+                <button class="btn btn-primary" onclick="window.location.href='/'">返回諮詢</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userId = 'user_' + Date.now();
+        let currentQuestion = null;
+        let selectedAnswer = null;
+
+        async function startQuiz() {
+            try {
+                const response = await fetch('/quiz/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('welcomeScreen').style.display = 'none';
+                    document.getElementById('questionScreen').style.display = 'block';
+                    showQuestion(data.first_question, 1, data.total_questions);
+                }
+            } catch (error) {
+                alert('啟動測試失敗：' + error.message);
+            }
+        }
+
+        function showQuestion(question, current, total) {
+            currentQuestion = question;
+            selectedAnswer = null;
+
+            document.getElementById('questionTitle').textContent = question.title;
+            document.getElementById('questionText').textContent = question.text;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach(option => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.textContent = option.text;
+                div.onclick = () => selectOption(option.value, div);
+                optionsContainer.appendChild(div);
+            });
+
+            // 更新進度條
+            const progress = (current / total) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // 更新按鈕狀態
+            document.getElementById('prevBtn').disabled = (current === 1);
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectOption(value, element) {
+            selectedAnswer = value;
+
+            // 清除所有選項的選中狀態
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // 標記當前選項為選中
+            element.classList.add('selected');
+
+            // 啟用下一題按鈕
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        async function nextQuestion() {
+            if (!selectedAnswer) return;
+
+            try {
+                const response = await fetch('/quiz/answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        question_id: currentQuestion.id,
+                        answer: selectedAnswer
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    if (data.completed) {
+                        showResult(data.result);
+                    } else {
+                        showQuestion(
+                            data.next_question,
+                            data.progress.current,
+                            data.progress.total
+                        );
+                    }
+                }
+            } catch (error) {
+                alert('提交答案失敗：' + error.message);
+            }
+        }
+
+        async function previousQuestion() {
+            try {
+                const response = await fetch('/quiz/previous', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId })
+                });
+
+                const data = await response.json();
+                if (data.success && data.question) {
+                    showQuestion(
+                        data.question,
+                        data.progress.current,
+                        data.progress.total
+                    );
+                }
+            } catch (error) {
+                alert('返回上一題失敗：' + error.message);
+            }
+        }
+
+        function showResult(result) {
+            document.getElementById('questionScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            document.getElementById('progressFill').style.width = '100%';
+
+            const personality = result.personality;
+
+            // 顯示人格類型
+            document.getElementById('personalityCode').textContent = personality.code;
+            document.getElementById('personalityName').textContent = personality.name;
+            document.getElementById('personalityDesc').textContent = personality.description;
+
+            // 顯示性格維度
+            const dimensionsContainer = document.getElementById('dimensionsContainer');
+            dimensionsContainer.innerHTML = '<h3>性格維度分析</h3>';
+
+            const dimensionLabels = {
+                'EI': { 'E': '外向型', 'I': '內向型' },
+                'SN': { 'N': '直覺型', 'S': '實感型' },
+                'TF': { 'T': '思考型', 'F': '情感型' },
+                'JP': { 'J': '判斷型', 'P': '感知型' }
+            };
+
+            Object.entries(personality.dimensions).forEach(([dim, score]) => {
+                const type = personality.code[Object.keys(dimensionLabels).indexOf(dim)];
+                const label = dimensionLabels[dim][type];
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'dimension-item';
+                itemDiv.innerHTML = `
+                    <div class="dimension-label">${label}</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-bar-fill" style="width: ${score}%">
+                            ${score}%
+                        </div>
+                    </div>
+                `;
+                dimensionsContainer.appendChild(itemDiv);
+            });
+
+            // 顯示推薦專業
+            const majorsList = document.getElementById('majorsList');
+            majorsList.innerHTML = '';
+
+            result.matched_majors.forEach((match, index) => {
+                const majorDiv = document.createElement('div');
+                majorDiv.className = 'major-card';
+                majorDiv.innerHTML = `
+                    <div class="major-header">
+                        <div class="major-name">${index + 1}. ${match.major.name}</div>
+                        <div class="match-score">${match.match_score}% 匹配</div>
+                    </div>
+                    <div class="major-university">${match.major.university}</div>
+                    <div class="match-reasons">
+                        <strong>匹配原因：</strong>
+                        <ul>
+                            ${match.match_reasons.map(reason => `<li>${reason}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="major-details">
+                        <div>
+                            <div class="major-detail-label">升學途徑</div>
+                            <div class="major-detail-item">${match.major.admission_path}</div>
+                        </div>
+                        <div>
+                            <div class="major-detail-label">就業前景</div>
+                            <div class="major-detail-item">${match.major.career_prospect}</div>
+                        </div>
+                    </div>
+                `;
+                majorsList.appendChild(majorDiv);
+            });
+        }
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,84 @@
+{
+  "system_info": {
+    "name": "澳門升學AI諮詢系統",
+    "version": "1.0.0",
+    "description": "基於DEEPSEEK API和澳門升學數據庫的智能問答系統",
+    "author": "澳門升學AI團隊",
+    "created_date": "2025-10-02"
+  },
+  
+  "api_config": {
+    "deepseek_api_key": "sk-ea13fc4a7efe4bb786a3fc0c28bae6ce",
+    "deepseek_base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "temperature": 0.7,
+    "max_tokens": 1000,
+    "timeout": 30
+  },
+  
+  "data_config": {
+    "data_file": "D:/Cursor/澳門升學數據庫.json",
+    "encoding": "utf-8",
+    "backup_enabled": true,
+    "auto_update": false
+  },
+  
+  "conversation_config": {
+    "max_history_length": 10,
+    "session_timeout": 3600,
+    "auto_save": true,
+    "context_window": 6
+  },
+  
+  "web_config": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": false,
+    "threaded": true,
+    "cors_enabled": true
+  },
+  
+  "logging_config": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(levelname)s - %(message)s",
+    "file_enabled": true,
+    "log_file": "logs/macau_education_qa.log",
+    "max_file_size": "10MB",
+    "backup_count": 5
+  },
+  
+  "features": {
+    "user_profile_tracking": true,
+    "recommendation_system": true,
+    "conversation_history": true,
+    "quick_actions": true,
+    "typing_indicator": true,
+    "emoji_support": true
+  },
+  
+  "prompts_config": {
+    "use_dynamic_prompts": true,
+    "context_aware": true,
+    "personality": "friendly_professional",
+    "language": "zh-TW",
+    "include_emojis": true
+  },
+  
+  "security": {
+    "rate_limiting": {
+      "enabled": true,
+      "requests_per_minute": 60,
+      "requests_per_hour": 1000
+    },
+    "input_validation": true,
+    "xss_protection": true,
+    "csrf_protection": true
+  },
+  
+  "performance": {
+    "cache_enabled": true,
+    "cache_ttl": 300,
+    "parallel_processing": true,
+    "response_compression": true
+  }
+}

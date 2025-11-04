@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="quickAction"
+            type="com.youthcareerguide.app.ui.home.data.QuickAction" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="@dimen/quick_action_card_width"
+        android:layout_height="@dimen/quick_action_card_height"
+        android:layout_margin="@dimen/spacing_small"
+        android:background="@drawable/glass_card_background_enhanced"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/spacing_medium"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground">
+
+        <!-- Icon Background -->
+        <FrameLayout
+            android:id="@+id/iconBackground"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginBottom="@dimen/spacing_medium">
+            
+            <TextView
+                android:id="@+id/textViewEmoji"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textSize="56sp"
+                android:gravity="center"
+                tools:text="Icon" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/textViewTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_size_large"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:maxLines="2"
+            android:ellipsize="end"
+            tools:text="Quick Action" />
+
+    </LinearLayout>
+
+</layout>

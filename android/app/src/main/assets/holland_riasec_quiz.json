@@ -1,0 +1,261 @@
+{
+  "quiz_info": {
+    "title": "霍蘭德職業性格測試",
+    "description": "根據霍蘭德職業選擇理論，通過25道題目了解您的性格類型，為您推薦最適合的專業和職業方向。",
+    "theory": "本測試基於霍蘭德六角形理論（RIASEC），包含六種性格類型：現實型(R)、研究型(I)、藝術型(A)、社交型(S)、企業型(E)、常規型(C)。",
+    "instruction": "請根據您的真實想法選擇最符合您的選項，沒有對錯之分。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "在課外活動中，您更喜歡：",
+      "options": [
+        {"text": "參加機器人製作或科技創新比賽", "type": "R", "score": 2},
+        {"text": "加入辯論社或演講比賽", "type": "E", "score": 2},
+        {"text": "組織志願服務活動幫助他人", "type": "S", "score": 2},
+        {"text": "參與學校行政事務管理", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "question": "當面對一個新問題時，您傾向於：",
+      "options": [
+        {"text": "動手實驗，通過實踐找到解決方案", "type": "R", "score": 2},
+        {"text": "深入研究理論，分析問題本質", "type": "I", "score": 2},
+        {"text": "尋求創新的、非傳統的解決方法", "type": "A", "score": 2},
+        {"text": "參考已有的標準程序和規範", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 3,
+      "question": "您理想的工作環境是：",
+      "options": [
+        {"text": "實驗室或研究機構，可以專注探索", "type": "I", "score": 2},
+        {"text": "開放的創意工作室，充滿藝術氛圍", "type": "A", "score": 2},
+        {"text": "與人互動頻繁的社區或學校", "type": "S", "score": 2},
+        {"text": "結構清晰的辦公室，流程規範", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 4,
+      "question": "以下哪項活動最吸引您？",
+      "options": [
+        {"text": "修理電器或組裝家具", "type": "R", "score": 2},
+        {"text": "閱讀科學雜誌或觀看科普紀錄片", "type": "I", "score": 2},
+        {"text": "繪畫、寫作或音樂創作", "type": "A", "score": 2},
+        {"text": "策劃活動或領導團隊項目", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 5,
+      "question": "您的強項是：",
+      "options": [
+        {"text": "動手能力強，擅長操作工具", "type": "R", "score": 2},
+        {"text": "邏輯思維好，善於分析問題", "type": "I", "score": 2},
+        {"text": "富有同理心，理解他人感受", "type": "S", "score": 2},
+        {"text": "組織能力強，能協調各方資源", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 6,
+      "question": "在團隊合作中，您通常扮演：",
+      "options": [
+        {"text": "執行者，負責實際操作和製作", "type": "R", "score": 2},
+        {"text": "策劃者，提供創意和想法", "type": "A", "score": 2},
+        {"text": "協調者，關注團隊氛圍和成員感受", "type": "S", "score": 2},
+        {"text": "領導者，統籌規劃和分配任務", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 7,
+      "question": "您更享受：",
+      "options": [
+        {"text": "戶外活動或體育運動", "type": "R", "score": 2},
+        {"text": "參加學術研討會或科學講座", "type": "I", "score": 2},
+        {"text": "參觀藝術展覽或音樂會", "type": "A", "score": 2},
+        {"text": "整理文件或制定計劃表", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 8,
+      "question": "如果有機會學習新技能，您會選擇：",
+      "options": [
+        {"text": "木工、焊接或機械維修", "type": "R", "score": 2},
+        {"text": "程式設計或數據分析", "type": "I", "score": 2},
+        {"text": "心理諮詢或社會工作技巧", "type": "S", "score": 2},
+        {"text": "商業談判或市場營銷策略", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 9,
+      "question": "您認為自己是：",
+      "options": [
+        {"text": "務實的、注重結果的人", "type": "R", "score": 2},
+        {"text": "好奇的、愛提問的人", "type": "I", "score": 2},
+        {"text": "富有想像力、追求獨特的人", "type": "A", "score": 2},
+        {"text": "有條不紊、注重細節的人", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 10,
+      "question": "在學習方面，您偏好：",
+      "options": [
+        {"text": "實驗課和實踐操作", "type": "R", "score": 2},
+        {"text": "理論研究和獨立思考", "type": "I", "score": 2},
+        {"text": "小組討論和互助學習", "type": "S", "score": 2},
+        {"text": "結構化的課程和明確的評分標準", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 11,
+      "question": "您的職業目標是：",
+      "options": [
+        {"text": "成為某個領域的技術專家", "type": "R", "score": 2},
+        {"text": "在科研領域有所突破和發現", "type": "I", "score": 2},
+        {"text": "通過工作幫助和影響他人", "type": "S", "score": 2},
+        {"text": "建立自己的企業或成為管理者", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "question": "您喜歡的書籍類型是：",
+      "options": [
+        {"text": "DIY手作或技術指南", "type": "R", "score": 2},
+        {"text": "科學探索或哲學思辨", "type": "I", "score": 2},
+        {"text": "文學小說或藝術評論", "type": "A", "score": 2},
+        {"text": "商業管理或成功勵志", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 13,
+      "question": "面對壓力時，您會：",
+      "options": [
+        {"text": "通過運動或做手工來放鬆", "type": "R", "score": 2},
+        {"text": "獨自思考，尋找問題根源", "type": "I", "score": 2},
+        {"text": "創作藝術作品表達情緒", "type": "A", "score": 2},
+        {"text": "與朋友傾訴，尋求支持", "type": "S", "score": 2}
+      ]
+    },
+    {
+      "id": 14,
+      "question": "您更願意參加：",
+      "options": [
+        {"text": "技能培訓工作坊", "type": "R", "score": 2},
+        {"text": "學術研究小組", "type": "I", "score": 2},
+        {"text": "志願者培訓課程", "type": "S", "score": 2},
+        {"text": "商業競賽或創業訓練營", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 15,
+      "question": "您認為工作最重要的是：",
+      "options": [
+        {"text": "能看到具體成果和實際應用", "type": "R", "score": 2},
+        {"text": "能滿足求知慾和探索精神", "type": "I", "score": 2},
+        {"text": "能自由表達和展現創意", "type": "A", "score": 2},
+        {"text": "有穩定收入和清晰的晉升路徑", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 16,
+      "question": "您的交友偏好：",
+      "options": [
+        {"text": "喜歡和志同道合的技術愛好者交流", "type": "R", "score": 2},
+        {"text": "喜歡與思想深刻的人討論問題", "type": "I", "score": 2},
+        {"text": "喜歡結識各種不同背景的人", "type": "S", "score": 2},
+        {"text": "喜歡拓展人脈，建立有用的關係", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 17,
+      "question": "在日常生活中，您傾向於：",
+      "options": [
+        {"text": "動手修理東西而不是請人幫忙", "type": "R", "score": 2},
+        {"text": "研究產品原理後再做決定", "type": "I", "score": 2},
+        {"text": "用獨特的方式裝飾個人空間", "type": "A", "score": 2},
+        {"text": "保持生活井然有序，按計劃行事", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 18,
+      "question": "您嚮往的工作內容是：",
+      "options": [
+        {"text": "設計和製造實體產品", "type": "R", "score": 2},
+        {"text": "進行數據分析和科學研究", "type": "I", "score": 2},
+        {"text": "教育培訓或心理輔導", "type": "S", "score": 2},
+        {"text": "財務管理或行政統籌", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 19,
+      "question": "您的決策方式：",
+      "options": [
+        {"text": "基於實際經驗和可行性", "type": "R", "score": 2},
+        {"text": "基於邏輯分析和理性思考", "type": "I", "score": 2},
+        {"text": "基於直覺和對美的追求", "type": "A", "score": 2},
+        {"text": "基於他人需求和情感考量", "type": "S", "score": 2}
+      ]
+    },
+    {
+      "id": 20,
+      "question": "您最看重的個人特質：",
+      "options": [
+        {"text": "踏實可靠", "type": "R", "score": 2},
+        {"text": "獨立思考", "type": "I", "score": 2},
+        {"text": "熱情友善", "type": "S", "score": 2},
+        {"text": "自信果斷", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 21,
+      "question": "如果獲得一筆資金，您會：",
+      "options": [
+        {"text": "購買專業工具或設備", "type": "R", "score": 2},
+        {"text": "投資教育或研究項目", "type": "I", "score": 2},
+        {"text": "支持藝術創作或文化活動", "type": "A", "score": 2},
+        {"text": "創業或進行商業投資", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 22,
+      "question": "您更擅長處理：",
+      "options": [
+        {"text": "機械、工具類的具體事物", "type": "R", "score": 2},
+        {"text": "抽象概念和複雜理論", "type": "I", "score": 2},
+        {"text": "人際關係和情感問題", "type": "S", "score": 2},
+        {"text": "數據統計和文件檔案", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 23,
+      "question": "您的理想休假方式：",
+      "options": [
+        {"text": "戶外探險或極限運動", "type": "R", "score": 2},
+        {"text": "參觀博物館或科技展", "type": "I", "score": 2},
+        {"text": "參加音樂節或藝術工作坊", "type": "A", "score": 2},
+        {"text": "社交聚會或人脈拓展活動", "type": "E", "score": 2}
+      ]
+    },
+    {
+      "id": 24,
+      "question": "在工作中您希望：",
+      "options": [
+        {"text": "能獨立完成任務，少受干擾", "type": "R", "score": 2},
+        {"text": "有充足時間深入研究問題", "type": "I", "score": 2},
+        {"text": "有自由發揮的空間和彈性", "type": "A", "score": 2},
+        {"text": "有明確的規則和工作流程", "type": "C", "score": 2}
+      ]
+    },
+    {
+      "id": 25,
+      "question": "十年後，您希望別人如何評價您：",
+      "options": [
+        {"text": "某個領域的技術大師", "type": "R", "score": 2},
+        {"text": "有深度見解的思想者或學者", "type": "I", "score": 2},
+        {"text": "改變他人生活的導師或助人者", "type": "S", "score": 2},
+        {"text": "成功的企業家或領導者", "type": "E", "score": 2}
+      ]
+    }
+  ]
+}
+

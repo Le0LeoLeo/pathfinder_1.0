@@ -1,0 +1,50 @@
+## This file must *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+
+# Android SDK 路徑（根據您的實際安裝路徑修改）
+sdk.dir=C\:\\Users\\YOUR_USERNAME\\AppData\\Local\\Android\\Sdk
+
+# ═══════════════════════════════════════════════════════════════
+# API 配置 - 請替換為您自己的 API 密鑰
+# ═══════════════════════════════════════════════════════════════
+
+# 百度千帆 API (用於 AI 對話功能)
+# 申請地址: https://console.bce.baidu.com/qianfan/ais/console/applicationConsole/application
+BAIDU_QIANFAN_API_KEY=your_qianfan_api_key_here
+BAIDU_QIANFAN_SECRET_KEY=your_qianfan_secret_key_here
+
+# DeepSeek API (用於 AI 分析功能)  
+# 申請地址: https://platform.deepseek.com/api_keys
+DEEPSEEK_API_KEY=your_deepseek_api_key_here
+
+# 百度 OCR API (用於文字識別功能) ⭐ 重要！
+# 申請地址: https://console.bce.baidu.com/ai/#/ai/ocr/overview/index
+BAIDU_OCR_API_KEY=your_ocr_api_key_here
+BAIDU_OCR_SECRET_KEY=your_ocr_secret_key_here
+
+# SerpAPI (用於網絡搜索功能)
+# 申請地址: https://serpapi.com/
+SERPAPI_KEY=your_serpapi_key_here
+
+# ═══════════════════════════════════════════════════════════════
+# 使用說明
+# ═══════════════════════════════════════════════════════════════
+#
+# 1. 複製這個文件並重命名為 local.properties
+# 2. 替換上面的 "your_xxx_here" 為實際的 API 密鑰
+# 3. 保存文件
+# 4. 運行「🔧 檢查 OCR API 配置.bat」驗證配置
+# 5. 編譯應用
+#
+# 📌 注意：
+# - local.properties 文件不會被提交到版本控制系統（已在 .gitignore 中）
+# - 請妥善保管您的 API 密鑰，不要分享給他人
+# - 如果某個 API 暫不使用，可以保留默認值
+#
+# ═══════════════════════════════════════════════════════════════
+
+

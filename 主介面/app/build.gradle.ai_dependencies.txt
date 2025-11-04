@@ -1,0 +1,151 @@
+# ====================================
+# AI系統所需Gradle依賴配置
+# ====================================
+# 請將以下內容添加到 app/build.gradle 中
+
+# =====================================
+# 1. 在 plugins 部分添加 kapt
+# =====================================
+plugins {
+    id 'kotlin-kapt'  // 添加此行
+}
+
+# =====================================
+# 2. 在 dependencies 部分添加以下依賴
+# =====================================
+dependencies {
+    // ==================== Room 數據庫 ====================
+    implementation "androidx.room:room-runtime:2.6.0"
+    implementation "androidx.room:room-ktx:2.6.0"
+    kapt "androidx.room:room-compiler:2.6.0"
+    
+    // ==================== Retrofit + OkHttp (DeepSeek API) ====================
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
+    
+    // ==================== Coroutines ====================
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+    
+    // ==================== Compose (如果需要使用UI組件) ====================
+    // 如果您的app已經使用Compose，可以跳過此部分
+    implementation "androidx.compose.ui:ui:1.5.4"
+    implementation "androidx.compose.material3:material3:1.1.2"
+    implementation "androidx.compose.ui:ui-tooling-preview:1.5.4"
+    debugImplementation "androidx.compose.ui:ui-tooling:1.5.4"
+    
+    // ==================== Lifecycle ====================
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2"
+    
+    // ==================== JSON 處理 ====================
+    implementation 'com.google.code.gson:gson:2.10.1'
+    
+    // ==================== Hilt 依賴注入（可選，如果需要） ====================
+    // implementation "com.google.dagger:hilt-android:2.48"
+    // kapt "com.google.dagger:hilt-compiler:2.48"
+}
+
+# =====================================
+# 3. 配置DeepSeek API Key (可選，推薦使用BuildConfig)
+# =====================================
+android {
+    defaultConfig {
+        // 方式1: 使用BuildConfig（推薦）
+        buildConfigField "String", "DEEPSEEK_API_KEY", "\"sk-your-api-key-here\""
+        
+        // 或者方式2: 從local.properties讀取（更安全）
+        // Properties properties = new Properties()
+        // properties.load(project.rootProject.file('local.properties').newDataInputStream())
+        // buildConfigField "String", "DEEPSEEK_API_KEY", "\"${properties.getProperty('deepseek.api.key')}\""
+    }
+    
+    // 確保啟用BuildConfig
+    buildFeatures {
+        buildConfig = true
+    }
+}
+
+# =====================================
+# 4. 完整示例 (app/build.gradle)
+# =====================================
+
+# 以下是一個完整的 build.gradle 示例供參考：
+
+/*
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'kotlin-kapt'  // 新增：用於Room
+}
+
+android {
+    compileSdk 34
+    
+    defaultConfig {
+        applicationId "com.youthcareerguide.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        
+        // DeepSeek API Key配置
+        buildConfigField "String", "DEEPSEEK_API_KEY", "\"sk-your-api-key-here\""
+    }
+    
+    buildFeatures {
+        buildConfig = true
+        compose = true  // 如果使用Compose
+    }
+    
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.3"
+    }
+}
+
+dependencies {
+    // 原有的dependencies保持不變
+    // ...
+    
+    // ========== 新增：AI系統依賴 ==========
+    
+    // Room
+    implementation "androidx.room:room-runtime:2.6.0"
+    implementation "androidx.room:room-ktx:2.6.0"
+    kapt "androidx.room:room-compiler:2.6.0"
+    
+    // Retrofit
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
+    
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+    
+    // Compose
+    implementation "androidx.compose.ui:ui:1.5.4"
+    implementation "androidx.compose.material3:material3:1.1.2"
+    
+    // Lifecycle
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2"
+    
+    // JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+*/
+
+# =====================================
+# 注意事項
+# =====================================
+# 1. 如果您的app已經有部分依賴（如Coroutines），請檢查版本是否一致
+# 2. Compose依賴僅在使用AI系統的UI組件時需要
+# 3. Hilt依賴注入是可選的，如果不使用可以手動創建服務實例
+# 4. 記得將 API Key 替換為您自己的密鑰
+# 5. 不要將 API Key 直接提交到版本控制系統（Git）
+

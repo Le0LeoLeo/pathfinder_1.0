@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 網路權限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    
+    <!-- 儲存權限 -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    
+    <!-- 面試功能權限 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- MIUI特定權限 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    
+    <!-- 通知和系統權限 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    
+    <!-- 防止系統殺死應用 -->
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND" />
+
+    <application
+        android:name=".YouthCareerGuideApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.YouthCareerGuide"
+        tools:targetApi="31">
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:label="註冊"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+        
+        <!-- 面試功能Activity -->
+        <activity
+            android:name=".interview.UserSurveyActivity"
+            android:exported="false"
+            android:label="@string/survey_title"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".interview.InterviewActivity"
+            android:exported="false"
+            android:label="@string/interview_interview_title"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+            
+        <activity
+            android:name=".interview.InterviewScoreActivity"
+            android:exported="false"
+            android:label="面试结果"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".interview.TestScoreActivity"
+            android:exported="false"
+            android:label="测试评分界面"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".interview.InterviewHistoryActivity"
+            android:exported="false"
+            android:label="面试记录"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".interview.InterviewRecordDetailActivity"
+            android:exported="false"
+            android:label="面试记录详情"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".interview.InterviewSettingsActivity"
+            android:exported="false"
+            android:label="面試設定"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 履歷功能Activity -->
+        <activity
+            android:name=".ui.resume.ResumeEditorActivity"
+            android:exported="false"
+            android:label="履歷編輯器"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.DocumentTypeSelectionActivity"
+            android:exported="false"
+            android:label="選擇文件類型"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.InputMethodSelectionActivity"
+            android:exported="false"
+            android:label="選擇輸入方式"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.ManualInputActivity"
+            android:exported="false"
+            android:label="手動輸入"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.FileUploadActivity"
+            android:exported="false"
+            android:label="文件上傳"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.ManualInputCertificateActivity"
+            android:exported="false"
+            android:label="證照輸入"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.UnifiedInputActivity"
+            android:exported="false"
+            android:label="統一輸入"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 履歷主頁面Activity -->
+        <activity
+            android:name="com.youthcareerguide.feature.resume.ResumeMainActivity"
+            android:exported="false"
+            android:label="履歷生成器"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait"
+            tools:replace="android:exported" />
+            
+        <!-- 履歷功能Activity -->
+        <activity
+            android:name=".ui.resume.ResumeActivity"
+            android:exported="false"
+            android:label="履歷編寫"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.ResumePreviewActivity"
+            android:exported="false"
+            android:label="履歷預覽"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.UserProfileActivity"
+            android:exported="false"
+            android:label="填寫基本資料"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 新履歷功能Activity -->
+        <activity
+            android:name=".ui.resume.UserSetupActivity"
+            android:exported="false"
+            android:label="基本資料設置"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.DataTypeSelectionActivity"
+            android:exported="false"
+            android:label="選擇資料類型"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <activity
+            android:name=".ui.resume.DataInputActivity"
+            android:exported="false"
+            android:label="資料輸入"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 測試按鈕Activity -->
+        <activity
+            android:name=".TestButtonsActivity"
+            android:exported="false"
+            android:label="按鈕測試"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 測試增強半透明面試介面Activity -->
+        <activity
+            android:name=".test.TestEnhancedGlassInterviewActivity"
+            android:exported="false"
+            android:label="Enhanced Glass Interview Test"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 半透明效果測試Activity -->
+        <activity
+            android:name=".GlassEffectTestActivity"
+            android:exported="false"
+            android:label="半透明效果測試"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 大學資訊分析Activity -->
+        <activity
+            android:name=".ui.university.NewsAnalysisActivity"
+            android:exported="false"
+            android:label="AI 深度分析"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- 大學新聞列表Activity -->
+        <activity
+            android:name=".ui.university.UniversityNewsListActivity"
+            android:exported="false"
+            android:label="即時大學資訊"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- MBTI 性格測評Activity -->
+        <activity
+            android:name=".MBTIActivity"
+            android:exported="false"
+            android:label="MBTI 性格測評"
+            android:theme="@style/Theme.YouthCareerGuide"
+            android:screenOrientation="portrait" />
+            
+        <!-- FileProvider for sharing files -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

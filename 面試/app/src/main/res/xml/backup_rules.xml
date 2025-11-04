@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 備份規則 -->
+    <include domain="sharedpref" path="interview_app_settings.xml"/>
+    <exclude domain="sharedpref" path="baidu_api_keys.xml"/>
+</full-backup-content>

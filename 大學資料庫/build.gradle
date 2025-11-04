@@ -1,0 +1,8 @@
+// Repositories are defined in settings.gradle (pluginManagement/dependencyResolutionManagement)
+// Keep only auxiliary tasks here.
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}
+
+
