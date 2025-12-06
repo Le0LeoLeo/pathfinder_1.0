@@ -1,5 +1,6 @@
 package com.youthcareerguide.app.network
 
+import com.youthcareerguide.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.*
@@ -16,7 +17,24 @@ class DeepSeekAIService @Inject constructor(
 ) {
     
     companion object {
-        private const val API_KEY = "your_deepseek_api_key"
+        // 🔥 從 BuildConfig 讀取 API Key
+        private fun getApiKey(): String {
+            return try {
+                val buildConfigClass = Class.forName("com.youthcareerguide.app.BuildConfig")
+                val deepSeekApiKeyField = buildConfigClass.getField("DEEPSEEK_API_KEY")
+                val key = deepSeekApiKeyField.get(null) as? String
+                if (!key.isNullOrBlank()) {
+                    android.util.Log.d("DeepSeekAIService", "✅ 使用 BuildConfig 中的 DEEPSEEK_API_KEY")
+                    key
+                } else {
+                    android.util.Log.w("DeepSeekAIService", "⚠️ BuildConfig.DEEPSEEK_API_KEY 為空，請在 local.properties 中配置")
+                    ""
+                }
+            } catch (e: Exception) {
+                android.util.Log.w("DeepSeekAIService", "⚠️ 無法讀取 BuildConfig.DEEPSEEK_API_KEY: ${e.message}")
+                ""
+            }
+        }
         private const val BASE_URL = "https://api.deepseek.com/v1/chat/completions"
     }
     
@@ -185,57 +203,139 @@ $dataJson
         return prompts[sectionType] ?: "請生成履歷章節內容：\n$dataJson"
     }
     
-    private suspend fun callDeepSeekAPI(prompt: String): String? {
-        return try {
-            val jsonBody = JSONObject().apply {
-                put("model", "deepseek-chat")
-                put("messages", JSONArray().apply {
-                    put(JSONObject().apply {
-                        put("role", "user")
-                        put("content", prompt)
+    /**
+     * 調用 DeepSeek API，帶有重試機制和詳細錯誤處理
+     * 
+     * @param prompt 提示詞
+     * @param maxRetries 最大重試次數，默認3次
+     * @return API響應內容，失敗返回null
+     */
+    private suspend fun callDeepSeekAPI(prompt: String, maxRetries: Int = 3): String? {
+        val apiKey = getApiKey()
+        if (apiKey.isBlank()) {
+            android.util.Log.e("DeepSeekAIService", "❌ API Key 未配置，無法調用 API")
+            return null
+        }
+        
+        var retryCount = 0
+        var lastException: Exception? = null
+        
+        while (retryCount < maxRetries) {
+            try {
+                val jsonBody = JSONObject().apply {
+                    put("model", "deepseek-chat")
+                    put("messages", JSONArray().apply {
+                        put(JSONObject().apply {
+                            put("role", "user")
+                            put("content", prompt)
+                        })
                     })
-                })
-                put("temperature", 0.1)
-                put("max_tokens", 1000)
-            }
-            
-            val requestBody = RequestBody.create(
-                "application/json".toMediaType(),
-                jsonBody.toString()
-            )
-            
-            val request = Request.Builder()
-                .url(BASE_URL)
-                .post(requestBody)
-                .addHeader("Authorization", "Bearer $API_KEY")
-                .addHeader("Content-Type", "application/json")
-                .build()
-            
-            val response = okHttpClient.newCall(request).execute()
-            val responseBody = response.body?.string()
-            
-            if (response.isSuccessful && responseBody != null) {
-                val jsonResponse = JSONObject(responseBody)
-                if (jsonResponse.has("choices")) {
-                    val choices = jsonResponse.getJSONArray("choices")
-                    if (choices.length() > 0) {
-                        val firstChoice = choices.getJSONObject(0)
-                        val message = firstChoice.getJSONObject("message")
-                        val content = message.getString("content")
-                        println("✅ AI回應成功: ${content.length} 字符")
-                        return content
+                    put("temperature", 0.1)
+                    put("max_tokens", 1000)
+                }
+                
+                val requestBody = RequestBody.create(
+                    "application/json".toMediaType(),
+                    jsonBody.toString()
+                )
+                
+                // 創建帶超時的請求
+                val request = Request.Builder()
+                    .url(BASE_URL)
+                    .post(requestBody)
+                    .addHeader("Authorization", "Bearer $apiKey")
+                    .addHeader("Content-Type", "application/json")
+                    .build()
+                
+                // 執行請求（OkHttpClient 應該已經配置了超時）
+                val response = okHttpClient.newCall(request).execute()
+                val responseBody = response.body?.string()
+                
+                when {
+                    response.isSuccessful && responseBody != null -> {
+                        val jsonResponse = JSONObject(responseBody)
+                        if (jsonResponse.has("choices")) {
+                            val choices = jsonResponse.getJSONArray("choices")
+                            if (choices.length() > 0) {
+                                val firstChoice = choices.getJSONObject(0)
+                                val message = firstChoice.getJSONObject("message")
+                                val content = message.getString("content")
+                                if (BuildConfig.DEBUG) {
+                                    android.util.Log.d("DeepSeekAIService", "✅ AI回應成功: ${content.length} 字符")
+                                }
+                                return content
+                            }
+                        }
+                        android.util.Log.w("DeepSeekAIService", "⚠️ AI回應格式錯誤: $responseBody")
+                        return null
+                    }
+                    response.code == 401 -> {
+                        // API密钥錯誤，不重試
+                        android.util.Log.e("DeepSeekAIService", "❌ API密钥無效 (401)")
+                        return null
+                    }
+                    response.code == 429 -> {
+                        // 速率限制，等待後重試
+                        if (retryCount < maxRetries - 1) {
+                            val waitTime = 2000L * (retryCount + 1) // 指數退避
+                            android.util.Log.w("DeepSeekAIService", "⚠️ 速率限制 (429)，等待 ${waitTime}ms 後重試 (${retryCount + 1}/$maxRetries)")
+                            kotlinx.coroutines.delay(waitTime)
+                            retryCount++
+                            continue
+                        } else {
+                            android.util.Log.e("DeepSeekAIService", "❌ 速率限制，已重試 $maxRetries 次")
+                            return null
+                        }
+                    }
+                    response.code == 500 || response.code == 502 || response.code == 503 -> {
+                        // 服務器錯誤，可以重試
+                        if (retryCount < maxRetries - 1) {
+                            val waitTime = 1000L * (retryCount + 1)
+                            android.util.Log.w("DeepSeekAIService", "⚠️ 服務器錯誤 (${response.code})，等待 ${waitTime}ms 後重試 (${retryCount + 1}/$maxRetries)")
+                            kotlinx.coroutines.delay(waitTime)
+                            retryCount++
+                            continue
+                        } else {
+                            android.util.Log.e("DeepSeekAIService", "❌ 服務器錯誤 (${response.code})，已重試 $maxRetries 次: $responseBody")
+                            return null
+                        }
+                    }
+                    else -> {
+                        android.util.Log.e("DeepSeekAIService", "❌ API請求失敗: ${response.code} - $responseBody")
+                        return null
                     }
                 }
-                println("❌ AI回應格式錯誤: $responseBody")
-                null
-            } else {
-                println("❌ API請求失敗: ${response.code} - $responseBody")
-                null
+            } catch (e: java.net.SocketTimeoutException) {
+                lastException = e
+                if (retryCount < maxRetries - 1) {
+                    val waitTime = 1000L * (retryCount + 1)
+                    android.util.Log.w("DeepSeekAIService", "⚠️ 請求超時，等待 ${waitTime}ms 後重試 (${retryCount + 1}/$maxRetries)")
+                    kotlinx.coroutines.delay(waitTime)
+                    retryCount++
+                } else {
+                    android.util.Log.e("DeepSeekAIService", "❌ 請求超時，已重試 $maxRetries 次", e)
+                    return null
+                }
+            } catch (e: java.net.UnknownHostException) {
+                // 網絡連接問題，不重試
+                android.util.Log.e("DeepSeekAIService", "❌ 網絡連接失敗，請檢查網絡設置", e)
+                return null
+            } catch (e: Exception) {
+                lastException = e
+                if (retryCount < maxRetries - 1) {
+                    val waitTime = 1000L * (retryCount + 1)
+                    android.util.Log.w("DeepSeekAIService", "⚠️ API調用異常: ${e.message}，等待 ${waitTime}ms 後重試 (${retryCount + 1}/$maxRetries)", e)
+                    kotlinx.coroutines.delay(waitTime)
+                    retryCount++
+                } else {
+                    android.util.Log.e("DeepSeekAIService", "❌ API調用異常，已重試 $maxRetries 次: ${e.message}", e)
+                    return null
+                }
             }
-        } catch (e: Exception) {
-            println("❌ API調用異常: ${e.message}")
-            null
         }
+        
+        android.util.Log.e("DeepSeekAIService", "❌ API調用失敗，已重試 $maxRetries 次", lastException)
+        return null
     }
     
     private fun parseAIResponse(response: String): Map<String, String>? {

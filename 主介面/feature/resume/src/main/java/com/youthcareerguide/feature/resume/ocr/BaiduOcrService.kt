@@ -247,7 +247,7 @@ class BaiduOcrService(
                 } else if (!isNetworkError) {
                     // 如果不是網路錯誤，不再重試
                     Log.w(TAG, "非網路錯誤，停止重試")
-                    1break
+                    break
                 }
             }
         }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🔴 APEX 圓形錄音按鈕背景 (錄音中)
+    - 紅色底色，完美圓形
+    - 用於 RECORDING 狀態
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/apex_recording_active" />
+    <size
+        android:width="80dp"
+        android:height="80dp" />
+</shape>
+
+

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎨 APEX 藥丸形按鈕背景
+    - 深藍色主調
+    - 全圓角 (藥丸形狀)
+    - 帶按壓狀態
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Pressed State -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_primary_dark" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    
+    <!-- Focused State -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_primary_light" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    
+    <!-- Default State -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_primary" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    
+</selector>
+
+

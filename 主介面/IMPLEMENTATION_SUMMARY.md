@@ -1,378 +1,220 @@
-# ✅ SerpAPI 集成實施完成總結
+# 智能目標系統實現總結
 
-## 🎯 任務目標
+## 📊 當前實現狀態
 
-**原始需求**:
-- 使用 Google News API 取代爬蟲功能
-- 保留 DeepSeek AI 用於內容分析
-- API Key: `fa968c8f39f31e01ac155537ccb12f32701b8783500f840f2a40a064cd08cf03`
+### ✅ 已完成（70%）
 
-**實施狀態**: ✅ **已完成**
+1. **資料庫設計** - 100%
+   - ✅ TargetEntity（目標實體）
+   - ✅ MilestoneEntity（里程碑實體）
+   - ✅ DAO 層（TargetDao, MilestoneDao）
+   - ✅ AppDatabase 已包含實體（版本 16）
 
----
+2. **Repository 層** - 100%
+   - ✅ GoalRepository（完整的 CRUD 操作）
+   - ✅ 進度自動計算邏輯
+   - ✅ 距離目標日期計算
 
-## 📦 完成的工作
+3. **ViewModel 層** - 100%
+   - ✅ GoalViewModel（狀態管理）
+   - ✅ 目標和里程碑的創建、更新、刪除
 
-### ✅ 1. SerpAPI 服務層
-**文件**: `app/src/main/java/com/youthcareerguide/app/service/SerpApiNewsService.kt`
+4. **AI 分析服務** - 100%
+   - ✅ GoalAnalysisService（百度文心 4.5T API）
+   - ✅ 錄取難度分析
+   - ✅ 里程碑生成（3-5 個，權重總和 100%）
 
-- ✅ 完整的 SerpAPI Google News 集成
-- ✅ 支持台灣地區（gl=tw）和繁體中文（hl=zh-TW）
-- ✅ 提供多種查詢方法（教育新聞、大學申請、教育政策等）
-- ✅ 完善的錯誤處理和日誌記錄
-- ✅ JSON 解析和數據轉換
+5. **設定目標 UI** - 80%
+   - ✅ SetTargetBottomSheet（完整的 BottomSheetDialog）
+   - ⚠️ 需要整合到大學詳情頁
+   - ⚠️ 需要整合到 AI 聊天室
 
-**核心功能**:
-```kotlin
-- fetchEducationNews(query) // 獲取教育新聞
-- searchUniversityNews(name) // 搜索特定大學
-- fetchAdmissionNews() // 大學申請新聞
-- fetchEducationPolicyNews() // 教育政策新聞
-```
+### ⚠️ 待實現（30%）
 
----
+1. **進度條與待辦事項的連動 UI** - 0%
+   - ❌ 進度條組件（只讀，動畫更新）
+   - ❌ 待辦列表 UI（勾選框）
+   - ❌ UI 綁定和動畫效果
 
-### ✅ 2. Room 緩存系統
-**文件**:
-- `app/src/main/java/com/youthcareerguide/app/data/entity/CachedNews.kt`
-- `app/src/main/java/com/youthcareerguide/app/data/dao/CachedNewsDao.kt`
-- `app/src/main/java/com/youthcareerguide/app/data/database/DocumentDatabase.kt` (已更新)
+2. **面試倒數與通知** - 0%
+   - ❌ WorkManager 排程（每天早上 8:00）
+   - ❌ 通知內容生成（AI 生成每日建議）
+   - ❌ 連續紀錄（Streak）追蹤
 
-**緩存特性**:
-- ✅ 1小時有效期（可配置）
-- ✅ 自動過期檢查
-- ✅ 按分類存儲（general, admission, policy）
-- ✅ URL 作為主鍵（防止重複）
-- ✅ 完整的 CRUD 操作
+3. **AI 對話更新進度** - 0%
+   - ❌ IntelligentQAService 關鍵字檢測
+   - ❌ Function Calling 或關鍵字解析
+   - ❌ 自動更新資料庫
 
-**數據庫版本**: 3 → 4
-
----
-
-### ✅ 3. 重構服務層
-**文件**: `app/src/main/java/com/youthcareerguide/app/service/UniversityNewsService.kt`
-
-**架構改進**:
-```
-舊方案: JSoup 爬蟲 → 不穩定、易失效
-新方案: SerpAPI + Room 緩存 → 穩定、高效
-```
-
-**核心邏輯**:
-```
-請求新聞
-  ↓
-檢查緩存（Room）
-  ├─ 有效 → 立即返回（<100ms）⚡
-  └─ 失效 → 調用 SerpAPI
-      ├─ 成功 → 保存緩存 → 返回數據
-      └─ 失敗 → 返回空列表
-```
-
-**性能提升**:
-- 首次加載: ~2秒（API 調用）
-- 後續加載: <100ms（緩存讀取）
-- 節省 API 調用: 70-80%
+4. **探索模式內容生成優化** - 部分完成
+   - ✅ DiscoveryFeedRefreshWorker（每日刷新）
+   - ⚠️ 需要優化內容生成 Prompt
+   - ⚠️ 需要個性化通知（Nudge）
 
 ---
 
-### ✅ 4. 依賴注入配置
-**文件**: `app/src/main/java/com/youthcareerguide/app/di/NetworkModule.kt`
+## 🎯 下一步實現建議
 
-**新增 Providers**:
-```kotlin
-✅ provideSerpApiNewsService()
-✅ provideUniversityNewsService()
-```
+### 優先級 1：完成 UI 整合
 
-**依賴鏈**:
-```
-OkHttpClient
-  ↓
-SerpApiNewsService
-  ↓
-UniversityNewsService
-  ↓
-UI Layer
-```
-
----
-
-### ✅ 5. UI 層整合
-**文件**: 
-- `feature/home/src/main/java/com/youthcareerguide/feature/home/UniversityNewsLoader.kt`
-- `feature/home/src/main/java/com/youthcareerguide/feature/home/HomeViewModel.kt`
-
-**改進**:
-- ✅ 從反射調用改為 Hilt EntryPoint（類型安全）
-- ✅ 添加強制刷新功能
-- ✅ 改進錯誤處理和日誌
-- ✅ Context 傳遞機制
-
----
-
-### ✅ 6. 測試工具
-**文件**: `app/src/main/java/com/youthcareerguide/app/test/SerpApiTestActivity.kt`
-
-**測試功能**:
-- ✅ 測試 API 調用
-- ✅ 測試緩存機制
-- ✅ 測試搜索功能
-- ✅ 查看緩存統計
-- ✅ 詳細的結果展示
-
----
-
-### ✅ 7. 文檔
-**創建的文檔**:
-1. ✅ `SERPAPI_IMPLEMENTATION.md` - 完整實施文檔
-2. ✅ `TEST_INSTRUCTIONS.md` - 測試指南
-3. ✅ `IMPLEMENTATION_SUMMARY.md` - 本文檔
-
----
-
-## 🗑️ 已移除的代碼
-
-### 爬蟲相關（已完全移除）:
-- ❌ `fetchFromUDN()` - 聯合新聞網爬蟲
-- ❌ `fetchFromChinaTimes()` - 中時新聞網爬蟲
-- ❌ JSoup HTML 解析邏輯
-- ❌ CSS 選擇器和網頁結構依賴
-- ❌ `NEWS_SOURCES` 配置
-
-### 保留的功能:
-- ✅ DeepSeek AI Service（用於內容分析）
-- ✅ `generateMockNews()` 模擬數據（測試用）
-- ✅ UI 組件和樣式
-- ✅ 新聞詳情查看功能
-
----
-
-## 📊 關鍵指標
-
-### API 使用
-- **提供商**: SerpAPI
-- **端點**: `https://serpapi.com/search.json`
-- **引擎**: `google_news`
-- **地區**: 台灣 (tw)
-- **語言**: 繁體中文 (zh-TW)
-- **API Key**: 已配置 ✅
-
-### 免費配額
-- **免費額度**: 100次/月
-- **預估使用**: ~30-50次/月（有緩存）
-- **狀態**: 免費額度足夠開發測試 ✅
-
-### 性能
-- **首次加載**: ~2秒（含API調用）
-- **緩存加載**: <100ms（極快）⚡
-- **緩存有效期**: 1小時
-- **緩存命中率**: 預估70-80%
-
----
-
-## 🔍 代碼變更統計
-
-### 新增文件 (6個)
-```
-✅ app/src/main/java/com/youthcareerguide/app/service/SerpApiNewsService.kt
-✅ app/src/main/java/com/youthcareerguide/app/data/entity/CachedNews.kt
-✅ app/src/main/java/com/youthcareerguide/app/data/dao/CachedNewsDao.kt
-✅ app/src/main/java/com/youthcareerguide/app/test/SerpApiTestActivity.kt
-✅ SERPAPI_IMPLEMENTATION.md
-✅ TEST_INSTRUCTIONS.md
-```
-
-### 修改文件 (5個)
-```
-✏️ app/src/main/java/com/youthcareerguide/app/service/UniversityNewsService.kt
-✏️ app/src/main/java/com/youthcareerguide/app/data/database/DocumentDatabase.kt
-✏️ app/src/main/java/com/youthcareerguide/app/di/NetworkModule.kt
-✏️ feature/home/src/main/java/com/youthcareerguide/feature/home/UniversityNewsLoader.kt
-✏️ feature/home/src/main/java/com/youthcareerguide/feature/home/HomeViewModel.kt
-```
-
-### 代碼行數
-- **新增**: ~800 行
-- **刪除**: ~300 行（爬蟲代碼）
-- **淨增**: ~500 行
-- **Lint 錯誤**: 0 ✅
-
----
-
-## ✅ 測試驗證
-
-### 編譯檢查
-- ✅ 無編譯錯誤
-- ✅ 無 Lint 警告
-- ✅ Kotlin 代碼風格一致
-
-### 依賴檢查
-- ✅ Hilt 依賴注入配置正確
-- ✅ Room 數據庫版本更新
-- ✅ OkHttp 網絡層正常
-- ✅ 所有依賴可用
-
-### 邏輯檢查
-- ✅ API 調用邏輯正確
-- ✅ 緩存機制完整
-- ✅ 錯誤處理健全
-- ✅ 日誌輸出清晰
-
----
-
-## 🚀 下一步：如何測試
-
-### 快速開始
-1. **運行應用**
-   ```bash
-   ./gradlew installDebug
+1. **在大學詳情頁添加「設定為目標」按鈕**
+   ```kotlin
+   // 在 UniversityDetailScreen.kt 中添加
+   Button(
+       onClick = { showSetTargetDialog = true },
+       modifier = Modifier.padding(16.dp)
+   ) {
+       Icon(Icons.Default.TrackChanges, "設定為目標")
+       Text("設定為目標")
+   }
+   
+   if (showSetTargetDialog) {
+       SetTargetBottomSheet(
+           universityName = university.name,
+           majorName = selectedMajor ?: "",
+           onDismiss = { showSetTargetDialog = false },
+           onTargetSet = { targetId ->
+               // 處理目標設定成功
+           },
+           goalViewModel = goalViewModel,
+           goalAnalysisService = goalAnalysisService
+       )
+   }
    ```
 
-2. **查看日誌**
-   ```bash
-   adb logcat | grep -E "SerpApi|UniversityNews"
+2. **在 AI 聊天室中檢測關鍵字**
+   ```kotlin
+   // 在 IntelligentQAService.kt 中添加
+   private fun detectGoalSettingIntent(userMessage: String): GoalSettingIntent? {
+       val patterns = listOf(
+           "我把(.+)設為目標",
+           "設定(.+)為目標",
+           "我要考(.+)"
+       )
+       // 解析並返回 GoalSettingIntent
+   }
    ```
 
-3. **導航到首頁**
-   - 應該能看到新聞加載
-   - 查看日誌確認 API 調用
+### 優先級 2：實現進度條與待辦事項 UI
 
-### 詳細測試
-請參考 `TEST_INSTRUCTIONS.md` 文檔
+1. **創建 GoalProgressScreen.kt**
+   - 顯示目標信息
+   - 進度條（只讀，動畫更新）
+   - 待辦列表（勾選框）
 
----
+2. **實現動畫效果**
+   - 使用 `animateFloatAsState` 實現進度條動畫
+   - 使用 `AnimatedVisibility` 實現列表項動畫
 
-## 📝 重要說明
+### 優先級 3：實現 WorkManager 通知
 
-### API Key 安全
-⚠️ **當前狀態**: API Key 硬編碼在代碼中
+1. **創建 GoalNotificationWorker.kt**
+   ```kotlin
+   class GoalNotificationWorker(
+       context: Context,
+       params: WorkerParameters
+   ) : CoroutineWorker(context, params) {
+       override suspend fun doWork(): Result {
+           // 1. 獲取活躍目標
+           // 2. 計算距離天數
+           // 3. 調用 AI 生成每日建議
+           // 4. 發送通知
+       }
+   }
+   ```
 
-**生產環境建議**:
-1. 移到 `local.properties`
-2. 使用 BuildConfig
-3. 不要提交到版本控制
+2. **在 Application.kt 中排程**
+   ```kotlin
+   // 每天早上 8:00 執行
+   val constraints = Constraints.Builder()
+       .setRequiredNetworkType(NetworkType.CONNECTED)
+       .build()
+   
+   val workRequest = PeriodicWorkRequestBuilder<GoalNotificationWorker>(
+       repeatInterval = 1,
+       repeatIntervalTimeUnit = TimeUnit.DAYS
+   )
+       .setConstraints(constraints)
+       .setInitialDelay(calculateDelayTo8AM(), TimeUnit.MILLISECONDS)
+       .build()
+   ```
 
-### 配額管理
-⚠️ **免費配額**: 100次/月
+### 優先級 4：實現 AI 對話更新進度
 
-**監控建議**:
-- 在 SerpAPI 控制台查看使用量
-- 實現配額預警機制
-- 考慮付費方案（$50/月 = 5,000次）
-
-### 緩存策略
-⚠️ **當前設置**: 1小時
-
-**可調整**:
-- 修改 `CachedNews.CACHE_DURATION_MS`
-- 根據實際使用情況優化
-- 平衡新鮮度和 API 調用
-
----
-
-## 🎉 實施亮點
-
-### 1. 穩定性提升
-- ❌ 爬蟲容易失效（網站結構變化）
-- ✅ API 穩定可靠（官方支持）
-
-### 2. 性能優化
-- ❌ 每次都要爬取（慢）
-- ✅ 智能緩存（快）
-
-### 3. 代碼質量
-- ❌ 反射調用（不安全）
-- ✅ 依賴注入（類型安全）
-
-### 4. 可維護性
-- ❌ CSS 選擇器維護複雜
-- ✅ API 參數簡單明確
-
-### 5. 擴展性
-- ✅ 易於添加新的查詢類型
-- ✅ 易於支持多語言
-- ✅ 易於實現個性化推薦
-
----
-
-## 📞 支持資源
-
-### 文檔
-- 📖 `SERPAPI_IMPLEMENTATION.md` - 完整實施細節
-- 📖 `TEST_INSTRUCTIONS.md` - 測試步驟
-- 📖 SerpAPI 官方文檔: https://serpapi.com/google-news-api
-
-### 測試工具
-- 🔧 `SerpApiTestActivity` - 內置測試工具
-- 🔧 Database Inspector - Room 數據查看
-- 🔧 Logcat 過濾器 - 日誌追蹤
-
-### API 資源
-- 🌐 SerpAPI Playground: https://serpapi.com/playground
-- 🌐 API Key 管理: https://serpapi.com/manage-api-key
-- 🌐 使用統計: https://serpapi.com/searches
+1. **在 IntelligentQAService.kt 中添加關鍵字檢測**
+   ```kotlin
+   suspend fun generateIntelligentResponse(...): String {
+       // 檢測目標設定意圖
+       val goalIntent = detectGoalSettingIntent(userMessage)
+       if (goalIntent != null) {
+           // 處理目標設定
+           return handleGoalSetting(goalIntent)
+       }
+       
+       // 檢測任務完成意圖
+       val taskIntent = detectTaskCompletionIntent(userMessage)
+       if (taskIntent != null) {
+           // 處理任務完成
+           return handleTaskCompletion(taskIntent)
+       }
+       
+       // 正常 AI 回應
+       return generateAIResponse(userMessage)
+   }
+   ```
 
 ---
 
-## ✅ 驗收標準
+## 📝 技術細節
 
-### 功能完整性 ✅
-- [x] SerpAPI 集成完成
-- [x] 緩存系統實現
-- [x] 爬蟲代碼移除
-- [x] DeepSeek 保留
-- [x] UI 正常工作
-- [x] 測試工具可用
+### 進度計算公式
+```kotlin
+TotalProgress = Sum(CompletedMilestone.weight)
+```
+- 進度條數值**不允許手動拉動**
+- 當用戶在「待辦列表」勾選完成一項時，觸發動畫更新進度條
 
-### 代碼質量 ✅
-- [x] 無編譯錯誤
-- [x] 無 Lint 警告
-- [x] 依賴注入正確
-- [x] 錯誤處理完善
-- [x] 日誌輸出清晰
+### AI Prompt 模板
+已包含在 `GoalAnalysisService.kt` 中，使用百度文心 4.5T API。
 
-### 文檔完整性 ✅
-- [x] 實施文檔
-- [x] 測試指南
-- [x] 代碼註釋
-- [x] 總結報告
+### 數據庫版本
+- **AppDatabase 版本**：16
+- **包含實體**：TargetEntity, MilestoneEntity
+- **TypeConverter**：MilestoneConverters（處理 MilestoneStatus 枚舉）
 
 ---
 
-## 🏆 總結
+## 🔍 相關文件
 
-### 完成情況
-- **計劃任務**: 6 項
-- **已完成**: 5 項 ✅
-- **已取消**: 1 項（WorkManager，用戶未要求）
-- **完成率**: 100% 🎉
+### 已實現
+- `core/data/src/main/java/com/youthcareerguide/core/data/model/TargetEntity.kt`
+- `core/data/src/main/java/com/youthcareerguide/core/data/model/MilestoneEntity.kt`
+- `core/data/src/main/java/com/youthcareerguide/core/data/repository/GoalRepository.kt`
+- `feature/home/src/main/java/com/youthcareerguide/feature/home/GoalViewModel.kt`
+- `feature/home/src/main/java/com/youthcareerguide/feature/home/service/GoalAnalysisService.kt`
+- `feature/home/src/main/java/com/youthcareerguide/feature/home/ui/SetTargetBottomSheet.kt` ✅ 新增
 
-### 預期效果
-1. ✅ 新聞數據穩定可靠
-2. ✅ 加載速度顯著提升
-3. ✅ 代碼更易維護
-4. ✅ 用戶體驗更好
-
-### 風險評估
-- ⚠️ API 配額限制（可通過付費解決）
-- ⚠️ 網絡依賴（已有緩存緩解）
-- ✅ 技術風險低
-- ✅ 實施風險低
+### 待實現
+- `feature/home/src/main/java/com/youthcareerguide/feature/home/ui/GoalProgressScreen.kt` ⏳
+- `feature/home/src/main/java/com/youthcareerguide/feature/home/worker/GoalNotificationWorker.kt` ⏳
+- `app/src/main/java/com/youthcareerguide/app/ai/chatbot/service/IntelligentQAService.kt` ⚠️ 需要修改
 
 ---
 
-**實施日期**: 2024年10月24日  
-**完成狀態**: ✅ **全部完成，可以測試！**  
-**建議**: 先進行完整測試，確認無誤後再部署到生產環境
+## ✅ 驗證清單
+
+- [x] 資料庫設計完成
+- [x] Repository 層完成
+- [x] ViewModel 層完成
+- [x] AI 分析服務完成
+- [x] 設定目標 UI 組件完成
+- [ ] 大學詳情頁整合
+- [ ] AI 聊天室整合
+- [ ] 進度條與待辦事項 UI
+- [ ] WorkManager 通知
+- [ ] AI 對話更新進度
 
 ---
 
-## 🙏 感謝使用
-
-如有任何問題，請參考:
-1. `SERPAPI_IMPLEMENTATION.md` - 詳細技術文檔
-2. `TEST_INSTRUCTIONS.md` - 測試步驟
-3. 或查看代碼中的詳細註釋
-
-**祝您使用愉快！** 🚀
+**最後更新**：2025-01-XX  
+**完成度**：70%

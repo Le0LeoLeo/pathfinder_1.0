@@ -6,7 +6,8 @@ import com.youthcareerguide.core.data.model.User
 import com.youthcareerguide.core.data.repository.UserRepository
 import com.youthcareerguide.core.data.session.UserSession
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.catch
 // import javax.inject.Inject
 // import javax.inject.Singleton
 
@@ -31,19 +32,18 @@ class UserRepositoryImpl(
         }
     }
     
-    override fun getUserByIdFlow(userId: String): Flow<Result<User>> = flow {
-        try {
-            userDao.getUserByIdFlow(userId).collect { user ->
+    override fun getUserByIdFlow(userId: String): Flow<Result<User>> = 
+        userDao.getUserByIdFlow(userId)
+            .map { user ->
                 if (user != null) {
-                    emit(Result.Success(user))
+                    Result.Success(user)
                 } else {
-                    emit(Result.Error(Exception("用戶不存在")))
+                    Result.Error(Exception("用戶不存在"))
                 }
             }
-        } catch (e: Exception) {
-            emit(Result.Error(e))
-        }
-    }
+            .catch { e ->
+                emit(Result.Error(e))
+            }
     
     // 注意：User模型中沒有email字段，所以移除此方法
     // override suspend fun getUserByEmail(email: String): Result<User> {
@@ -93,13 +93,12 @@ class UserRepositoryImpl(
         }
     }
     
-    override fun getAllUsers(): Flow<Result<List<User>>> = flow {
-        try {
-            userDao.getAllUsersFlow().collect { users ->
-                emit(Result.Success(users))
+    override fun getAllUsers(): Flow<Result<List<User>>> = 
+        userDao.getAllUsersFlow()
+            .map { users: List<User> ->
+                Result.Success(users) as Result<List<User>>
             }
-        } catch (e: Exception) {
-            emit(Result.Error(e))
-        }
-    }
+            .catch { e ->
+                emit(Result.Error(e))
+            }
 }

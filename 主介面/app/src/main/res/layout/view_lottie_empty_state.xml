@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    🎬 Lottie 空狀態動畫組件
+    當列表為空時顯示
+    
+    使用方式：
+    <include layout="@layout/view_lottie_empty_state" />
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/emptyStateContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="@dimen/spacing_2xl"
+    android:visibility="gone">
+
+    <!-- Lottie 動畫 - 輕鬆的插畫 -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieEmptyState"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_url="https://assets9.lottiefiles.com/packages/lf20_wnqlfojb.json" />
+
+    <!-- 標題 -->
+    <TextView
+        android:id="@+id/emptyTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:text="還沒有資料"
+        android:textColor="@color/gray_900"
+        android:textSize="18sp"
+        android:fontFamily="@font/inter_semibold" />
+
+    <!-- 描述 -->
+    <TextView
+        android:id="@+id/emptyDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:text="開始使用吧！"
+        android:textColor="@color/gray_600"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter"
+        android:gravity="center" />
+
+    <!-- 操作按鈕 (可選) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/emptyActionButton"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:text="開始"
+        android:visibility="gone"
+        android:fontFamily="@font/inter_medium" />
+
+</LinearLayout>
+

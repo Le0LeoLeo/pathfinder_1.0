@@ -14,9 +14,9 @@ import com.youthcareerguide.core.data.database.AppDatabase
 import com.youthcareerguide.core.data.repository.impl.UserRepositoryImpl
 import com.youthcareerguide.core.data.model.User
 import com.youthcareerguide.core.common.Result
-import com.youthcareerguide.app.ui.resume.utils.UserProfileManager
-import com.youthcareerguide.app.data.model.UserProfile
-import java.util.Date
+// import com.youthcareerguide.app.ui.resume.utils.UserProfileManager
+// import com.youthcareerguide.app.data.model.UserProfile
+// import java.util.Date
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -66,78 +66,53 @@ class EditProfileFragment : Fragment() {
     private fun loadUserData(view: View) {
         lifecycleScope.launch {
             try {
-                // 首先嘗試從UserProfileManager獲取資料
-                val userProfileManager = UserProfileManager(requireContext())
-                val userProfile = userProfileManager.getUserProfile()
+                // 從數據庫獲取用戶資料
+                val userId = "user_1"
+                val result = withContext(Dispatchers.IO) {
+                    userRepository.getUserById(userId)
+                }
                 
-                if (userProfile != null) {
-                    // 從UserProfile創建User對象
-                    currentUser = User(
-                        id = userProfile.userId,
-                        name = userProfile.name,
-                        age = 20, // 默認年齡
-                        grade = 12, // 默認年級
-                        interests = userProfile.interests.ifBlank { userProfile.city },
-                        dreamUniversity = userProfile.dreamUniversity.ifBlank { userProfile.dreamMajor },
-                        phone = userProfile.phone
-                    )
-                    
-                    // 填充表單
-                    view.findViewById<android.widget.EditText>(R.id.et_name).setText(userProfile.name)
-                    view.findViewById<android.widget.EditText>(R.id.et_age).setText("20") // 默認年齡
-                    view.findViewById<android.widget.EditText>(R.id.et_grade).setText("12") // 默認年級
-                    view.findViewById<android.widget.EditText>(R.id.et_interests).setText(userProfile.interests.ifBlank { userProfile.city })
-                    view.findViewById<android.widget.EditText>(R.id.et_dream_university).setText(userProfile.dreamUniversity.ifBlank { userProfile.dreamMajor })
-                    view.findViewById<android.widget.EditText>(R.id.et_phone).setText(userProfile.phone)
-                } else {
-                    // 如果UserProfileManager沒有資料，嘗試從數據庫獲取
-                    val userId = "user_1"
-                    val result = withContext(Dispatchers.IO) {
-                        userRepository.getUserById(userId)
+                when (result) {
+                    is Result.Success -> {
+                        currentUser = result.data
+                        // 填充表單
+                        currentUser?.let { user ->
+                            view.findViewById<android.widget.EditText>(R.id.et_name).setText(user.name)
+                            view.findViewById<android.widget.EditText>(R.id.et_age).setText(user.age.toString())
+                            view.findViewById<android.widget.EditText>(R.id.et_grade).setText(user.grade.toString())
+                            view.findViewById<android.widget.EditText>(R.id.et_interests).setText(user.interests)
+                            view.findViewById<android.widget.EditText>(R.id.et_dream_university).setText(user.dreamUniversity)
+                            view.findViewById<android.widget.EditText>(R.id.et_phone).setText(user.phone ?: "")
+                        }
                     }
-                    
-                    when (result) {
-                        is Result.Success -> {
-                            currentUser = result.data
-                            // 填充表單
-                            currentUser?.let { user ->
-                                view.findViewById<android.widget.EditText>(R.id.et_name).setText(user.name)
-                                view.findViewById<android.widget.EditText>(R.id.et_age).setText(user.age.toString())
-                                view.findViewById<android.widget.EditText>(R.id.et_grade).setText(user.grade.toString())
-                                view.findViewById<android.widget.EditText>(R.id.et_interests).setText(user.interests)
-                                view.findViewById<android.widget.EditText>(R.id.et_dream_university).setText(user.dreamUniversity)
-                                view.findViewById<android.widget.EditText>(R.id.et_phone).setText(user.phone ?: "")
+                    is Result.Error -> {
+                        // 如果用戶不存在，創建一個默認用戶
+                        val defaultUser = User(
+                            id = userId,
+                            name = "",
+                            age = 18,
+                            grade = 12,
+                            interests = "",
+                            dreamUniversity = ""
+                        )
+                        val createResult = withContext(Dispatchers.IO) {
+                            userRepository.createUser(defaultUser)
+                        }
+                        when (createResult) {
+                            is Result.Success -> {
+                                currentUser = defaultUser
+                            }
+                            is Result.Error -> {
+                                Toast.makeText(requireContext(), "創建用戶失敗: ${createResult.exception.message}", Toast.LENGTH_SHORT).show()
+                                return@launch
+                            }
+                            is Result.Loading -> {
+                                // 處理載入狀態
                             }
                         }
-                        is Result.Error -> {
-                            // 如果用戶不存在，創建一個默認用戶
-                            val defaultUser = User(
-                                id = userId,
-                                name = "",
-                                age = 18,
-                                grade = 12,
-                                interests = "",
-                                dreamUniversity = ""
-                            )
-                            val createResult = withContext(Dispatchers.IO) {
-                                userRepository.createUser(defaultUser)
-                            }
-                            when (createResult) {
-                                is Result.Success -> {
-                                    currentUser = defaultUser
-                                }
-                                is Result.Error -> {
-                                    Toast.makeText(requireContext(), "創建用戶失敗: ${createResult.exception.message}", Toast.LENGTH_SHORT).show()
-                                    return@launch
-                                }
-                                is Result.Loading -> {
-                                    // 處理載入狀態
-                                }
-                            }
-                        }
-                        is Result.Loading -> {
-                            // 處理載入狀態
-                        }
+                    }
+                    is Result.Loading -> {
+                        // 處理載入狀態
                     }
                 }
                 
@@ -200,24 +175,10 @@ class EditProfileFragment : Fragment() {
             try {
                 val userId = currentUser?.id ?: "user_1"
                 
-                // 1. 更新UserProfileManager
-                val userProfileManager = UserProfileManager(requireContext())
-                val userProfile = UserProfile(
-                    userId = userId,
-                    name = name,
-                    email = "", // 保持原有email
-                    phone = phone,
-                    city = "", // 保持原有city
-                    postalCode = "", // 保持原有postalCode
-                    dreamUniversity = dreamUniversity,
-                    dreamMajor = interests, // 使用interests作為dreamMajor
-                    interests = interests,
-                    isProfileComplete = true,
-                    updatedAt = Date()
-                )
-                userProfileManager.saveUserProfile(userProfile)
+                // 檢查資料是否完整（必填欄位：姓名、年齡、年級）
+                val isComplete = name.isNotBlank() && age > 0 && grade > 0
                 
-                // 2. 更新數據庫
+                // 更新數據庫
                 val updatedUser = currentUser?.copy(
                     name = name,
                     age = age,
@@ -225,6 +186,7 @@ class EditProfileFragment : Fragment() {
                     interests = interests,
                     dreamUniversity = dreamUniversity,
                     phone = phone,
+                    isProfileComplete = isComplete, // ✅ 設置資料完整性標誌
                     updatedAt = System.currentTimeMillis()
                 ) ?: User(
                     id = userId,
@@ -233,7 +195,8 @@ class EditProfileFragment : Fragment() {
                     grade = grade,
                     interests = interests,
                     dreamUniversity = dreamUniversity,
-                    phone = phone
+                    phone = phone,
+                    isProfileComplete = isComplete // ✅ 設置資料完整性標誌
                 )
                 
                 val updateResult = withContext(Dispatchers.IO) {
@@ -242,7 +205,12 @@ class EditProfileFragment : Fragment() {
                 
                 when (updateResult) {
                     is Result.Success -> {
-                        Toast.makeText(requireContext(), "個人資料已更新", Toast.LENGTH_SHORT).show()
+                        val message = if (isComplete) {
+                            "個人資料已更新並標記為完整"
+                        } else {
+                            "個人資料已更新（部分資料未填寫）"
+                        }
+                        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
                         findNavController().navigateUp()
                     }
                     is Result.Error -> {

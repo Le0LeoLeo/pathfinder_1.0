@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    📋 APEX RecyclerView 進場動畫控制器
+    - 從底部滑入
+    - 每個 item 延遲 80ms
+-->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/apex_item_slide_up"
+    android:animationOrder="normal"
+    android:delay="8%" />
+
+

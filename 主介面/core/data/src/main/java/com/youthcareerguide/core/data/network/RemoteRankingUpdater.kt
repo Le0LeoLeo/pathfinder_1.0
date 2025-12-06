@@ -1,7 +1,9 @@
 package com.youthcareerguide.core.data.network
 
+import android.content.Context
 import com.youthcareerguide.core.data.database.dao.UniversityDao
 import com.youthcareerguide.core.data.model.University
+import com.youthcareerguide.core.data.utils.CoreAIPromptProvider
 import com.youthcareerguide.core.network.BaiduQianfanApi
 import com.youthcareerguide.core.network.QianfanMessage
 import com.youthcareerguide.core.network.QianfanRequest
@@ -13,7 +15,10 @@ import kotlinx.coroutines.delay
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-class RemoteRankingUpdater(private val dao: UniversityDao) {
+class RemoteRankingUpdater(
+    private val context: Context,
+    private val dao: UniversityDao
+) {
     
     suspend fun refreshAll(apiKey: String? = null): Int {
         val key = apiKey ?: "bce-v3/ALTAK-ujQFLeNrekvVqtoSjmoTC/339cc1ef4a0ee8ad295c3b2e31d66712aee57980"
@@ -77,6 +82,7 @@ class RemoteRankingUpdater(private val dao: UniversityDao) {
                 
                 resp = qianfan.chat(
                     QianfanRequest(
+                        model = "ernie-4.5-turbo-128k", // 明確指定模型名稱
                         messages = listOf(
                             QianfanMessage("system", systemPrompt),
                             QianfanMessage("user", userPrompt)
@@ -192,7 +198,26 @@ class RemoteRankingUpdater(private val dao: UniversityDao) {
 
         val universityNames = universities.joinToString(", ") { it.name }
         
-        val systemPrompt = """
+        // 根據語言設定獲取對應的系統提示詞
+        val isSimplified = CoreAIPromptProvider.isSimplifiedChinese(context)
+        val systemPrompt = if (isSimplified) {
+            """
+            你是一个专业的教育费用分析师。我需要你搜寻并更新最新的大学学费资讯。
+            
+            请返回JSON格式的学费数据：
+            [
+                {
+                    "name": "大学名称",
+                    "tuition": 学费数字,
+                    "currency": "HKD",
+                    "year": 2025
+                }
+            ]
+            
+            请确保数据准确且为最新资讯。
+            """.trimIndent()
+        } else {
+            """
             你是一個專業的教育費用分析師。我需要你搜尋並更新最新的大學學費資訊。
             
             請返回JSON格式的學費數據：
@@ -206,12 +231,14 @@ class RemoteRankingUpdater(private val dao: UniversityDao) {
             ]
             
             請確保數據準確且為最新資訊。
-        """.trimIndent()
+            """.trimIndent()
+        }
         
         val userPrompt = "請搜尋並更新以下大學的最新學費資訊：$universityNames"
         
         val resp = qianfan.chat(
             QianfanRequest(
+                model = "ernie-4.5-turbo-128k", // 明確指定模型名稱
                 messages = listOf(
                     QianfanMessage("system", systemPrompt),
                     QianfanMessage("user", userPrompt)

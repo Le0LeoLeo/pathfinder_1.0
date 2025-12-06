@@ -47,43 +47,66 @@ class ChatMessageAdapter(
         ) {
             if (message.isFromUser) {
                 // 用戶消息（右側）
-                binding.cardUserMessage.visibility = View.VISIBLE
-                binding.cardAiMessage.visibility = View.GONE
+                binding.userMessageContainer.visibility = View.VISIBLE
+                binding.aiMessageContainer.visibility = View.GONE
+                
+                // 確保背景透明
+                binding.userMessageContainer.setBackgroundColor(
+                    android.graphics.Color.TRANSPARENT
+                )
+                binding.userBubbleContent.setBackgroundColor(
+                    android.graphics.Color.TRANSPARENT
+                )
                 
                 binding.tvUserMessage.text = message.text
                 binding.tvUserTime.text = timeFormat.format(message.timestamp)
             } else {
                 // AI 消息（左側）
-                binding.cardUserMessage.visibility = View.GONE
-                binding.cardAiMessage.visibility = View.VISIBLE
+                binding.userMessageContainer.visibility = View.GONE
+                binding.aiMessageContainer.visibility = View.VISIBLE
                 
                 // 🆕 將大學名稱轉換為可點擊的鏈接
-                val messageText = if (UniversityLinkHelper.containsUniversityNames(message.text)) {
+                val containsUniversity = UniversityLinkHelper.containsUniversityNames(message.text)
+                android.util.Log.d("ChatMessageAdapter", "📝 消息: ${message.text.take(50)}... 包含大學: $containsUniversity")
+                
+                val messageText = if (containsUniversity) {
                     android.util.Log.d("ChatMessageAdapter", "✅ 發現大學名稱，轉換為可點擊鏈接")
-                    UniversityLinkHelper.makeUniversityNamesClickable(message.text, onUniversityClick)
+                    val spannable = UniversityLinkHelper.makeUniversityNamesClickable(message.text, onUniversityClick)
+                    android.util.Log.d("ChatMessageAdapter", "✅ Spannable 創建完成，spans數量: ${spannable.getSpans(0, spannable.length, Any::class.java).size}")
+                    spannable
                 } else {
                     message.text
                 }
                 
                 binding.tvAiMessage.text = messageText
-                // 🆕 啟用點擊功能
+                // 🆕 啟用點擊功能 - 必須在設置 text 之後設置
                 binding.tvAiMessage.movementMethod = LinkMovementMethod.getInstance()
+                // 確保 TextView 可以獲取焦點並接收點擊事件
+                binding.tvAiMessage.isClickable = true
+                binding.tvAiMessage.isFocusable = true
                 binding.tvAiTime.text = timeFormat.format(message.timestamp)
                 
                 // 錯誤消息特殊樣式
                 if (message.isError) {
-                    binding.cardAiMessage.setCardBackgroundColor(
+                    binding.aiMessageContainer.setBackgroundColor(
+                        binding.root.context.getColor(R.color.error_light)
+                    )
+                    binding.aiBubbleContent.setBackgroundColor(
                         binding.root.context.getColor(R.color.error_light)
                     )
                     binding.tvAiMessage.setTextColor(
                         binding.root.context.getColor(R.color.error)
                     )
                 } else {
-                    binding.cardAiMessage.setCardBackgroundColor(
-                        binding.root.context.getColor(R.color.ai_message_background)
+                    // 清除背景色（透明背景）
+                    binding.aiMessageContainer.setBackgroundColor(
+                        android.graphics.Color.TRANSPARENT
+                    )
+                    binding.aiBubbleContent.setBackgroundColor(
+                        android.graphics.Color.TRANSPARENT
                     )
                     binding.tvAiMessage.setTextColor(
-                        binding.root.context.getColor(R.color.text_primary)
+                        binding.root.context.getColor(R.color.white)
                     )
                 }
             }

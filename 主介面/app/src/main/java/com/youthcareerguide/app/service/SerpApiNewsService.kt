@@ -22,7 +22,8 @@ class SerpApiNewsService @Inject constructor(
         private const val TAG = "SerpApiNewsService"
         
         // SerpAPI 配置
-        private const val API_KEY = "fa968c8f39f31e01ac155537ccb12f32701b8783500f840f2a40a064cd08cf03"
+        // 🔥 備用 API Key（如果 BuildConfig 中沒有配置）
+        private const val FALLBACK_API_KEY = "fa968c8f39f31e01ac155537ccb12f32701b8783500f840f2a40a064cd08cf03"
         private const val BASE_URL = "https://serpapi.com/search.json"
         
         // 請求超時時間
@@ -30,6 +31,28 @@ class SerpApiNewsService @Inject constructor(
         
         // 每次請求的最大新聞數量（修改为 50 条）
         private const val MAX_NEWS_COUNT = 50
+        
+        /**
+         * 獲取 API Key（優先使用 BuildConfig，否則使用備用）
+         */
+        private fun getApiKey(): String {
+            return try {
+                // 嘗試從 BuildConfig 讀取
+                val buildConfigClass = Class.forName("com.youthcareerguide.app.BuildConfig")
+                val serpApiKeyField = buildConfigClass.getField("SERPAPI_KEY")
+                val key = serpApiKeyField.get(null) as? String
+                if (!key.isNullOrBlank()) {
+                    Log.d(TAG, "✅ 使用 BuildConfig 中的 SERPAPI_KEY")
+                    key
+                } else {
+                    Log.w(TAG, "⚠️ BuildConfig.SERPAPI_KEY 為空，使用備用 API Key")
+                    FALLBACK_API_KEY
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "⚠️ 無法讀取 BuildConfig.SERPAPI_KEY，使用備用 API Key: ${e.message}")
+                FALLBACK_API_KEY
+            }
+        }
     }
     
     /**
@@ -119,13 +142,14 @@ class SerpApiNewsService @Inject constructor(
      * 構建 SerpAPI 請求 URL
      */
     private fun buildRequestUrl(query: String): String {
+        val apiKey = getApiKey()  // 🔥 使用動態獲取的 API Key
         return "$BASE_URL?" +
                 "engine=google_news&" +
                 "q=${java.net.URLEncoder.encode(query, "UTF-8")}&" +
                 "gl=tw&" +           // 地區：台灣
                 "hl=zh-TW&" +        // 語言：繁體中文
                 "num=$MAX_NEWS_COUNT&" +  // 請求新聞數量（50條）
-                "api_key=$API_KEY"
+                "api_key=$apiKey"
     }
     
     /**

@@ -1,7 +1,9 @@
 package com.youthcareerguide.core.data.network
 
+import android.content.Context
 import com.youthcareerguide.core.data.model.University
 import com.youthcareerguide.core.data.database.dao.UniversityDao
+import com.youthcareerguide.core.data.utils.CoreAIPromptProvider
 import com.youthcareerguide.core.network.DeepSeekApi
 import com.youthcareerguide.core.network.DeepSeekRequest
 import com.youthcareerguide.core.network.DeepSeekMessage
@@ -12,6 +14,7 @@ import kotlinx.coroutines.delay
  * 使用DeepSeek API生成大學相關資訊
  */
 class UniversityInfoGenerator(
+    private val context: Context,
     private val apiKey: String,
     private val universityDao: UniversityDao? = null
 ) {
@@ -26,20 +29,8 @@ class UniversityInfoGenerator(
      */
     suspend fun generateUniversityInfo(university: University, saveToDatabase: Boolean = true): String {
         return try {
-            val systemPrompt = """
-                你是一個專業的大學資訊顧問。請根據提供的大學名稱，生成簡潔而有用的大學資訊。
-                要求：
-                1. 資訊必須準確且相關
-                2. 內容不超過100字
-                3. 包含大學的基本特色、優勢或知名領域
-                4. 使用繁體中文
-                5. 語言要專業但易懂
-                6. 必須包含實際的日數信息，例如：
-                   - 建校歷史：XX年（建校於XXXX年）
-                   - 學制：XX年制
-                   - 學期制度：XX學期制
-                   - 畢業要求：XX學分
-            """.trimIndent()
+            // 根據語言設定獲取對應的系統提示詞
+            val systemPrompt = CoreAIPromptProvider.getUniversityInfoAdvisorPrompt(context)
             
             val userPrompt = """
                 請為「${university.name}」生成簡潔的大學資訊。
@@ -153,20 +144,8 @@ class UniversityInfoGenerator(
      */
     suspend fun generateDetailedUniversityInfo(university: University, saveToDatabase: Boolean = true): String {
         return try {
-            val systemPrompt = """
-                你是一個專業的大學資訊顧問。請根據提供的大學名稱，生成包含詳細日數信息的大學資訊。
-                要求：
-                1. 必須包含實際的日數信息
-                2. 內容不超過200字
-                3. 使用繁體中文
-                4. 語言要專業但易懂
-                5. 必須包含以下日數信息：
-                   - 建校歷史：XX年（建校於XXXX年）
-                   - 學制：XX年制
-                   - 學期制度：XX學期制
-                   - 畢業要求：XX學分
-                   - 其他相關日數信息（如課程時數、實習週數等）
-            """.trimIndent()
+            // 根據語言設定獲取對應的系統提示詞
+            val systemPrompt = CoreAIPromptProvider.getUniversityDetailedInfoAdvisorPrompt(context)
             
             val userPrompt = """
                 請為「${university.name}」生成包含詳細日數信息的大學資訊。

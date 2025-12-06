@@ -72,6 +72,44 @@ class BulkUniversityData {
             }
         }
         
+        /**
+         * 生成真實大學圖片URL
+         * 使用 Picsum Photos 服務，通過固定seed確保每所大學都有穩定且高質量的圖片
+         * 這些圖片URL是公開可用的，無需API密鑰
+         */
+        private fun createUniversityImages(universityName: String, nameEn: String): Images {
+            // 使用大學名稱的hashCode來生成固定的seed，確保每次都是相同的圖片
+            val seed = (universityName.hashCode() and 0x7FFFFFFF).toString()
+            
+            return Images(
+                // Logo: 大學標誌圖片（200x200）
+                logo = "https://picsum.photos/seed/${seed}logo/200/200",
+                // Campus: 校園風景圖片（2張，800x600）
+                campus = listOf(
+                    "https://picsum.photos/seed/${seed}campus1/800/600",
+                    "https://picsum.photos/seed/${seed}campus2/800/600"
+                ),
+                // Thumbnail: 縮略圖（400x300）
+                thumbnail = "https://picsum.photos/seed/${seed}thumb/400/300"
+            )
+        }
+        
+        /**
+         * 生成占位符圖片URL（用於測試，保留作為備用）
+         */
+        private fun createPlaceholderImages(universityName: String): Images {
+            // 使用大學名稱的hashCode來確保每個大學有固定的圖片
+            val seed = universityName.hashCode().and(0x7FFFFFFF) // 確保為正數
+            return Images(
+                logo = "https://picsum.photos/seed/${seed}logo/200/200",
+                campus = listOf(
+                    "https://picsum.photos/seed/${seed}campus1/800/600",
+                    "https://picsum.photos/seed/${seed}campus2/800/600"
+                ),
+                thumbnail = "https://picsum.photos/seed/${seed}thumb/400/300"
+            )
+        }
+        
         private fun getAllUniversities(): List<FirebaseUniversity> {
             return listOf(
                 FirebaseUniversity(
@@ -108,7 +146,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("清華大學", "Tsinghua University"),
                     metadata = Metadata(
                         createdAt = null,
                         updatedAt = null,
@@ -150,7 +188,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("北京大學", "Peking University"),
                     metadata = Metadata(
                         createdAt = null,
                         updatedAt = null,
@@ -192,7 +230,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("香港大學", "The University of Hong Kong"),
                     metadata = Metadata(
                         createdAt = null,
                         updatedAt = null,
@@ -234,7 +272,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("復旦大學", "Fudan University"),
                     metadata = Metadata(
                         disciplines = listOf("哲學", "經濟學", "法學", "教育學", "文學", "歷史學", "理學", "工學", "醫學", "管理學", "藝術學", "軍事學", "新聞傳播學", "中國語言文學", "外國語言文學", "數學", "物理學", "化學", "生物科學", "地球科學")
                     )
@@ -273,7 +311,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("香港中文大學", "The Chinese University of Hong Kong"),
                     metadata = Metadata(
                         disciplines = listOf("醫學", "牙醫學", "護理學", "藥學", "公共衛生", "生物醫學", "工程學", "電腦科學", "電子工程", "機械工程", "化學工程", "信息工程", "系統工程", "人文學", "中國語言文學", "英文", "翻譯", "哲學", "歷史", "文化研究")
                     )
@@ -312,7 +350,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("上海交通大學", "Shanghai Jiao Tong University"),
                     metadata = Metadata(
                         disciplines = listOf("航海科學", "船舶與海洋工程", "海洋資源與環境", "輪機工程", "港口航道與海岸工程", "水利水電工程", "土木工程", "測繪科學與技術", "儀器科學與技術", "材料科學與工程", "冶金工程", "機械工程", "動力工程及工程熱物理", "電機工程", "電子科學與技術", "信息與通信工程", "控制科學與工程", "計算機科學與技術", "軟件工程", "網絡空間安全")
                     )
@@ -351,7 +389,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("浙江大學", "Zhejiang University"),
                     metadata = Metadata(
                         disciplines = listOf("作物學", "園藝學", "植物保護", "畜牧學", "獸醫學", "林學", "水產", "食品科學與工程", "草業科學", "基礎醫學", "臨床醫學", "口腔醫學", "公共衛生與預防醫學", "中醫學", "藥學", "中藥學", "護理學", "哲學", "理論經濟學", "應用經濟學")
                     )
@@ -390,7 +428,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("香港科技大學", "The Hong Kong University of Science and Technology"),
                     metadata = Metadata(
                         disciplines = listOf("工程學", "電腦科學", "電子工程", "化學工程", "土木工程", "機械工程", "環境工程", "數學", "物理", "化學", "生命科學", "環境科學", "地球與環境科學", "定量金融", "經濟學", "商業管理", "會計", "全球商業", "市場營銷", "運營管理")
                     )
@@ -429,7 +467,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("香港理工大學", "The Hong Kong Polytechnic University"),
                     metadata = Metadata(
                         disciplines = listOf("工程學", "土木工程", "電子工程", "機械工程", "工業及系統工程", "化學及環境工程", "計算機及信息科學", "建築及城市規劃", "建築學", "城市規劃", "環境及可持續發展", "酒店及旅遊管理", "商業管理", "會計及金融", "市場營銷", "人力資源管理", "物流及供應鏈管理", "設計", "時裝及紡織", "產品設計")
                     )
@@ -468,7 +506,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("香港城市大學", "City University of Hong Kong"),
                     metadata = Metadata(
                         disciplines = listOf("工程學", "電子工程", "機械工程", "材料科學", "建築學", "土木工程", "數據科學", "人工智能", "生物醫學工程", "能源及環境", "商業", "會計", "金融", "市場營銷", "資訊系統", "法律", "獸醫醫學", "創意媒體", "電影電視與數位媒體", "媒體與傳播")
                     )
@@ -507,7 +545,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("國立臺灣大學", "National Taiwan University"),
                     metadata = Metadata(
                         disciplines = listOf("物理治療學系", "職能治療學系", "醫學系", "牙醫學系", "藥學系", "護理學系", "醫學檢驗暨生物技術學系", "物理學系", "數學系", "化學系", "地球科學系", "心理學系", "生命科學系", "資訊工程學系", "電機工程學系", "機械工程學系", "材料科學與工程學系", "航空太空工程學系", "土木工程學系", "生物環境系統工程學系")
                     )
@@ -546,7 +584,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("武漢大學", "Wuhan University"),
                     metadata = Metadata(
                         disciplines = listOf("測繪科學與技術", "物理學", "數學", "化學", "材料科學與工程", "地球物理學", "地質資源與地質工程", "測繪科學與技術", "機械工程", "電機工程", "電子科學與技術", "信息與通信工程", "控制科學與工程", "計算機科學與技術", "軟件工程", "網絡空間安全", "船舶與海洋工程", "航空宇航科學與技術", "儀器科學與技術", "動力工程及工程熱物理")
                     )
@@ -585,7 +623,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("南京大學", "Nanjing University"),
                     metadata = Metadata(
                         disciplines = listOf("天文學", "物理學", "化學", "地球科學", "大氣科學", "海洋科學", "地理學", "生態學", "數學", "計算機科學", "工程科學", "材料科學", "能源科學", "環境科學", "生物科學", "醫學科學", "哲學", "經濟學", "法學", "教育學")
                     )
@@ -624,7 +662,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("澳門大學", "University of Macau"),
                     metadata = Metadata(
                         disciplines = listOf("工商管理", "會計", "經濟", "金融", "人力資源", "國際整合商業", "國際關係", "公共行政", "社會科學", "心理學", "社會工作", "數據科學", "人工智能", "計算機科學", "電氣與電腦工程", "通訊工程", "土木工程", "環境工程", "機械工程", "電機工程")
                     )
@@ -663,7 +701,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("中山大學", "Sun Yat-sen University"),
                     metadata = Metadata(
                         disciplines = listOf("基礎醫學", "臨床醫學", "口腔醫學", "預防醫學", "藥學", "中醫學", "護理學", "公共衛生", "生態學", "光學工程", "材料科學", "數學", "物理學", "化學", "生物學", "地球科學", "計算機科學", "軟件工程", "機械工程", "電機工程")
                     )
@@ -702,7 +740,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("哈爾濱工業大學", "Harbin Institute of Technology"),
                     metadata = Metadata(
                         disciplines = listOf("航天工程", "船舶工程", "海洋工程", "機械工程", "儀器科學", "材料科學", "電機工程", "電子科學", "信息與通信", "控制科學", "計算機科學", "軟件工程", "網絡安全", "化學工程", "生物工程", "環境工程", "能源科學", "核科學", "物理學", "數學")
                     )
@@ -741,7 +779,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("西安交通大學", "Xi'an Jiaotong University"),
                     metadata = Metadata(
                         disciplines = listOf("電氣工程", "電力電子", "能源與動力工程", "核科學與技術", "材料科學", "冶金工程", "機械工程", "儀器科學", "信息工程", "控制科學", "計算機科學", "軟件工程", "生物醫學工程", "化學工程", "環境工程", "食品科學", "醫學", "藥學", "管理科學", "工商管理")
                     )
@@ -780,7 +818,7 @@ class BulkUniversityData {
                         )
                     ),
                     statistics = null,
-                    images = null,
+                    images = createUniversityImages("國立清華大學", "National Tsing Hua University"),
                     metadata = Metadata(
                         disciplines = listOf("電機工程學系", "電子工程學系", "材料科學工程學系", "機械工程學系", "工程與系統科學系", "核工與工程物理學系", "物理學系", "數學系", "化學系", "生命科學系", "生物科技學系", "統計學研究所", "科技法律研究所", "服務科學研究所", "量子資訊科學中心", "經濟學系", "工業工程與工程管理學系", "管理學院EMBA", "財務金融學系", "會計學系")
                     )

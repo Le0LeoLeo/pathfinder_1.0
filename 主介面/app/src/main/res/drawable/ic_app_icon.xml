@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="1.2"
+        android:scaleY="1.2">
+
+        <!-- White circular background -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M256,32C141.1,32 48,125.1 48,240S141.1,448 256,448 464,354.9 464,240 370.9,32 256,32Z" />
+
+        <!-- Base platform -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M144,320H368V356H144Z" />
+
+        <!-- Central roof -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M256,140L212,184H300Z" />
+
+        <!-- Central building -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M224,184H288V320H224Z" />
+
+        <!-- Left roof -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M180,188L144,220H216Z" />
+
+        <!-- Left wing -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M148,220H212V320H148Z" />
+
+        <!-- Right roof -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M332,188L368,220H296Z" />
+
+        <!-- Right wing -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M300,220H364V320H300Z" />
+
+        <!-- Door -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M244,272H268V320H244Z" />
+
+        <!-- Central windows -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M236,208H252V232H236Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M260,208H276V232H260Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M236,240H252V264H236Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M260,240H276V264H260Z" />
+
+        <!-- Left wing windows -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M164,236H184V256H164Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M176,264H196V284H176Z" />
+
+        <!-- Right wing windows -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M316,236H336V256H316Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M324,264H344V284H324Z" />
+
+        <!-- Clock face -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M256,188a20,20 0 1,1 0,40 20,20 0 1,1 0,-40Z" />
+
+        <!-- Clock hands -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M256,198V216H248V198Z" />
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M256,206H268V214H256Z" />
+
+        <!-- Magnifying glass ring -->
+        <path
+            android:fillColor="#0D66FF"
+            android:fillType="evenOdd"
+            android:pathData="M352,292a56,56 0 1,1 -112,0 56,56 0 1,1 112,0ZM352,292a32,32 0 1,0 -64,0 32,32 0 1,0 64,0Z" />
+
+        <!-- Magnifying glass handle -->
+        <path
+            android:fillColor="#0D66FF"
+            android:pathData="M388,332L452,396 428,420 364,356Z" />
+    </group>
+
+</vector>
+
+

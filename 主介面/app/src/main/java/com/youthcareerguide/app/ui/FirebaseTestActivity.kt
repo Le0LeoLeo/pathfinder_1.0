@@ -7,8 +7,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FirebaseFirestore
 import com.youthcareerguide.app.R
+import com.youthcareerguide.core.data.di.DataModule
 import com.youthcareerguide.core.data.firebase.FirebaseUniversityRepository
 import com.youthcareerguide.core.data.repository.UniversityRepository
+import com.youthcareerguide.core.data.repository.impl.UserRepositoryImpl
 import kotlinx.coroutines.launch
 
 /**
@@ -45,15 +47,20 @@ class FirebaseTestActivity : AppCompatActivity() {
                 // 2. 創建 Repository
                 Log.d(TAG, "\n📦 步驟 2: 創建 FirebaseUniversityRepository")
                 val firebaseRepo = FirebaseUniversityRepository(firestore, applicationContext)
-                val repository = UniversityRepository(firebaseRepo)
+                val database = DataModule.provideAppDatabase(applicationContext)
+                val userDao = database.userDao()
+                val userRepository = UserRepositoryImpl(userDao)
+                val repository = UniversityRepository(firebaseRepo, applicationContext, userRepository)
                 Log.d(TAG, "✅ Repository 創建成功")
                 
                 // 3. 獲取大學列表
                 Log.d(TAG, "\n📦 步驟 3: 嘗試從 Firebase 載入大學資料...")
                 showToast("🔄 正在連接 Firebase...")
                 
-                repository.getAll().fold(
-                    onSuccess = { universities ->
+                val result = repository.getAll()
+                when (result) {
+                    is com.youthcareerguide.core.common.Result.Success -> {
+                        val universities = result.data
                         Log.d(TAG, "========================================")
                         Log.d(TAG, "✅ ✅ ✅ 成功！✅ ✅ ✅")
                         Log.d(TAG, "========================================")
@@ -80,8 +87,9 @@ class FirebaseTestActivity : AppCompatActivity() {
                         Log.d(TAG, "========================================")
                         Log.d(TAG, "✅ Firebase 整合測試完成！")
                         Log.d(TAG, "========================================")
-                    },
-                    onFailure = { error ->
+                    }
+                    is com.youthcareerguide.core.common.Result.Error -> {
+                        val error = result.exception
                         Log.e(TAG, "========================================")
                         Log.e(TAG, "❌ ❌ ❌ 失敗！❌ ❌ ❌")
                         Log.e(TAG, "========================================")
@@ -111,7 +119,11 @@ class FirebaseTestActivity : AppCompatActivity() {
                         showToast(errorMsg)
                         Log.e(TAG, "========================================")
                     }
-                )
+                    is com.youthcareerguide.core.common.Result.Loading -> {
+                        Log.d(TAG, "⏳ 正在載入資料...")
+                        showToast("⏳ 正在載入資料...")
+                    }
+                }
                 
             } catch (e: Exception) {
                 Log.e(TAG, "========================================")

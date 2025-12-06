@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    📊 APEX 分項評分項目
+    - 用於顯示各項評分細節
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- 標題與分數 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <TextView
+            android:id="@+id/tvScoreTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/apex_text_primary"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_medium"
+            tools:text="內容表達" />
+
+        <TextView
+            android:id="@+id/tvScoreValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/apex_accent"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_medium"
+            tools:text="88/100" />
+
+    </LinearLayout>
+
+    <!-- 進度條 -->
+    <ProgressBar
+        android:id="@+id/progressScore"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:max="100"
+        android:progress="88"
+        android:progressDrawable="@drawable/progress_apex_score_item"
+        android:background="@drawable/bg_apex_progress_track" />
+
+</LinearLayout>
+
+

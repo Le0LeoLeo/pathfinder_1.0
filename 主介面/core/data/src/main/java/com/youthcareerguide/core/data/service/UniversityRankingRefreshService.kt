@@ -8,6 +8,7 @@ import com.youthcareerguide.core.network.QianfanMessage
 import com.youthcareerguide.core.network.QianfanRequest
 import com.youthcareerguide.core.network.QianfanWebSearch
 import kotlinx.coroutines.async
+import retrofit2.HttpException
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -330,19 +331,26 @@ class UniversityRankingRefreshService @Inject constructor(
             Log.e(TAG, "🔴 分批處理: 共 ${batches.size} 批，每批最多 $BATCH_SIZE 所大學")
             
             // 獲取 API Key
-            val apiKey = context.getString(
-                context.resources.getIdentifier(
-                    "qianfan_api_key",
-                    "string",
-                    context.packageName
-                )
+            val resourceId = context.resources.getIdentifier(
+                "qianfan_api_key",
+                "string",
+                context.packageName
             )
+            
+            if (resourceId == 0) {
+                val errorMsg = "API Key 資源未找到：qianfan_api_key"
+                Log.e(TAG, "🔴🔴🔴 CRITICAL ERROR: $errorMsg")
+                throw IllegalStateException(errorMsg)
+            }
+            
+            val apiKey = context.getString(resourceId)
             
             Log.e(TAG, "🔴 API Key: ${apiKey.take(20)}... (長度: ${apiKey.length})")
             
-            if (apiKey.isEmpty() || apiKey == "bce-v3/YOUR_API_KEY_HERE") {
-                Log.e(TAG, "🔴🔴🔴 CRITICAL ERROR: API Key 未配置")
-                return emptyMap()
+            if (apiKey.isEmpty() || apiKey == "bce-v3/YOUR_API_KEY_HERE" || apiKey.startsWith("YOUR_")) {
+                val errorMsg = "API Key 未配置或使用默認值。請在 strings.xml 中配置 qianfan_api_key"
+                Log.e(TAG, "🔴🔴🔴 CRITICAL ERROR: $errorMsg")
+                throw IllegalStateException(errorMsg)
             }
             
             // 創建 API 客戶端
@@ -366,7 +374,7 @@ class UniversityRankingRefreshService @Inject constructor(
                 
                 // 發送請求
                 val request = QianfanRequest(
-                    model = "deepseek-v3.1-250821",
+                    model = "ernie-4.5-turbo-128k", // 使用文心4.5Turbo模型（正確的模型名稱格式）
                     messages = listOf(
                         QianfanMessage(
                             role = "system",
@@ -375,17 +383,59 @@ class UniversityRankingRefreshService @Inject constructor(
                         QianfanMessage(role = "user", content = prompt)
                     ),
                     temperature = 0.1,
-                    max_tokens = 16000,  // 🚀 增加到16000以支持更大批次 (223所需約12000 tokens)
+                    max_tokens = 8000,  // 使用合理的 max_tokens 值（8000 足夠處理20所大學的排名數據）
                     web_search = QianfanWebSearch(enable = true)
                 )
                 
                 Log.e(TAG, "   🔴 正在發送請求到千帆 API...")
-                val response = qianfanApi.chat(request)
+                Log.e(TAG, "   模型: ${request.model}")
+                Log.e(TAG, "   max_tokens: ${request.max_tokens}")
+                Log.e(TAG, "   提示詞前100字符: ${prompt.take(100)}...")
+                
+                val response = try {
+                    qianfanApi.chat(request)
+                } catch (e: HttpException) {
+                    val errorBody = e.response()?.errorBody()?.string()
+                    Log.e(TAG, "   ❌❌❌ HTTP 異常: ${e.code()}")
+                    Log.e(TAG, "   使用的模型名稱: ${request.model}")
+                    Log.e(TAG, "   錯誤響應體: $errorBody")
+                    Log.e(TAG, "   異常訊息: ${e.message}")
+                    
+                    // 解析錯誤響應，檢查是否為 invalid_model 錯誤
+                    if (errorBody != null && errorBody.contains("invalid_model")) {
+                        Log.e(TAG, "   ⚠️⚠️⚠️ 檢測到 invalid_model 錯誤！")
+                        Log.e(TAG, "   請確認：")
+                        Log.e(TAG, "   1. 模型名稱 '${request.model}' 是否正確")
+                        Log.e(TAG, "   2. API Key 是否有權限訪問該模型")
+                        Log.e(TAG, "   3. 在百度千帆控制台檢查模型可用性")
+                    }
+                    
+                    // 繼續處理下一批（不中斷整個流程）
+                    return@forEachIndexed
+                } catch (e: Exception) {
+                    Log.e(TAG, "   ❌❌❌ 請求異常: ${e.javaClass.simpleName}")
+                    Log.e(TAG, "   使用的模型名稱: ${request.model}")
+                    Log.e(TAG, "   異常訊息: ${e.message}")
+                    e.printStackTrace()
+                    // 繼續處理下一批（不中斷整個流程）
+                    return@forEachIndexed
+                }
                 
                 if (response.hasError()) {
                     Log.e(TAG, "   ❌ 第 ${batchIndex + 1} 批失敗: ${response.getErrorMessage()}")
                     Log.e(TAG, "   錯誤代碼: ${response.error_code}")
-                    // 繼續處理下一批
+                    Log.e(TAG, "   使用的模型名稱: ${request.model}")
+                    
+                    // 檢查是否為 invalid_model 錯誤
+                    if (response.error_code == 100) {
+                        Log.e(TAG, "   ⚠️⚠️⚠️ 檢測到 invalid_model 錯誤（error_code=100）！")
+                        Log.e(TAG, "   請確認：")
+                        Log.e(TAG, "   1. 模型名稱 '${request.model}' 是否正確")
+                        Log.e(TAG, "   2. API Key 是否有權限訪問該模型")
+                        Log.e(TAG, "   3. 在百度千帆控制台檢查模型可用性")
+                    }
+                    
+                    // 繼續處理下一批（不中斷整個流程）
                     return@forEachIndexed
                 }
                 
@@ -539,7 +589,7 @@ $universitiesText
             
             // 發送請求（帶 Web Search）
             val request = QianfanRequest(
-                model = "deepseek-v3.1-250821",
+                model = "ernie-4.5-turbo-128k", // 使用文心4.5Turbo模型（正確的模型名稱格式）
                 messages = listOf(
                     QianfanMessage(
                         role = "system",

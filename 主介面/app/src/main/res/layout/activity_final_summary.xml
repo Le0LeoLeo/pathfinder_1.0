@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    📊 APEX 面試總結與評分介面
+    - 頂部進度條
+    - 居中放大的評分卡片
+    - 詳細反饋區域
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/apex_background">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         頂部工具列
+         ═══════════════════════════════════════════════════════════════ -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/apex_primary"
+        app:title="面試總結"
+        app:titleCentered="true"
+        app:titleTextColor="@color/white"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        android:elevation="4dp" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         頂部進度條 (細化樣式)
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/progressContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:background="@color/apex_primary"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="評估進度"
+                android:textColor="@color/white"
+                android:alpha="0.9"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_medium" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvProgressPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100%"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_medium" />
+
+        </LinearLayout>
+
+        <!-- 細化進度條 -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:progress="100"
+            android:max="100"
+            android:progressDrawable="@drawable/progress_apex_horizontal"
+            android:background="@drawable/bg_apex_progress_track" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         內容區域
+         ═══════════════════════════════════════════════════════════════ -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/progressContainer"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsContainer">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="24dp">
+
+            <!-- ═══════════════════════════════════════════════════════
+                 評分卡片 (居中放大)
+                 ═══════════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/scoreCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="12dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="32dp">
+
+                    <!-- 標題 -->
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎯 面試總評分"
+                        android:textColor="@color/apex_text_primary"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/inter_medium" />
+
+                    <!-- 分數圓環 -->
+                    <FrameLayout
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="16dp">
+
+                        <!-- 背景圓環 -->
+                        <ProgressBar
+                            android:id="@+id/scoreRingBackground"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:indeterminate="false"
+                            android:max="100"
+                            android:progress="100"
+                            android:progressDrawable="@drawable/progress_ring_background"
+                            android:rotation="-90" />
+
+                        <!-- 分數圓環 -->
+                        <ProgressBar
+                            android:id="@+id/scoreRing"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:indeterminate="false"
+                            android:max="100"
+                            android:progress="85"
+                            android:progressDrawable="@drawable/progress_ring_score"
+                            android:rotation="-90" />
+
+                        <!-- 分數文字 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="vertical"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/tvScore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="85"
+                                android:textColor="@color/apex_primary"
+                                android:textSize="48sp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/inter_medium"
+                                tools:text="85" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/ 100"
+                                android:textColor="@color/apex_text_tertiary"
+                                android:textSize="14sp"
+                                android:fontFamily="@font/inter" />
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <!-- 評價標籤 -->
+                    <TextView
+                        android:id="@+id/tvScoreLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="20dp"
+                        android:paddingVertical="8dp"
+                        android:background="@drawable/bg_apex_score_label"
+                        android:text="優秀表現"
+                        android:textColor="@color/apex_success"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/inter_medium" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 加載指示器
+                 ═══════════════════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/loadingContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:indeterminateTint="@color/apex_accent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="正在生成評估報告..."
+                    android:textColor="@color/apex_text_secondary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter" />
+
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 詳細反饋區域
+                 ═══════════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/feedbackCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- 反饋標題 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_lightbulb"
+                            app:tint="@color/apex_accent" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="詳細反饋"
+                            android:textColor="@color/apex_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/inter_medium" />
+
+                    </LinearLayout>
+
+                    <!-- 分隔線 -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/apex_divider"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- 反饋內容 -->
+                    <TextView
+                        android:id="@+id/tvSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/apex_text_secondary"
+                        android:textSize="15sp"
+                        android:lineSpacingExtra="6dp"
+                        android:fontFamily="@font/inter"
+                        tools:text="您的面試表現整體良好。自我介紹清晰有條理，能夠突出個人優勢。\n\n建議改進：\n• 回答問題時可以更加具體\n• 增加實際案例的描述\n• 注意語速控制" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 分項評分
+                 ═══════════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/detailScoresCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📊 分項評分"
+                        android:textColor="@color/apex_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_medium"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- 內容表達 -->
+                    <include
+                        android:id="@+id/scoreItemContent"
+                        layout="@layout/item_score_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- 邏輯結構 -->
+                    <include
+                        android:id="@+id/scoreItemLogic"
+                        layout="@layout/item_score_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- 語言流暢 -->
+                    <include
+                        android:id="@+id/scoreItemLanguage"
+                        layout="@layout/item_score_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         底部按鈕區域
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/bottomButtonsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- 重試按鈕 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetry"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="重新面試"
+            android:textSize="15sp"
+            android:fontFamily="@font/inter_medium"
+            app:cornerRadius="26dp"
+            app:strokeColor="@color/apex_primary"
+            android:textColor="@color/apex_primary"
+            app:icon="@drawable/ic_refresh"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/apex_primary" />
+
+        <!-- 複製/分享按鈕 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopy"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="複製報告"
+            android:textSize="15sp"
+            android:fontFamily="@font/inter_medium"
+            app:cornerRadius="26dp"
+            app:backgroundTint="@color/apex_primary"
+            android:textColor="@color/white"
+            app:icon="@drawable/ic_copy"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/white" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         返回按鈕 (浮動)
+         ═══════════════════════════════════════════════════════════════ -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_home"
+        android:contentDescription="返回首頁"
+        app:backgroundTint="@color/apex_accent"
+        app:tint="@color/white"
+        app:fabSize="normal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsContainer"
+        android:visibility="gone" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -24,30 +24,51 @@ object UniversityLinkHelper {
     
     /**
      * 從 Firebase 加載大學名稱和ID映射
+     * 
+     * Firebase 路徑：/universities/{大學名稱}
+     * 文檔 ID 就是大學名稱（如：澳門大學、中國傳媒大學）
      */
     suspend fun loadUniversityMap(firestore: FirebaseFirestore) {
-        if (universityNameToIdMap != null) return  // 已加載
+        if (universityNameToIdMap != null) {
+            android.util.Log.d(TAG, "📦 大學映射表已存在，跳過加載，大小: ${universityNameToIdMap?.size}")
+            return  // 已加載
+        }
         
         try {
             android.util.Log.d(TAG, "🔄 正在加載大學名稱映射...")
             val snapshot = firestore.collection("universities").get().await()
+            android.util.Log.d(TAG, "📄 獲取到 ${snapshot.documents.size} 個大學文檔")
             val map = mutableMapOf<String, String>()
             
             for (document in snapshot.documents) {
                 val docId = document.id
-                val isRandomId = docId.all { it.isLetterOrDigit() && it.code < 128 }
                 
-                if (isRandomId) {
-                    val universityName = document.getString("name") ?: continue
+                // Firebase 路徑：/universities/{大學名稱}
+                // 文檔 ID 本身就是大學名稱
+                // 同時也檢查 name 欄位作為備用
+                val universityName = document.getString("name") ?: docId
+                
+                // 如果文檔 ID 是中文（大學名稱），直接使用
+                val containsChinese = docId.any { it.code > 0x4E00 && it.code < 0x9FFF }
+                
+                if (containsChinese) {
+                    // 文檔 ID 是大學名稱
+                    map[docId] = docId
+                    android.util.Log.d(TAG, "   ✅ 映射 (ID): $docId")
+                } else if (universityName.isNotBlank()) {
+                    // 文檔 ID 是隨機 ID，使用 name 欄位
                     map[universityName] = docId
-                    android.util.Log.d(TAG, "   ✅ 映射: $universityName -> $docId")
+                    android.util.Log.d(TAG, "   ✅ 映射 (name): $universityName -> $docId")
+                } else {
+                    android.util.Log.w(TAG, "   ⚠️ 跳過無效文檔: $docId")
                 }
             }
             
             universityNameToIdMap = map
             android.util.Log.d(TAG, "✅ 大學名稱映射加載完成，共 ${map.size} 所大學")
+            android.util.Log.d(TAG, "📋 大學列表: ${map.keys.take(10).joinToString(", ")}...")
         } catch (e: Exception) {
-            android.util.Log.e(TAG, "❌ 加載大學名稱映射失敗", e)
+            android.util.Log.e(TAG, "❌ 加載大學名稱映射失敗: ${e.message}", e)
             universityNameToIdMap = emptyMap()
         }
     }
@@ -96,9 +117,9 @@ object UniversityLinkHelper {
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
                 
-                // 設置顏色（藍色，類似超鏈接）
+                // 設置顏色（亮黃色，在深色背景上更明顯）
                 spannableString.setSpan(
-                    ForegroundColorSpan(Color.parseColor("#1E88E5")),
+                    ForegroundColorSpan(Color.parseColor("#FFD54F")),  // 亮黃色
                     index,
                     endIndex,
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -115,10 +136,17 @@ object UniversityLinkHelper {
      * 檢查文本中是否包含大學名稱
      */
     fun containsUniversityNames(text: String): Boolean {
-        val nameToIdMap = universityNameToIdMap ?: return false
-        return nameToIdMap.keys.any { universityName ->
+        val nameToIdMap = universityNameToIdMap
+        android.util.Log.d(TAG, "🔍 檢查是否包含大學名稱，映射表大小: ${nameToIdMap?.size ?: 0}")
+        if (nameToIdMap == null || nameToIdMap.isEmpty()) {
+            android.util.Log.w(TAG, "⚠️ 大學名稱映射表為空或未加載")
+            return false
+        }
+        val found = nameToIdMap.keys.any { universityName ->
             text.contains(universityName, ignoreCase = false)
         }
+        android.util.Log.d(TAG, "🔍 檢查結果: $found")
+        return found
     }
     
     /**

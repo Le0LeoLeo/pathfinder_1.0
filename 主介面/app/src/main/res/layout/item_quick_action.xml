@@ -24,15 +24,15 @@
         <!-- Icon Background -->
         <FrameLayout
             android:id="@+id/iconBackground"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
             android:layout_marginBottom="@dimen/spacing_medium">
             
             <TextView
                 android:id="@+id/textViewEmoji"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:textSize="56sp"
+                android:textSize="68sp"
                 android:gravity="center"
                 tools:text="Icon" />
         </FrameLayout>

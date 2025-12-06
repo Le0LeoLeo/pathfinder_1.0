@@ -103,9 +103,9 @@ class UniversityAICacheManager @Inject constructor(
             Log.d(TAG, "⚡ 調用 AI API 生成入學資訊: $cacheKey")
             val result = qianfanService.getAdmissionInfo(universityId, year)
             
-            return if (result.isSuccess) {
-                val generatedInfo = result.getOrNull()
-                if (generatedInfo != null) {
+            return when (result) {
+                is com.youthcareerguide.core.common.Result.Success -> {
+                    val generatedInfo = result.data
                     // 保存到 L2 (Firebase)
                     saveToFirebase(
                         cacheKey = cacheKey,
@@ -125,11 +125,16 @@ class UniversityAICacheManager @Inject constructor(
                     )
                     
                     Log.d(TAG, "✅ AI 資訊已生成並緩存: $cacheKey")
+                    generatedInfo
                 }
-                generatedInfo
-            } else {
-                Log.e(TAG, "❌ AI API 生成失敗: ${result.exceptionOrNull()?.message}")
-                null
+                is com.youthcareerguide.core.common.Result.Error -> {
+                    Log.e(TAG, "❌ AI API 生成失敗: ${result.exception.message}")
+                    null
+                }
+                is com.youthcareerguide.core.common.Result.Loading -> {
+                    Log.w(TAG, "⚠️ AI API 仍在加載中")
+                    null
+                }
             }
             
         } catch (e: Exception) {

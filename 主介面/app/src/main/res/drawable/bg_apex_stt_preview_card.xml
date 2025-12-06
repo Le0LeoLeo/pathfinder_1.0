@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    📝 APEX STT 文字預覽卡片背景
+    - 淺灰底色，圓角
+    - 用於 BottomSheet 中的文字預覽區域
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/apex_input_background" />
+    <corners android:radius="12dp" />
+</shape>
+
+

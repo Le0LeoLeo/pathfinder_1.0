@@ -6,7 +6,7 @@
 
 **核心優勢：**
 - ✅ 支持實時網絡搜索（`web_search` 功能）
-- ✅ 基於 DeepSeek V3.1 模型
+- ✅ 基於 ERNIE-4.5-Turbo 模型（文心4.5Turbo）
 - ✅ 高質量的中文理解能力
 - ✅ 適合獲取最新的大學排名、資訊等數據
 
@@ -40,7 +40,7 @@ val qianfanApi = BaiduQianfanApi.create(apiKey)
 
 // 構建請求
 val request = QianfanRequest(
-    model = "deepseek-v3.1-250821",
+    model = "ERNIE-4.5-Turbo",
     messages = listOf(
         QianfanMessage(role = "system", content = "你是一位專業的高等教育數據分析師"),
         QianfanMessage(role = "user", content = "請告訴我國立台灣大學的最新 QS 排名")
@@ -98,7 +98,7 @@ suspend fun fetchUniversityRanking(universityName: String): Result<UniversityRan
             """.trimIndent()
             
             val request = QianfanRequest(
-                model = "deepseek-v3.1-250821",
+                model = "ERNIE-4.5-Turbo",
                 messages = listOf(
                     QianfanMessage(role = "system", content = "你是專業的大學排名數據專家，請提供準確的排名數據"),
                     QianfanMessage(role = "user", content = prompt)
@@ -214,7 +214,8 @@ if (response.hasError()) {
 ## 📚 參考資料
 
 - [百度千帆官方文檔](https://qianfan.baidubce.com/)
-- [DeepSeek V3.1 模型說明](https://platform.deepseek.com/)
+- [ERNIE-4.5-Turbo 模型說明](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/clntwmv7t)
+- [DeepSeek V3.1 模型說明（备用）](https://platform.deepseek.com/)
 
 ---
 

@@ -52,13 +52,13 @@
                         android:id="@+id/textViewTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="職業建議"
+                        android:text="心理輔導"
                         android:textSize="@dimen/text_size_large"
                         android:textStyle="bold"
                         android:textColor="@color/text_primary"
                         android:maxLines="1"
                         android:singleLine="true"
-                        tools:text="職業建議" />
+                        tools:text="心理輔導" />
                         
                 </HorizontalScrollView>
 

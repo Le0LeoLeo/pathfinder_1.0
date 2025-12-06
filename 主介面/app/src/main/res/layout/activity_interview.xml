@@ -1,221 +1,515 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout 
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    🎤 APEX 面試介面 - 極簡設計
+    - 移除多餘邊框和裝飾
+    - 圓形錄音按鈕 + 呼吸動畫
+    - 對話區域使用卡片樣式
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="@color/apex_background"
+    android:fitsSystemWindows="true">
 
-    <!-- 主要內容區域 -->
-    <androidx.core.widget.NestedScrollView
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎯 APEX 統一頂部欄位 (使用共用組件)
+         ═══════════════════════════════════════════════════════════════ -->
+    <include
+        android:id="@+id/common_header"
+        layout="@layout/view_apex_header"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
-        
-        <LinearLayout 
-            android:orientation="vertical" 
-            android:padding="24dp" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 標題區域 -->
-            <TextView
-                android:id="@+id/titleText"
-                android:text="🎤 模擬面試"
-                style="@style/TextAppearance.Material3.HeadlineMedium"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:gravity="center"
-                android:layout_marginBottom="24dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+    <!-- 面試專屬狀態列 (語言指示器 + 計時器) -->
+    <LinearLayout
+        android:id="@+id/interviewStatusBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:background="@color/apex_background"
+        app:layout_constraintTop_toBottomOf="@id/common_header">
 
-            <!-- 對話區域卡片 -->
-            <LinearLayout
-                android:background="@drawable/card_interview_dialogue"
-                android:padding="20dp"
-                android:layout_marginBottom="16dp"
-                android:orientation="vertical"
+        <!-- 語言指示器 -->
+        <TextView
+            android:id="@+id/tvLanguageIndicator"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🎤 普通話 (Mandarin)"
+            android:textColor="@color/apex_text_secondary"
+            android:textSize="13sp"
+            android:fontFamily="@font/inter_medium" />
+
+        <!-- 計時器 (僅真實模式顯示) -->
+        <TextView
+            android:id="@+id/timerText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/apex_error"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_medium"
+            android:visibility="gone"
+            tools:text="⏰ 08:30"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         對話區域 (RecyclerView 或 ScrollView)
+         ═══════════════════════════════════════════════════════════════ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/conversationScrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="120dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/interviewStatusBar"
+        app:layout_constraintBottom_toTopOf="@id/bottomControlsContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 開始面試按鈕 (初始狀態) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartInterview"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:minHeight="300dp"
-                android:elevation="4dp"
-                android:outlineProvider="bounds">
-                
-                <ScrollView
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginHorizontal="32dp"
+                android:text="開始面試"
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_medium"
+                app:cornerRadius="28dp"
+                app:backgroundTint="@color/apex_primary" />
+
+            <!-- 對話內容卡片 -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/conversationCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/apex_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/apex_card_stroke"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/conversationText"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:minHeight="200dp"
+                    android:padding="16dp"
+                    android:fontFamily="@font/inter"
+                    android:gravity="top|start"
+                    android:scrollbars="vertical"
+                    android:overScrollMode="ifContentScrolls"
+                    android:text="對話將顯示在這裡..."
+                    android:textColor="@color/apex_text_primary"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="4dp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 即時建議區域 (僅測試模式) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/suggestionsGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/apex_accent_10"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/interview_realtime_suggestion_title"
+                        android:textColor="@color/apex_accent_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_medium" />
+
+                    <TextView
+                        android:id="@+id/secondaryDialogText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/inter"
+                        android:maxHeight="100dp"
+                        android:scrollbars="vertical"
+                        android:overScrollMode="ifContentScrolls"
+                        android:text="稍後將顯示建議..."
+                        android:textColor="@color/apex_text_secondary"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="2dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- STT 文字確認區域 (EASY模式) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/textReviewGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/apex_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/apex_accent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📝 請確認識別內容"
+                        android:textColor="@color/apex_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_medium" />
+
+                    <TextView
+                        android:id="@+id/tvRecognizedText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:minHeight="80dp"
+                        android:maxHeight="150dp"
+                        android:padding="12dp"
+                        android:background="@drawable/bg_apex_stt_preview_card"
+                        android:textColor="@color/apex_text_primary"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/inter"
+                        android:scrollbars="vertical"
+                        android:overScrollMode="ifContentScrolls"
+                        android:lineSpacingExtra="3dp"
+                        tools:text="這是語音識別的內容預覽..." />
+
+                    <!-- 操作按鈕 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- 播放錄音 -->
+                        <ImageButton
+                            android:id="@+id/btnPlayInTextReview"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:src="@drawable/ic_play_circle"
+                            android:contentDescription="播放錄音"
+                            app:tint="@color/apex_text_secondary" />
+
+                        <!-- 重錄 -->
+                        <ImageButton
+                            android:id="@+id/btnRetryInTextReview"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginStart="8dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:src="@drawable/ic_refresh"
+                            android:contentDescription="重新錄音"
+                            app:tint="@color/apex_warning" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <!-- 確認發送 (Pill Button) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnConfirmText"
+                            style="@style/Widget.Material3.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="確認發送"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/inter_medium"
+                            app:cornerRadius="20dp"
+                            app:backgroundTint="@color/apex_accent"
+                            android:textColor="@color/white" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- STT 重試區域 (QPS限制) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/sttRetryGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="#FFF8E1"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⏳ 伺服器繁忙"
+                        android:textColor="@color/warning_dark"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="您的錄音已保留，請稍後點擊「重試」按鈕。"
+                        android:textColor="@color/apex_text_secondary"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/inter" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="end">
 
-                        <!-- 對話內容顯示 -->
-                        <TextView
-                            android:id="@+id/dialogueText"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="對話將在這裡顯示"
-                            style="@style/TextAppearance.Material3.BodyLarge"
-                            android:padding="16dp"
-                            android:lineSpacingExtra="6dp"
-                            android:textColor="#666666" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCancelSTTRetry"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:text="重新錄音"
+                            android:textSize="13sp"
+                            android:textColor="@color/apex_text_secondary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRetrySTT"
+                            style="@style/Widget.Material3.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginStart="8dp"
+                            android:text="重試識別"
+                            android:textSize="13sp"
+                            app:cornerRadius="18dp"
+                            app:backgroundTint="@color/apex_warning" />
 
                     </LinearLayout>
 
-                </ScrollView>
+                </LinearLayout>
 
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <!-- 情緒和狀態顯示卡片 -->
-            <LinearLayout
-                android:background="@drawable/card_interview_status"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp"
-                android:orientation="vertical"
+            <!-- MEDIUM 模式：錄音預覽按鈕組 -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/reviewButtonsGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:elevation="2dp"
-                android:outlineProvider="bounds">
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/apex_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/apex_card_stroke">
 
-                <!-- 情緒顯示 -->
-                <TextView
-                    android:id="@+id/emotionText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="情緒: 中性"
-                    style="@style/TextAppearance.Material3.TitleMedium"
-                    android:gravity="center"
-                    android:textColor="#6A1B9A"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <!-- 分隔線 -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#E1BEE7"
-                    android:layout_marginVertical="8dp" />
-
-                <!-- 狀態顯示 -->
-                <TextView
-                    android:id="@+id/statusText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="AI正在生成個性化問題..."
-                    style="@style/TextAppearance.Material3.BodyMedium"
-                    android:gravity="center"
-                    android:textColor="#666666" />
-
-            </LinearLayout>
-
-            <!-- 控制按鈕區域 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <!-- 開始/停止錄音按鈕 -->
                 <LinearLayout
-                    android:id="@+id/btnStartStop"
-                    android:background="@drawable/button_interview_primary"
-                    android:padding="20dp"
-                    android:layout_marginBottom="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:elevation="4dp"
-                    android:outlineProvider="bounds">
-                    
-                    <ImageView
-                        android:id="@+id/btnStartStopIcon"
-                        android:src="@drawable/ic_play_circle"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="12dp"
-                        android:tint="#FFFFFF"/>
-                    
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
                     <TextView
-                        android:id="@+id/btnStartStopText"
-                        android:text="開始錄音"
-                        style="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        android:text="🎧 錄音已完成"
+                        android:textColor="@color/apex_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_medium" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlayRecording"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="▶️ 試聽"
+                            android:textSize="14sp"
+                            app:cornerRadius="22dp"
+                            app:strokeColor="@color/apex_primary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRetryRecording"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="🔄 重錄"
+                            android:textSize="14sp"
+                            app:cornerRadius="22dp"
+                            app:backgroundTint="@color/apex_input_background" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSubmitRecording"
+                            style="@style/Widget.Material3.Button"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="✓ 提交"
+                            android:textSize="14sp"
+                            app:cornerRadius="22dp"
+                            app:backgroundTint="@color/apex_accent" />
+
+                    </LinearLayout>
+
                 </LinearLayout>
 
-                <!-- 暫停/繼續按鈕 -->
-                <LinearLayout
-                    android:id="@+id/btnPauseResume"
-                    android:background="@drawable/button_interview_secondary"
-                    android:padding="20dp"
-                    android:layout_marginBottom="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:elevation="2dp"
-                    android:outlineProvider="bounds">
-                    
-                    <ImageView
-                        android:id="@+id/btnPauseResumeIcon"
-                        android:src="@drawable/ic_settings"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="12dp"
-                        android:tint="#666666"/>
-                    
-                    <TextView
-                        android:id="@+id/btnPauseResumeText"
-                        android:text="暫停"
-                        style="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="#333333"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-
-                <!-- 結束面試按鈕 -->
-                <LinearLayout
-                    android:id="@+id/btnEndInterview"
-                    android:background="@drawable/button_interview_danger"
-                    android:padding="20dp"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:elevation="2dp"
-                    android:outlineProvider="bounds">
-                    
-                    <ImageView
-                        android:src="@drawable/ic_history"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="12dp"
-                        android:tint="#FFFFFF"/>
-                    
-                    <TextView
-                        android:text="結束面試"
-                        style="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <!-- ═══════════════════════════════════════════════════════════════
+         底部控制區域
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/bottomControlsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingVertical="16dp"
+        android:background="@color/apex_background"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- 狀態文字 -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="準備開始"
+            android:textColor="@color/apex_text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 控制按鈕組 -->
+        <LinearLayout
+            android:id="@+id/controlsGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- 暫停/繼續按鈕 (左側) -->
+            <ImageButton
+                android:id="@+id/btnPauseResume"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_play"
+                android:contentDescription="暫停/繼續"
+                app:tint="@color/apex_text_secondary"
+                android:visibility="invisible" />
+
+            <!-- 🎤 圓形錄音按鈕 (中央) -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp">
+
+                <!-- 呼吸動畫光暈層 -->
+                <View
+                    android:id="@+id/recordingGlow"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_apex_recording_circle"
+                    android:alpha="0.3"
+                    android:visibility="invisible" />
+
+                <!-- 主按鈕 -->
+                <ImageButton
+                    android:id="@+id/btnStartStop"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/selector_apex_recording_button"
+                    android:src="@drawable/ic_mic"
+                    android:scaleType="center"
+                    android:padding="20dp"
+                    android:contentDescription="錄音"
+                    app:tint="@color/white"
+                    android:elevation="4dp" />
+
+            </FrameLayout>
+
+            <!-- 結束面試按鈕 (右側) -->
+            <ImageButton
+                android:id="@+id/btnEndInterview"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                android:contentDescription="結束面試"
+                app:tint="@color/apex_error" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

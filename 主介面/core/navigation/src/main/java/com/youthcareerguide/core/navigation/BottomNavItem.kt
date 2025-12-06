@@ -32,12 +32,6 @@ object BottomNavItems {
             selectedIcon = Icons.Default.List
         ),
         BottomNavItem(
-            route = NavigationDestinations.RESUME_ROUTE,
-            title = "履歷編寫",
-            icon = Icons.Default.Description,
-            selectedIcon = Icons.Default.Description
-        ),
-        BottomNavItem(
             route = NavigationDestinations.AI_ASSISTANT_ROUTE,
             title = "AI 助手",
             icon = Icons.Default.Android,

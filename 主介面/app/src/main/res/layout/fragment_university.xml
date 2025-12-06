@@ -3,6 +3,7 @@
 大學資料頁面佈局
 - 包含一個帶有圖示的搜尋框和過濾按鈕。
 - RecyclerView 用於顯示大學列表。
+- 🔧 移除 MaterialToolbar，統一使用 activity_main.xml 的 APEX 欄位
 -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -10,21 +11,34 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="@color/apex_background">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <!-- 頁面標題區域 - 與首頁統一樣式 -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@android:color/transparent"
-        app:title="@string/nav_university"
-        app:titleCentered="true" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_xl"
+        android:paddingTop="@dimen/spacing_lg"
+        android:paddingBottom="@dimen/spacing_md">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="大學資料庫"
+            android:textSize="28sp"
+            android:textColor="@color/apex_primary"
+            android:fontFamily="@font/inter_semibold"
+            android:letterSpacing="0.01" />
+
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:paddingHorizontal="@dimen/spacing_xl"
+        android:paddingBottom="16dp"
         android:background="@android:color/transparent">
 
         <com.google.android.material.textfield.TextInputLayout
@@ -196,7 +210,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="16dp"
+            android:layoutAnimation="@anim/apex_layout_animation_slide_up" />
     </LinearLayout>
 
 </LinearLayout>

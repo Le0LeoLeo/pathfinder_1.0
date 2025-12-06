@@ -25,6 +25,13 @@ enum class SortOption {
     TUITION_ASC, 
     TUITION_DESC,
     
+    // AI推荐排序（基于用户资料和4.5T模型）
+    AI_RECOMMENDED,
+    
+    // 推荐值排序（基于AI评分）
+    RECOMMENDATION_SCORE_ASC,  // 推荐值升序
+    RECOMMENDATION_SCORE_DESC,  // 推荐值降序
+    
     // 旧的排序选项（保留向后兼容）
     @Deprecated("请使用 QS_RANKING_ASC 代替")
     RANKING_ASC,

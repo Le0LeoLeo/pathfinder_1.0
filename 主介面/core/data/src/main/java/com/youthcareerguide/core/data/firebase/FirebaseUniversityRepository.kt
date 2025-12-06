@@ -3,6 +3,7 @@ package com.youthcareerguide.core.data.firebase
 import android.content.Context
 import android.util.Log
 import com.google.firebase.firestore.*
+import com.youthcareerguide.core.common.Result
 import com.youthcareerguide.core.data.cache.UniversityDataCache
 import com.youthcareerguide.core.data.firebase.model.*
 import kotlinx.coroutines.channels.awaitClose
@@ -254,7 +255,7 @@ class FirebaseUniversityRepository @Inject constructor(
             Log.d(TAG, "🚀 開始並行查詢 ${universityNames.size} 所大學...")
             val startTime = System.currentTimeMillis()
             
-            val universities = coroutineScope {
+            val universities = kotlinx.coroutines.supervisorScope {
                 universityNames
                     .chunked(20)  // 每批20所大學，避免並發過高
                     .flatMap { chunk ->
@@ -288,6 +289,10 @@ class FirebaseUniversityRepository @Inject constructor(
                                         Log.w(TAG, "   ❌ 文檔不存在: $universityName")
                                         null
                                     }
+                                } catch (e: kotlinx.coroutines.CancellationException) {
+                                    // 單個任務被取消時，不要取消整體；返回null並繼續
+                                    Log.w(TAG, "   ⛔️ 子任務取消: $universityName")
+                                    null
                                 } catch (e: Exception) {
                                     Log.w(TAG, "   ⚠️ 查詢失敗: $universityName - ${e.message}")
                                     null
@@ -477,7 +482,10 @@ class FirebaseUniversityRepository @Inject constructor(
         limit: Int = 1000
     ): Result<List<FirebaseUniversity>> = try {
         // 先獲取所有大學（傳遞 Int.MAX_VALUE 以確保獲取全部）
-        val allUniversities = getAllUniversities(limit = Int.MAX_VALUE, forceRefresh = false).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(limit = Int.MAX_VALUE, forceRefresh = false)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 在客戶端進行搜索（名稱包含查詢字符串）
         val filtered = if (query.isBlank()) {
@@ -514,7 +522,10 @@ class FirebaseUniversityRepository @Inject constructor(
     ): Result<List<FirebaseUniversity>> {
         return try {
             // 先獲取所有大學（傳遞 Int.MAX_VALUE 以確保獲取全部）
-            val allUniversities = getAllUniversities(limit = Int.MAX_VALUE, forceRefresh = forceRefresh).getOrNull() ?: emptyList()
+            val allUniversities = when (val result = getAllUniversities(limit = Int.MAX_VALUE, forceRefresh = forceRefresh)) {
+                is Result.Success -> result.data
+                else -> emptyList()
+            }
             
             // 在客戶端進行搜索
             val filtered = if (query.isBlank()) {
@@ -597,7 +608,10 @@ class FirebaseUniversityRepository @Inject constructor(
      */
     suspend fun getUniversitiesByCity(city: String, forceRefresh: Boolean = true): Result<List<FirebaseUniversity>> = try {
         // 先獲取所有大學
-        val allUniversities = getAllUniversities(forceRefresh = forceRefresh).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(forceRefresh = forceRefresh)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 在客戶端進行篩選
         val filtered = allUniversities.filter { it.city == city }
@@ -616,7 +630,10 @@ class FirebaseUniversityRepository @Inject constructor(
      */
     suspend fun getUniversitiesByType(type: String, forceRefresh: Boolean = true): Result<List<FirebaseUniversity>> = try {
         // 先獲取所有大學
-        val allUniversities = getAllUniversities(forceRefresh = forceRefresh).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(forceRefresh = forceRefresh)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 在客戶端進行篩選
         val filtered = allUniversities.filter { it.type == type }
@@ -635,7 +652,10 @@ class FirebaseUniversityRepository @Inject constructor(
      */
     suspend fun filterUniversities(filters: UniversityFilters, forceRefresh: Boolean = true): Result<List<FirebaseUniversity>> = try {
         // 先獲取所有大學
-        var universities = getAllUniversities(forceRefresh = forceRefresh).getOrNull() ?: emptyList()
+        var universities = when (val result = getAllUniversities(forceRefresh = forceRefresh)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 在客戶端進行篩選
         
@@ -687,7 +707,10 @@ class FirebaseUniversityRepository @Inject constructor(
      */
     suspend fun getTopUniversities(topN: Int = 10, forceRefresh: Boolean = true): Result<List<FirebaseUniversity>> = try {
         // 先獲取所有大學
-        val allUniversities = getAllUniversities(forceRefresh = forceRefresh).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(forceRefresh = forceRefresh)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 按排名排序並取前 N 名
         val topUniversities = allUniversities
@@ -722,7 +745,10 @@ class FirebaseUniversityRepository @Inject constructor(
         pageSize: Int = PAGE_SIZE
     ): Result<PaginatedResult> = try {
         // 獲取所有大學並排序
-        val allUniversities = getAllUniversities(forceRefresh = false).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(forceRefresh = false)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 簡化的分頁：只返回第一頁
         val universities = allUniversities.take(pageSize)
@@ -948,7 +974,10 @@ class FirebaseUniversityRepository @Inject constructor(
      */
     suspend fun getUniversitiesByCity(): Result<Map<String, Int>> = try {
         // 獲取所有大學
-        val allUniversities = getAllUniversities(forceRefresh = false).getOrNull() ?: emptyList()
+        val allUniversities = when (val result = getAllUniversities(forceRefresh = false)) {
+            is Result.Success -> result.data
+            else -> emptyList()
+        }
         
         // 按城市分組統計
         val cityCount = allUniversities

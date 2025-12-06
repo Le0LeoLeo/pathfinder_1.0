@@ -1,8 +1,9 @@
 ﻿package com.youthcareerguide.feature.home
 
 import android.content.Context
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -22,90 +23,65 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-// import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.youthcareerguide.core.ui.theme.*
+import com.youthcareerguide.core.data.model.UserMode
+import com.youthcareerguide.core.data.session.UserModeManagerObject
+import com.youthcareerguide.feature.home.ui.ModeAwareHomeScreen
+import com.youthcareerguide.feature.home.data.model.*
+import com.youthcareerguide.feature.home.DashboardData
+import com.youthcareerguide.feature.home.InspirationCard
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.*
 
 /**
  * 首頁畫面
- * 包含歡迎訊息、快速功能入口、最新動態等
+ * 包含最新資訊、快速功能入口、推薦內容等
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onNavigateToInterview: () -> Unit,
-    onNavigateToResume: () -> Unit,
     onNavigateToAI: () -> Unit,
     onNavigateToUniversity: () -> Unit,
     onNavigateToSettings: () -> Unit,
-    onNavigateToMBTI: () -> Unit = {},  // 🆕 新增：MBTI 測評入口
-    onUniversityClick: (String) -> Unit = {},  // 🆕 新增：點擊大學卡片的回調（傳遞大學ID）
-    onAddData: () -> Unit = {},
-    onViewAllNews: () -> Unit = {},  // 🔥 新增：查看全部新聞的回調
+    onNavigateToMBTI: () -> Unit = {},
+    onUniversityClick: (String) -> Unit = {},
+    onViewAllNews: () -> Unit = {},
     currentUser: com.youthcareerguide.core.data.model.User? = null,
     interviewCount: Int = 0,
     averageScore: Int = 0,
     usageDays: Int = 1,
     dailyTip: String = "加油！開始你的職涯規劃之旅吧！",
     recentActivities: List<ActivityData> = emptyList(),
-    viewModel: HomeViewModel = run {
-        val ctx = LocalContext.current
-        HomeViewModel(
-            // TODO: 临时创建 UserRepository 实例，等 Hilt 重新启用后需要注入
-            object : com.youthcareerguide.core.data.repository.UserRepository {
-                override suspend fun getUserById(userId: String) = com.youthcareerguide.core.common.Result.Success(
-                    com.youthcareerguide.core.data.model.User(
-                        id = "temp_user",
-                        name = "临时用户",
-                        age = 18,
-                        grade = 12
-                    )
-                )
-                override fun getUserByIdFlow(userId: String) = kotlinx.coroutines.flow.flowOf(
-                    com.youthcareerguide.core.common.Result.Success(
-                        com.youthcareerguide.core.data.model.User(
-                            id = "temp_user",
-                            name = "临时用户",
-                            age = 18,
-                            grade = 12
-                        )
-                    )
-                )
-                // 注意：UserRepository中已移除getUserByEmail方法
-                // override suspend fun getUserByEmail(email: String) = com.youthcareerguide.core.common.Result.Success(
-                //     com.youthcareerguide.core.data.model.User(
-                //         id = "temp_user",
-                //         name = "临时用户",
-                //         age = 18,
-                //         grade = 12
-                //     )
-                // )
-                override suspend fun createUser(user: com.youthcareerguide.core.data.model.User) = com.youthcareerguide.core.common.Result.Success(user)
-                override suspend fun updateUser(user: com.youthcareerguide.core.data.model.User) = com.youthcareerguide.core.common.Result.Success(user)
-                override suspend fun deleteUser(userId: String) = com.youthcareerguide.core.common.Result.Success(Unit)
-                override fun getAllUsers() = kotlinx.coroutines.flow.flowOf(
-                    com.youthcareerguide.core.common.Result.Success(emptyList<com.youthcareerguide.core.data.model.User>())
-                )
-            },
-            context = ctx
-        )
-    }
+    viewModel: HomeViewModel? = null
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-    val user by viewModel.user.collectAsState()
+    // 使用 Hilt 注入的 ViewModel
+    val homeViewModel: HomeViewModel = viewModel ?: hiltViewModel()
     
-    // 🆕 收集新聞數據
-    val universityNews by viewModel.universityNews.collectAsState()
-    val newsLoading by viewModel.newsLoading.collectAsState()
-    
+    // 獲取 Context 用於對話框和活動啟動
     val context = LocalContext.current
+
+    val uiState by homeViewModel.uiState.collectAsState()
+    val user by homeViewModel.user.collectAsState()
+    
+    // 🎯 監聽用戶模式
+    val userMode by UserModeManagerObject.observeMode(context).collectAsStateWithLifecycle()
+    
+    // 收集新聞數據
+    val universityNews by homeViewModel.universityNews.collectAsState()
+    val newsLoading by homeViewModel.newsLoading.collectAsState()
+    
+    // 🎯 收集模式相關數據
+    val dashboardData by homeViewModel.dashboardData.collectAsState()
+    val discoveryFeed by homeViewModel.discoveryFeed.collectAsState()
+    
     val scope = rememberCoroutineScope()
     
     var showNewsDialog by remember { mutableStateOf(false) }
@@ -113,114 +89,81 @@ fun HomeScreen(
     var selectedNewsTitle by remember { mutableStateOf("") }
     var selectedNewsSummary by remember { mutableStateOf("") }
     
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF61A2E7),
-                        Color(0xFFFFFFFF)
-                    )
+    // 🎯 使用 Crossfade 動畫在兩種模式間切換
+    androidx.compose.animation.Crossfade(
+        targetState = userMode,
+        animationSpec = androidx.compose.animation.core.tween(durationMillis = 300),
+        label = "ModeSwitch"
+    ) { mode ->
+        // 🎯 根據模式顯示不同背景（在 Crossfade lambda 內部計算）
+        val backgroundGradient = when (mode) {
+            UserMode.SPRINT -> listOf(
+                Color(0xFFFF6B6B).copy(alpha = 0.1f),
+                Color(0xFFFFFFFF)
+            )
+            UserMode.EXPLORE -> listOf(
+                Color(0xFF61A2E7).copy(alpha = 0.1f),
+                Color(0xFFFFFFFF)
+            )
+        }
+        
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.verticalGradient(colors = backgroundGradient)
                 )
-            )
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // 日期和问候
-        item {
-            DateGreetingSection(currentUser?.name ?: user?.name ?: "李大")
-        }
-        
-        // 🔥 最新大學資訊 - 移到最上方
-        item {
-            UniversityNewsSection(
-                newsData = universityNews,
-                isLoading = newsLoading,
-                onNewsClick = { url, title, summary ->
-                    selectedNewsUrl = url
-                    selectedNewsTitle = title
-                    selectedNewsSummary = summary
-                    showNewsDialog = true
-                },
-                onRefresh = { viewModel.refreshNews() },
-                onViewAllNews = onViewAllNews  // 🔥 傳遞查看全部新聞的回調
-            )
-        }
-        
-        // 🆕 進度追蹤卡片
-        item {
-            ProgressTrackerSection(
-                resumeProgress = 65,
-                interviewPractice = 40,
-                universityResearch = 80,
-                careerPlanning = 30
-            )
-        }
-        
-        // 每日职涯小贴士
-        item {
-            DailyTipSection(
-                tip = dailyTip,
-                isLoading = false
-            )
-        }
-        
-        // 🆕 每日目標
-        item {
-            DailyGoalsSection()
-        }
-        
-        // 快速功能入口
-        item {
-            QuickActionsSection(
-                onInterviewClick = onNavigateToInterview,
-                onResumeClick = onNavigateToResume,
-                onAIClick = onNavigateToAI,
-                onUniversityClick = onNavigateToUniversity,
-                onMBTIClick = onNavigateToMBTI  // 🆕 傳遞 MBTI 回調
-            )
-        }
-        
-        // 🆕 成就徽章
-        item {
-            AchievementSection()
-        }
-        
-        // 🆕 推薦內容
-        item {
-            RecommendationSection(
-                onNavigateToInterview = onNavigateToInterview,
-                onNavigateToResume = onNavigateToResume,
-                onNavigateToUniversity = onNavigateToUniversity
-            )
-        }
-        
-        // 🆕 推薦大學（基於 MBTI 和用戶數據）
-        item {
-            RecommendedUniversitiesSection(
-                viewModel = viewModel,
-                onUniversityClick = onUniversityClick
-            )
-        }
-        
-        // 最新動態
-        item {
-            RecentActivitySection(activities = recentActivities)
-        }
-        
-        // 学习统计
-        item {
-            StatisticsSection(
-                interviewCount = interviewCount,
-                averageScore = averageScore,
-                usageDays = usageDays
-            )
-        }
-        
-        // 🆕 職涯規劃時間軸
-        item {
-            CareerTimelineSection()
+        ) {
+            when (mode) {
+                UserMode.SPRINT -> {
+                    // 🚀 衝刺模式：顯示完整的儀表板內容
+                    SprintModeContent(
+                        dashboardData = dashboardData,
+                        universityNews = universityNews,
+                        newsLoading = newsLoading,
+                        recentActivities = recentActivities,
+                        onNewsClick = { url, title, summary ->
+                            selectedNewsUrl = url
+                            selectedNewsTitle = title
+                            selectedNewsSummary = summary
+                            showNewsDialog = true
+                        },
+                        onRefreshNews = { homeViewModel.refreshNews() },
+                        onViewAllNews = onViewAllNews,
+                        onNavigateToInterview = onNavigateToInterview,
+                        onNavigateToAI = onNavigateToAI,
+                        onNavigateToUniversity = onNavigateToUniversity,
+                        onNavigateToMBTI = onNavigateToMBTI,
+                        onNavigateToSettings = onNavigateToSettings,
+                        viewModel = homeViewModel,
+                        onUniversityClick = onUniversityClick
+                    )
+                }
+                UserMode.EXPLORE -> {
+                    // 🧭 探索模式：顯示發現流和探索內容
+                    ExploreModeContent(
+                        discoveryFeed = discoveryFeed,
+                        universityNews = universityNews,
+                        newsLoading = newsLoading,
+                        recentActivities = recentActivities,
+                        onNewsClick = { url, title, summary ->
+                            selectedNewsUrl = url
+                            selectedNewsTitle = title
+                            selectedNewsSummary = summary
+                            showNewsDialog = true
+                        },
+                        onRefreshNews = { homeViewModel.refreshNews() },
+                        onViewAllNews = onViewAllNews,
+                        onNavigateToInterview = onNavigateToInterview,
+                        onNavigateToAI = onNavigateToAI,
+                        onNavigateToUniversity = onNavigateToUniversity,
+                        onNavigateToMBTI = onNavigateToMBTI,
+                        onNavigateToSettings = onNavigateToSettings,
+                        viewModel = homeViewModel,
+                        onUniversityClick = onUniversityClick
+                    )
+                }
+            }
         }
     }
     
@@ -239,7 +182,6 @@ fun HomeScreen(
             },
             onDeepAnalysis = { url, title, summary ->
                 showNewsDialog = false
-                // 啟動 AI 分析 Activity（传入 API 返回的 summary）
                 try {
                     val clazz = Class.forName("com.youthcareerguide.app.ui.university.NewsAnalysisActivity")
                     val intent = android.content.Intent(context, clazz).apply {
@@ -264,135 +206,16 @@ fun HomeScreen(
 }
 
 /**
- * 日期和问候区域
- */
-@Composable
-private fun DateGreetingSection(userName: String) {
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
-    val lightOnSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF666666)
-    
-    // 获取当前日期
-    val dateFormatter = remember { SimpleDateFormat("M月d日 EEEE", Locale.CHINESE) }
-    val currentDate = remember { dateFormatter.format(Date()) }
-    
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp)
-    ) {
-        Text(
-            text = currentDate,
-            style = MaterialTheme.typography.bodyMedium,
-            color = lightOnSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = "歡迎回來，$userName！",
-            style = MaterialTheme.typography.headlineMedium,
-            color = lightOnSurface,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = "準備好探索你的職涯道路了嗎？",
-            style = MaterialTheme.typography.bodyLarge,
-            color = lightOnSurfaceVariant
-        )
-    }
-}
-
-/**
- * 每日职涯小贴士区域
- */
-@Composable
-private fun DailyTipSection(
-    tip: String,
-    isLoading: Boolean
-) {
-    val lightPrimary = androidx.compose.ui.graphics.Color(0xFF1976D2)
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
-    val lightOnSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF666666)
-    
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        GlassLight70,
-                        GlassLight50,
-                        GlassLight30
-                    ),
-                    start = androidx.compose.ui.geometry.Offset(0f, 0f),
-                    end = androidx.compose.ui.geometry.Offset(1000f, 1000f)
-                ),
-                shape = RoundedCornerShape(20.dp)
-            )
-            .clip(RoundedCornerShape(20.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = androidx.compose.foundation.BorderStroke(
-            width = 1.dp,
-            brush = Brush.linearGradient(
-                colors = listOf(
-                    GlassLight40,
-                    GlassLight20,
-                    GlassLight40
-                )
-            )
-        )
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            Icon(
-                imageVector = Icons.Default.Lightbulb,
-                contentDescription = null,
-                tint = lightPrimary,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "每日職涯小貼士",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = lightOnSurface,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        color = lightPrimary,
-                        strokeWidth = 2.dp
-                    )
-                } else {
-                    Text(
-                        text = tip,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = lightOnSurfaceVariant
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
  * 快速功能入口
  */
 @Composable
 private fun QuickActionsSection(
     onInterviewClick: () -> Unit,
-    onResumeClick: () -> Unit,
     onAIClick: () -> Unit,
     onUniversityClick: () -> Unit,
-    onMBTIClick: () -> Unit = {}  // 🆕 MBTI 測評回調
+    onMBTIClick: () -> Unit = {}
 ) {
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
+    val lightOnSurface = Color(0xFF1C1B1F)
     
     Column {
         Text(
@@ -403,17 +226,15 @@ private fun QuickActionsSection(
             modifier = Modifier.padding(bottom = 12.dp)
         )
         
-        // 使用LazyRow确保所有按钮都能正确显示
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(getQuickActionItems(
                 onInterviewClick = onInterviewClick,
-                onResumeClick = onResumeClick,
                 onAIClick = onAIClick,
                 onUniversityClick = onUniversityClick,
-                onMBTIClick = onMBTIClick  // 🆕 傳遞 MBTI 回調
+                onMBTIClick = onMBTIClick
             )) { item ->
                 QuickActionCard(
                     title = item.title,
@@ -438,10 +259,9 @@ private data class QuickActionItem(
 
 private fun getQuickActionItems(
     onInterviewClick: () -> Unit,
-    onResumeClick: () -> Unit,
     onAIClick: () -> Unit,
     onUniversityClick: () -> Unit,
-    onMBTIClick: () -> Unit = {}  // 🆕 MBTI 測評回調
+    onMBTIClick: () -> Unit = {}
 ): List<QuickActionItem> {
     return listOf(
         QuickActionItem(
@@ -451,15 +271,9 @@ private fun getQuickActionItems(
             onClick = onInterviewClick
         ),
         QuickActionItem(
-            title = "履歷編寫",
-            icon = Icons.Default.Description,
-            color = Resume,
-            onClick = onResumeClick
-        ),
-        QuickActionItem(
-            title = "MBTI 測評",  // 🆕 MBTI 性格測評
+            title = "MBTI 測評",
             icon = Icons.Default.Psychology,
-            color = Color(0xFFEC4899),  // 粉紅色，與 MBTI 測評介面一致
+            color = Color(0xFFEC4899),
             onClick = onMBTIClick
         ),
         QuickActionItem(
@@ -488,8 +302,7 @@ private fun QuickActionCard(
     color: Color,
     onClick: () -> Unit
 ) {
-    val lightSurface = androidx.compose.ui.graphics.Color(0xFFFFFFFF)
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
+    val lightOnSurface = Color(0xFF1C1B1F)
     
     Card(
         onClick = onClick,
@@ -500,9 +313,9 @@ private fun QuickActionCard(
             .background(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        GlassLight80, // 中心更不透明
-                        GlassLight40, // 邊緣更透明
-                        GlassLight20  // 最外層最透明
+                        GlassLight80,
+                        GlassLight40,
+                        GlassLight20
                     ),
                     radius = 200f
                 ),
@@ -552,8 +365,7 @@ private fun QuickActionCard(
  */
 @Composable
 private fun RecentActivitySection(activities: List<ActivityData>) {
-    val lightSurface = androidx.compose.ui.graphics.Color(0xFFFFFFFF)
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
+    val lightOnSurface = Color(0xFF1C1B1F)
     
     Column {
         Text(
@@ -593,7 +405,6 @@ private fun RecentActivitySection(activities: List<ActivityData>) {
             )
         ) {
             if (activities.isEmpty()) {
-                // 显示空状态
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -603,7 +414,7 @@ private fun RecentActivitySection(activities: List<ActivityData>) {
                     Text(
                         text = "暫無動態記錄",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = androidx.compose.ui.graphics.Color(0xFF666666)
+                        color = Color(0xFF666666)
                     )
                 }
             } else {
@@ -618,7 +429,7 @@ private fun RecentActivitySection(activities: List<ActivityData>) {
                             time = activity.timeAgo
                         )
                         if (index < activities.size - 1) {
-                            Divider(modifier = Modifier.padding(vertical = 8.dp))
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         }
                     }
                 }
@@ -637,9 +448,9 @@ private fun ActivityItem(
     description: String,
     time: String
 ) {
-    val lightPrimary = androidx.compose.ui.graphics.Color(0xFF1976D2)
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
-    val lightOnSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF666666)
+    val lightPrimary = Color(0xFF1976D2)
+    val lightOnSurface = Color(0xFF1C1B1F)
+    val lightOnSurfaceVariant = Color(0xFF666666)
     
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -675,126 +486,6 @@ private fun ActivityItem(
 }
 
 /**
- * 学习统计区域
- */
-@Composable
-private fun StatisticsSection(
-    interviewCount: Int,
-    averageScore: Int,
-    usageDays: Int
-) {
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
-    
-    Column {
-        Text(
-            text = "學習統計",
-            style = MaterialTheme.typography.titleLarge,
-            color = lightOnSurface,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
-        
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            StatisticCard(
-                title = "面試次數",
-                value = "$interviewCount",
-                icon = Icons.Default.Quiz,
-                color = Interview,
-                modifier = Modifier.weight(1f)
-            )
-            StatisticCard(
-                title = "平均分數",
-                value = "$averageScore",
-                icon = Icons.Default.TrendingUp,
-                color = Resume,
-                modifier = Modifier.weight(1f)
-            )
-            StatisticCard(
-                title = "使用天數",
-                value = "$usageDays",
-                icon = Icons.Default.CalendarToday,
-                color = AI,
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-}
-
-/**
- * 统计卡片
- */
-@Composable
-private fun StatisticCard(
-    title: String,
-    value: String,
-    icon: ImageVector,
-    color: Color,
-    modifier: Modifier = Modifier
-) {
-    val lightOnSurface = androidx.compose.ui.graphics.Color(0xFF1C1B1F)
-    val lightOnSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF666666)
-    
-    Card(
-        modifier = modifier
-            .background(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        GlassLight70,
-                        GlassLight50,
-                        GlassLight30
-                    ),
-                    radius = 300f
-                ),
-                shape = RoundedCornerShape(16.dp)
-            )
-            .clip(RoundedCornerShape(16.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = androidx.compose.foundation.BorderStroke(
-            width = 1.dp,
-            brush = Brush.linearGradient(
-                colors = listOf(
-                    GlassLight40,
-                    GlassLight20,
-                    GlassLight40
-                )
-            )
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = color,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = value,
-                style = MaterialTheme.typography.headlineSmall,
-                color = lightOnSurface,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodySmall,
-                color = lightOnSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-/**
  * 活动数据类
  */
 data class ActivityData(
@@ -806,315 +497,11 @@ data class ActivityData(
 )
 
 /**
- * 加载最新活动
- * 注意：此函数应该在 app 模块中调用，这里仅作为示例返回空列表
- */
-private suspend fun loadRecentActivities(context: Context): List<ActivityData> {
-    // 实际数据加载应该在 app 模块中完成，并通过参数传递
-    return emptyList()
-}
-
-/**
- * 计算时间差
- */
-private fun getTimeAgo(timestamp: Long): String {
-    val now = System.currentTimeMillis()
-    val diff = now - timestamp
-    
-    return when {
-        diff < 60 * 1000 -> "剛剛"
-        diff < 60 * 60 * 1000 -> "${diff / (60 * 1000)} 分鐘前"
-        diff < 24 * 60 * 60 * 1000 -> "${diff / (60 * 60 * 1000)} 小時前"
-        diff < 7 * 24 * 60 * 60 * 1000 -> "${diff / (24 * 60 * 60 * 1000)} 天前"
-        else -> {
-            val sdf = SimpleDateFormat("MM-dd", Locale.getDefault())
-            sdf.format(Date(timestamp))
-        }
-    }
-}
-
-// ============ 🆕 新增功能區域 ============
-
-/**
- * 🆕 進度追蹤區域
- */
-@Composable
-private fun ProgressTrackerSection(
-    resumeProgress: Int,
-    interviewPractice: Int,
-    universityResearch: Int,
-    careerPlanning: Int
-) {
-    val lightOnSurface = Color(0xFF1C1B1F)
-    
-    Column {
-        Text(
-            text = "📊 學習進度",
-            style = MaterialTheme.typography.titleLarge,
-            color = lightOnSurface,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
-        
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            GlassLight80,
-                            GlassLight60,
-                            GlassLight40
-                        )
-                    ),
-                    shape = RoundedCornerShape(20.dp)
-                )
-                .clip(RoundedCornerShape(20.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            border = androidx.compose.foundation.BorderStroke(
-                width = 1.dp,
-                brush = Brush.linearGradient(
-                    colors = listOf(GlassLight40, GlassLight20, GlassLight40)
-                )
-            )
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                ProgressItem("履歷完成度", resumeProgress, Resume)
-                Spacer(modifier = Modifier.height(16.dp))
-                ProgressItem("面試練習", interviewPractice, Interview)
-                Spacer(modifier = Modifier.height(16.dp))
-                ProgressItem("大學研究", universityResearch, University)
-                Spacer(modifier = Modifier.height(16.dp))
-                ProgressItem("職涯規劃", careerPlanning, AI)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ProgressItem(label: String, progress: Int, color: Color) {
-    Column {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF1C1B1F),
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = "$progress%",
-                style = MaterialTheme.typography.bodyMedium,
-                color = color,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = progress / 100f,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(8.dp)
-                .clip(RoundedCornerShape(4.dp)),
-            color = color,
-            trackColor = Color(0xFFE0E0E0)
-        )
-    }
-}
-
-/**
- * 🆕 每日目標區域
- */
-@Composable
-private fun DailyGoalsSection() {
-    val lightOnSurface = Color(0xFF1C1B1F)
-    var goal1Checked by remember { mutableStateOf(false) }
-    var goal2Checked by remember { mutableStateOf(false) }
-    var goal3Checked by remember { mutableStateOf(true) }
-    
-    Column {
-        Text(
-            text = "🎯 今日目標",
-            style = MaterialTheme.typography.titleLarge,
-            color = lightOnSurface,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
-        
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            GlassLight70,
-                            GlassLight50,
-                            GlassLight30
-                        ),
-                        radius = 600f
-                    ),
-                    shape = RoundedCornerShape(20.dp)
-                )
-                .clip(RoundedCornerShape(20.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            border = androidx.compose.foundation.BorderStroke(
-                width = 1.dp,
-                brush = Brush.linearGradient(
-                    colors = listOf(GlassLight40, GlassLight20, GlassLight40)
-                )
-            )
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                GoalItem("完成一次模擬面試", goal1Checked) { goal1Checked = it }
-                GoalItem("更新履歷內容", goal2Checked) { goal2Checked = it }
-                GoalItem("研究 3 所目標大學", goal3Checked) { goal3Checked = it }
-            }
-        }
-    }
-}
-
-@Composable
-private fun GoalItem(text: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Checkbox(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = CheckboxDefaults.colors(
-                checkedColor = Color(0xFF4CAF50),
-                uncheckedColor = Color(0xFF9E9E9E)
-            )
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (checked) Color(0xFF9E9E9E) else Color(0xFF1C1B1F),
-            textDecoration = if (checked) androidx.compose.ui.text.style.TextDecoration.LineThrough else null
-        )
-    }
-}
-
-/**
- * 🆕 成就徽章區域
- */
-@Composable
-private fun AchievementSection() {
-    val lightOnSurface = Color(0xFF1C1B1F)
-    
-    Column {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "🏆 成就徽章",
-                style = MaterialTheme.typography.titleLarge,
-                color = lightOnSurface,
-                fontWeight = FontWeight.Bold
-            )
-            TextButton(onClick = { }) {
-                Text("查看全部", color = Color(0xFF1976D2))
-            }
-        }
-        
-        LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(getAchievements()) { achievement ->
-                AchievementBadge(
-                    emoji = achievement.emoji,
-                    title = achievement.title,
-                    isUnlocked = achievement.isUnlocked
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AchievementBadge(emoji: String, title: String, isUnlocked: Boolean) {
-    Card(
-        modifier = Modifier
-            .width(100.dp)
-            .height(120.dp)
-            .background(
-                brush = Brush.radialGradient(
-                    colors = if (isUnlocked) {
-                        listOf(
-                            Color(0xFFFFF9C4),
-                            Color(0xFFFFEB3B).copy(alpha = 0.3f),
-                            GlassLight40
-                        )
-                    } else {
-                        listOf(GlassLight50, GlassLight30, GlassLight20)
-                    },
-                    radius = 200f
-                ),
-                shape = RoundedCornerShape(16.dp)
-            )
-            .clip(RoundedCornerShape(16.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = androidx.compose.foundation.BorderStroke(
-            width = if (isUnlocked) 2.dp else 1.dp,
-            color = if (isUnlocked) Color(0xFFFFD700) else Color(0xFFE0E0E0)
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = emoji,
-                fontSize = 36.sp,
-                modifier = Modifier.alpha(if (isUnlocked) 1f else 0.3f)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelSmall,
-                color = if (isUnlocked) Color(0xFF1C1B1F) else Color(0xFF9E9E9E),
-                textAlign = TextAlign.Center,
-                fontWeight = if (isUnlocked) FontWeight.Bold else FontWeight.Normal
-            )
-        }
-    }
-}
-
-private data class Achievement(val emoji: String, val title: String, val isUnlocked: Boolean)
-
-private fun getAchievements(): List<Achievement> {
-    return listOf(
-        Achievement("🎓", "初次登入", true),
-        Achievement("📝", "履歷達人", true),
-        Achievement("🗣️", "面試高手", false),
-        Achievement("🏫", "大學探索者", true),
-        Achievement("⭐", "連續7天", false),
-        Achievement("🚀", "職涯規劃師", false)
-    )
-}
-
-/**
- * 🆕 推薦內容區域
+ * 推薦內容區域
  */
 @Composable
 private fun RecommendationSection(
     onNavigateToInterview: () -> Unit,
-    onNavigateToResume: () -> Unit,
     onNavigateToUniversity: () -> Unit
 ) {
     val lightOnSurface = Color(0xFF1C1B1F)
@@ -1130,21 +517,21 @@ private fun RecommendationSection(
         
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             RecommendationCard(
-                title = "完善你的履歷",
-                description = "添加更多工作經驗和技能，提升履歷競爭力",
-                icon = Icons.Default.Description,
-                color = Resume,
-                actionText = "立即完善",
-                onClick = onNavigateToResume
-            )
-            
-            RecommendationCard(
                 title = "練習常見面試問題",
                 description = "準備好回答「你的優點和缺點是什麼？」",
                 icon = Icons.Default.Quiz,
                 color = Interview,
                 actionText = "開始練習",
                 onClick = onNavigateToInterview
+            )
+            
+            RecommendationCard(
+                title = "探索理想大學",
+                description = "查看適合你的大學和專業推薦",
+                icon = Icons.Default.School,
+                color = University,
+                actionText = "立即探索",
+                onClick = onNavigateToUniversity
             )
         }
     }
@@ -1225,7 +612,7 @@ private fun RecommendationCard(
 }
 
 /**
- * 🆕 推薦大學區域（基於 MBTI 和用戶數據）
+ * 推薦大學區域（基於 MBTI 和用戶數據）
  */
 @Composable
 private fun RecommendedUniversitiesSection(
@@ -1235,23 +622,18 @@ private fun RecommendedUniversitiesSection(
     val context = LocalContext.current
     val lightOnSurface = Color(0xFF1C1B1F)
     
-    // 收集推薦大學數據
     val recommendations by viewModel.recommendedUniversities.collectAsState()
     val isLoading by viewModel.recommendationsLoading.collectAsState()
     
-    // 🔥 添加生命周期監聽 - 每次返回首頁時重新檢查 MBTI 數據
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                // 用戶返回首頁時重新檢查 MBTI 數據
                 android.util.Log.d("RecommendedUniversities", "🔄 首頁恢復，重新檢查 MBTI 數據")
                 kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
                     try {
                         val prefs = context.getSharedPreferences("mbti_results", android.content.Context.MODE_PRIVATE)
                         val mbtiType = prefs.getString("mbti_type", null)
-                        
-                        android.util.Log.d("RecommendedUniversities", "   mbti_type: $mbtiType")
                         
                         val mbtiScores = if (mbtiType != null) {
                             com.youthcareerguide.feature.home.service.UniversityRecommendationService.MBTIScores(
@@ -1265,12 +647,6 @@ private fun RecommendedUniversitiesSection(
                                 pScore = prefs.getInt("p_score", 0)
                             )
                         } else null
-                        
-                        if (mbtiType != null) {
-                            android.util.Log.d("RecommendedUniversities", "✅ 發現 MBTI 數據，重新載入推薦")
-                        } else {
-                            android.util.Log.w("RecommendedUniversities", "⚠️ 未找到 MBTI 數據")
-                        }
                         
                         val userData = com.youthcareerguide.feature.home.service.UniversityRecommendationService.UserData(
                             mbtiType = mbtiType,
@@ -1300,16 +676,10 @@ private fun RecommendedUniversitiesSection(
         }
     }
     
-    // 初次載入用戶數據並請求推薦
     LaunchedEffect(Unit) {
         try {
-            // 1. 從 SharedPreferences 讀取 MBTI 數據
-            android.util.Log.d("RecommendedUniversities", "🔍 檢查 MBTI 數據（初次載入）")
-            
             val prefs = context.getSharedPreferences("mbti_results", android.content.Context.MODE_PRIVATE)
             val mbtiType = prefs.getString("mbti_type", null)
-            
-            android.util.Log.d("RecommendedUniversities", "   mbti_type: $mbtiType")
             
             val mbtiScores = if (mbtiType != null) {
                 com.youthcareerguide.feature.home.service.UniversityRecommendationService.MBTIScores(
@@ -1324,17 +694,10 @@ private fun RecommendedUniversitiesSection(
                 )
             } else null
             
-            if (mbtiType != null) {
-                android.util.Log.d("RecommendedUniversities", "✅ 發現 MBTI 數據，開始載入推薦")
-            } else {
-                android.util.Log.w("RecommendedUniversities", "⚠️ 未找到 MBTI 數據，用戶需要完成測評")
-            }
-            
-            // 2. 構建用戶數據（簡化版本）
             val userData = com.youthcareerguide.feature.home.service.UniversityRecommendationService.UserData(
                 mbtiType = mbtiType,
                 mbtiScores = mbtiScores,
-                interests = "科技、AI、程式設計",  // TODO: 從 UserProfile 獲取
+                interests = "科技、AI、程式設計",
                 idealUniversity = null,
                 gradeLevel = "高三",
                 certificateCount = 2,
@@ -1344,7 +707,6 @@ private fun RecommendedUniversitiesSection(
                 topAwards = listOf("數學競賽", "科技創新獎")
             )
             
-            // 3. 載入推薦大學
             viewModel.loadRecommendedUniversities(userData)
         } catch (e: Exception) {
             android.util.Log.e("RecommendedUniversities", "❌ 載入用戶數據失敗", e)
@@ -1374,7 +736,6 @@ private fun RecommendedUniversitiesSection(
         
         Spacer(modifier = Modifier.height(4.dp))
         
-        // 載入狀態
         if (isLoading) {
             Box(
                 modifier = Modifier
@@ -1385,7 +746,6 @@ private fun RecommendedUniversitiesSection(
                 CircularProgressIndicator(color = University)
             }
         } else if (recommendations.isEmpty()) {
-            // 空狀態
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -1411,7 +771,6 @@ private fun RecommendedUniversitiesSection(
                 }
             }
         } else {
-            // 推薦大學列表
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -1492,7 +851,6 @@ private fun RecommendedUniversityCard(
                     )
                 }
                 
-                // 匹配度徽章
                 Surface(
                     color = University.copy(alpha = 0.1f),
                     shape = RoundedCornerShape(8.dp)
@@ -1507,7 +865,6 @@ private fun RecommendedUniversityCard(
                 }
             }
             
-            // 推薦理由
             Text(
                 text = university.reason,
                 style = MaterialTheme.typography.bodySmall,
@@ -1519,128 +876,19 @@ private fun RecommendedUniversityCard(
     }
 }
 
-@Composable
-private fun UniversityCard(name: String, ranking: String, location: String, logo: String) {
-    Card(
-        modifier = Modifier
-            .width(160.dp)
-            .height(200.dp)
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        University.copy(alpha = 0.15f),
-                        GlassLight60,
-                        GlassLight40
-                    )
-                ),
-                shape = RoundedCornerShape(20.dp)
-            )
-            .clip(RoundedCornerShape(20.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = androidx.compose.foundation.BorderStroke(
-            width = 1.dp,
-            brush = Brush.linearGradient(
-                colors = listOf(GlassLight40, GlassLight20, GlassLight40)
-            )
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Logo 區域
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .background(Color.White, RoundedCornerShape(32.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = logo,
-                    fontSize = 32.sp
-                )
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = name,
-                style = MaterialTheme.typography.titleSmall,
-                color = Color(0xFF1C1B1F),
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                maxLines = 2
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = Color(0xFFFFD700),
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = ranking,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF666666)
-                )
-            }
-            Spacer(modifier = Modifier.height(4.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.LocationOn,
-                    contentDescription = null,
-                    tint = Color(0xFF666666),
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = location,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF666666)
-                )
-            }
-        }
-    }
-}
-
-private data class University(
-    val name: String,
-    val ranking: String,
-    val location: String,
-    val logo: String
-)
-
-private fun getHotUniversities(): List<University> {
-    return listOf(
-        University("國立台灣大學", "QS #68", "台北", "🏛️"),
-        University("國立清華大學", "QS #180", "新竹", "🎓"),
-        University("國立交通大學", "QS #256", "新竹", "⚡"),
-        University("國立成功大學", "QS #234", "台南", "🌟"),
-        University("國立政治大學", "QS #302", "台北", "📚")
-    )
-}
-
 /**
- * 🆕 最新大學資訊區域
+ * 最新大學資訊區域
  */
 @Composable
 private fun UniversityNewsSection(
     newsData: List<UniversityNewsData>,
     isLoading: Boolean,
-    onNewsClick: (String, String, String) -> Unit,  // 新增 summary 参数
+    onNewsClick: (String, String, String) -> Unit,
     onRefresh: () -> Unit,
-    onViewAllNews: () -> Unit = {}  // 🔥 新增：查看全部新聞的回調
+    onViewAllNews: () -> Unit = {}
 ) {
-    val lightOnSurface = Color(0xFF1C1B1F)
-    
-    // 將新聞數據轉換為 UI 格式
+    val titleColor = Color(0xFF1C1B1F)
+
     val latestNews = newsData.map { news ->
         UniversityNewsItem(
             title = news.title,
@@ -1650,15 +898,16 @@ private fun UniversityNewsSection(
             categoryColor = when (news.category) {
                 "聯合新聞網" -> Color(0xFFFF9800)
                 "中時新聞網" -> Color(0xFF4CAF50)
-                else -> Color(0xFF2196F3)
+                else -> Color(0xFF1976D2)
             },
             url = news.url
         )
     }
-    
+
+    val carouselNews = remember(latestNews) { latestNews.take(12) }
+
     Card(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = Color.White.copy(alpha = 0.95f)
         ),
@@ -1671,64 +920,58 @@ private fun UniversityNewsSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Notifications,
-                        contentDescription = null,
-                        tint = Color(0xFFFF6B6B),
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
+                Column {
                     Text(
-                        text = "即時大學資訊",
+                        text = "最新資訊",
                         style = MaterialTheme.typography.titleLarge,
-                        color = lightOnSurface,
+                        color = titleColor,
                         fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "掌握升學與職涯的最新趨勢",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF757575)
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    // 🆕 加載指示器
                     if (isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(16.dp),
-                            color = Color(0xFFFF6B6B),
+                            color = Color(0xFF1976D2),
                             strokeWidth = 2.dp
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                     }
-                    // 🆕 刷新按鈕
-                    IconButton(
-                        onClick = onRefresh,
-                        modifier = Modifier.size(32.dp)
+                    TextButton(
+                        onClick = onViewAllNews,
+                        enabled = carouselNews.isNotEmpty()
                     ) {
+                        Text(
+                            text = "查看全部",
+                            color = Color(0xFF1976D2),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.Default.ArrowForward,
+                            contentDescription = null,
+                            tint = Color(0xFF1976D2),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    IconButton(onClick = onRefresh) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = "刷新",
-                            tint = Color(0xFF1976D2),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Surface(
-                        color = Color(0xFFFF6B6B),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(
-                            text = "HOT",
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
+                            tint = Color(0xFF1976D2)
                         )
                     }
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            
-            // 顯示新聞或空狀態
-            if (latestNews.isEmpty() && !isLoading) {
-                // 空狀態提示
+
+            if (carouselNews.isEmpty() && !isLoading) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1738,53 +981,44 @@ private fun UniversityNewsSection(
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
-                        tint = Color.Gray,
+                        tint = Color(0xFFBDBDBD),
                         modifier = Modifier.size(48.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = "暫無新聞資訊",
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.Gray
+                        color = Color(0xFF757575)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "點擊上方刷新按鈕重新載入",
+                        text = "點擊右上角的刷新按鈕重新載入",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
+                        color = Color(0xFF9E9E9E)
                     )
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // 🔥 只顯示第一條最新新聞
-                    latestNews.firstOrNull()?.let { news ->
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(
+                        items = carouselNews,
+                        key = { it.url }
+                    ) { news ->
                         UniversityNewsCard(
                             title = news.title,
                             summary = news.summary,
                             category = news.category,
                             time = news.time,
                             categoryColor = news.categoryColor,
-                            url = news.url,
-                            onClick = { url, title ->
-                                onNewsClick(url, title, news.summary)
+                            modifier = Modifier
+                                .width(240.dp)
+                                .heightIn(min = 160.dp),
+                            onClick = {
+                                onNewsClick(news.url, news.title, news.summary)
                             }
                         )
-                    }
-                    
-                    // 🔥 "查看更多" 按鈕
-                    if (latestNews.size > 1) {
-                        TextButton(
-                            onClick = onViewAllNews,  // 🔥 導航到完整新聞列表頁面
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 8.dp)
-                        ) {
-                            Text(
-                                text = "查看全部 ${latestNews.size} 則新聞 →",
-                                color = Color(0xFF1976D2),
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
                     }
                 }
             }
@@ -1809,19 +1043,15 @@ private fun UniversityNewsCard(
     category: String,
     time: String,
     categoryColor: Color,
-    url: String,
-    onClick: (String, String) -> Unit
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     Card(
-        onClick = { onClick(url, title) },
-        modifier = Modifier
-            .fillMaxWidth()
+        onClick = onClick,
+        modifier = modifier
             .background(
-                brush = Brush.horizontalGradient(
-                    colors = listOf(
-                        GlassLight70,
-                        GlassLight50
-                    )
+                brush = Brush.verticalGradient(
+                    colors = listOf(GlassLight70, GlassLight40)
                 ),
                 shape = RoundedCornerShape(16.dp)
             )
@@ -1838,227 +1068,65 @@ private fun UniversityNewsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Surface(
+                color = categoryColor.copy(alpha = 0.12f),
+                shape = RoundedCornerShape(10.dp)
+            ) {
+                Text(
+                    text = category,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = categoryColor,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = Color(0xFF1C1B1F),
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color(0xFF555555),
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // 類別標籤
-                Box(
-                    modifier = Modifier
-                        .background(
-                            categoryColor.copy(alpha = 0.15f),
-                            RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = category,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = categoryColor,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                
-                // 時間
-                Text(
-                    text = time,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF9E9E9E)
-                )
-            }
-            
-            Spacer(modifier = Modifier.height(12.dp))
-            
-            // 標題
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = Color(0xFF1C1B1F),
-                fontWeight = FontWeight.Bold,
-                maxLines = 2
-            )
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            // 摘要
-            Text(
-                text = summary,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF666666),
-                maxLines = 2
-            )
-            
-            Spacer(modifier = Modifier.height(12.dp))
-            
-            // 查看詳情
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "查看詳情",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color(0xFF1976D2),
-                    fontWeight = FontWeight.Medium
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    tint = Color(0xFF1976D2),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-        }
-    }
-}
-
-/**
- * 🆕 職涯規劃時間軸
- */
-@Composable
-private fun CareerTimelineSection() {
-    val lightOnSurface = Color(0xFF1C1B1F)
-    
-    Column {
-        Text(
-            text = "🗓️ 職涯規劃時間軸",
-            style = MaterialTheme.typography.titleLarge,
-            color = lightOnSurface,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
-        
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(
-                            GlassLight70,
-                            GlassLight50,
-                            GlassLight30
-                        )
-                    ),
-                    shape = RoundedCornerShape(20.dp)
-                )
-                .clip(RoundedCornerShape(20.dp)),
-            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            border = androidx.compose.foundation.BorderStroke(
-                width = 1.dp,
-                brush = Brush.linearGradient(
-                    colors = listOf(GlassLight40, GlassLight20, GlassLight40)
-                )
-            )
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                TimelineItem(
-                    title = "高三上學期",
-                    description = "準備大學申請資料、履歷",
-                    status = "completed",
-                    color = Color(0xFF4CAF50)
-                )
-                TimelineItem(
-                    title = "高三下學期",
-                    description = "面試練習、選填志願",
-                    status = "in_progress",
-                    color = Color(0xFF2196F3)
-                )
-                TimelineItem(
-                    title = "大學入學",
-                    description = "探索興趣、規劃未來",
-                    status = "upcoming",
-                    color = Color(0xFF9E9E9E)
-                )
-                TimelineItem(
-                    title = "職涯發展",
-                    description = "實習、就業準備",
-                    status = "upcoming",
-                    color = Color(0xFF9E9E9E),
-                    isLast = true
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TimelineItem(
-    title: String,
-    description: String,
-    status: String,
-    color: Color,
-    isLast: Boolean = false
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .background(
-                        color = if (status == "completed") color else Color.Transparent,
-                        shape = RoundedCornerShape(12.dp)
-                    )
-                    .let {
-                        if (status != "completed") {
-                            it.border(
-                                width = 2.dp,
-                                color = color,
-                                shape = RoundedCornerShape(12.dp)
-                            )
-                        } else it
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                if (status == "completed") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = Icons.Default.Schedule,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = Color(0xFF9E9E9E),
                         modifier = Modifier.size(16.dp)
                     )
-                } else if (status == "in_progress") {
-                    Box(
-                        modifier = Modifier
-                            .size(12.dp)
-                            .background(color, RoundedCornerShape(6.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = time,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFF9E9E9E)
                     )
                 }
-            }
-            if (!isLast) {
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
-                        .height(60.dp)
-                        .background(Color(0xFFE0E0E0))
+                Icon(
+                    imageVector = Icons.Default.OpenInNew,
+                    contentDescription = null,
+                    tint = Color(0xFF1976D2),
+                    modifier = Modifier.size(18.dp)
                 )
             }
-        }
-        Spacer(modifier = Modifier.width(16.dp))
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(bottom = if (!isLast) 16.dp else 0.dp)
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = Color(0xFF1C1B1F),
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF666666)
-            )
         }
     }
 }
@@ -2074,7 +1142,7 @@ private fun NewsActionDialog(
     newsSummary: String,
     onDismiss: () -> Unit,
     onOpenWebsite: (String) -> Unit,
-    onDeepAnalysis: (String, String, String) -> Unit  // 新增 summary 参数
+    onDeepAnalysis: (String, String, String) -> Unit
 ) {
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         Card(
@@ -2092,7 +1160,6 @@ private fun NewsActionDialog(
                     .fillMaxWidth()
                     .padding(24.dp)
             ) {
-                // 標題
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
@@ -2114,7 +1181,6 @@ private fun NewsActionDialog(
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 
-                // 資訊標題
                 Text(
                     text = newsTitle,
                     style = MaterialTheme.typography.bodyLarge,
@@ -2131,7 +1197,6 @@ private fun NewsActionDialog(
                 
                 Spacer(modifier = Modifier.height(24.dp))
                 
-                // 前往網站按鈕
                 Button(
                     onClick = { onOpenWebsite(newsUrl) },
                     modifier = Modifier
@@ -2157,7 +1222,6 @@ private fun NewsActionDialog(
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
-                // AI 深度分析按鈕
                 Button(
                     onClick = { onDeepAnalysis(newsUrl, newsTitle, newsSummary) },
                     modifier = Modifier
@@ -2190,7 +1254,6 @@ private fun NewsActionDialog(
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 
-                // 取消按鈕
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth()
@@ -2201,6 +1264,638 @@ private fun NewsActionDialog(
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * 🎯 衝刺模式頭部提示卡片
+ */
+@Composable
+private fun SprintModeHeader(
+    dashboardData: DashboardData?
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFFFF6B6B).copy(alpha = 0.1f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.Dashboard,
+                contentDescription = null,
+                tint = Color(0xFFFF6B6B),
+                modifier = Modifier.size(32.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "衝刺模式 🚀",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFFF6B6B)
+                )
+                Text(
+                    text = dashboardData?.let { 
+                        "目標達成率: ${(it.goalCompletionRate * 100).toInt()}% | 待辦事項: ${it.pendingTasks.size} 項"
+                    } ?: "追蹤你的目標進度，達成理想目標",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 🧭 探索模式頭部提示卡片
+ */
+@Composable
+private fun ExploreModeHeader(
+    discoveryFeed: List<InspirationCard>
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF61A2E7).copy(alpha = 0.1f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = null,
+                tint = Color(0xFF61A2E7),
+                modifier = Modifier.size(32.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "探索模式 🧭",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF61A2E7)
+                )
+                Text(
+                    text = if (discoveryFeed.isNotEmpty()) {
+                        "發現 ${discoveryFeed.size} 個推薦內容"
+                    } else {
+                        "探索職業方向，發現你的興趣和潛力"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 🚀 衝刺模式內容
+ * 顯示目標進度、待辦事項、面試倒數等專注於目標達成的內容
+ */
+@Composable
+private fun SprintModeContent(
+    dashboardData: DashboardData?,
+    universityNews: List<UniversityNewsData>,
+    newsLoading: Boolean,
+    recentActivities: List<ActivityData>,
+    onNewsClick: (String, String, String) -> Unit,
+    onRefreshNews: () -> Unit,
+    onViewAllNews: () -> Unit,
+    onNavigateToInterview: () -> Unit,
+    onNavigateToAI: () -> Unit,
+    onNavigateToUniversity: () -> Unit,
+    onNavigateToMBTI: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    viewModel: HomeViewModel,
+    onUniversityClick: (String) -> Unit
+) {
+    val context = LocalContext.current
+    val currentMode by UserModeManagerObject.observeMode(context).collectAsStateWithLifecycle()
+    
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // 🎯 模式狀態卡片（最頂部）
+        item {
+            ModeStatusCard(
+                currentMode = currentMode,
+                onSwitchMode = onNavigateToSettings
+            )
+        }
+        
+        // 衝刺模式標題卡片
+        item {
+            SprintModeHeader(dashboardData = dashboardData)
+        }
+        
+        // 目標達成率卡片（更詳細）
+        if (dashboardData != null) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFFFF6B6B).copy(alpha = 0.15f)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "目標達成率",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFF6B6B)
+                            )
+                            Text(
+                                text = "${(dashboardData.goalCompletionRate * 100).toInt()}%",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFF6B6B)
+                            )
+                        }
+                        
+                        Spacer(modifier = Modifier.height(16.dp))
+                        
+                        LinearProgressIndicator(
+                            progress = { dashboardData.goalCompletionRate },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(12.dp)
+                                .clip(RoundedCornerShape(6.dp)),
+                            color = Color(0xFFFF6B6B),
+                            trackColor = Color(0xFFFF6B6B).copy(alpha = 0.2f)
+                        )
+                    }
+                }
+            }
+        } else {
+            // 空狀態：數據加載中或尚未設置目標
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFFFF6B6B).copy(alpha = 0.1f)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Flag,
+                            contentDescription = null,
+                            tint = Color(0xFFFF6B6B).copy(alpha = 0.6f),
+                            modifier = Modifier.size(48.dp)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = "尚未設置目標",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFFF6B6B)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "設定你的目標，開始追蹤進度",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+        
+        // 待辦事項卡片
+        if (dashboardData != null && dashboardData.pendingTasks.isNotEmpty()) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "待辦事項",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "${dashboardData.pendingTasks.size} 項",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Color(0xFFFF6B6B)
+                            )
+                        }
+                        
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        dashboardData.pendingTasks.take(5).forEach { task ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.RadioButtonUnchecked,
+                                    contentDescription = null,
+                                    tint = Color(0xFFFF6B6B),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Text(
+                                    text = task,
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // 面試倒數卡片
+        if (dashboardData != null && dashboardData.interviewCountdown > 0) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFFFF9500).copy(alpha = 0.15f)
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "面試倒數",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFF9500)
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "還有 ${dashboardData.interviewCountdown} 天",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Surface(
+                            modifier = Modifier.size(64.dp),
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            color = Color(0xFFFF9500)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = "${dashboardData.interviewCountdown}",
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // 快速功能入口（簡化版）
+        item {
+            QuickActionsSection(
+                onInterviewClick = onNavigateToInterview,
+                onAIClick = onNavigateToAI,
+                onUniversityClick = onNavigateToUniversity,
+                onMBTIClick = onNavigateToMBTI
+            )
+        }
+        
+        // 最新資訊
+        item {
+            UniversityNewsSection(
+                newsData = universityNews,
+                isLoading = newsLoading,
+                onNewsClick = onNewsClick,
+                onRefresh = onRefreshNews,
+                onViewAllNews = onViewAllNews
+            )
+        }
+    }
+}
+
+/**
+ * 🧭 探索模式內容
+ * 顯示發現流、職業探索、興趣探測等探索性內容
+ */
+@Composable
+private fun ExploreModeContent(
+    discoveryFeed: List<InspirationCard>,
+    universityNews: List<UniversityNewsData>,
+    newsLoading: Boolean,
+    recentActivities: List<ActivityData>,
+    onNewsClick: (String, String, String) -> Unit,
+    onRefreshNews: () -> Unit,
+    onViewAllNews: () -> Unit,
+    onNavigateToInterview: () -> Unit,
+    onNavigateToAI: () -> Unit,
+    onNavigateToUniversity: () -> Unit,
+    onNavigateToMBTI: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    viewModel: HomeViewModel,
+    onUniversityClick: (String) -> Unit
+) {
+    val context = LocalContext.current
+    val currentMode by UserModeManagerObject.observeMode(context).collectAsStateWithLifecycle()
+    
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // 🎯 模式狀態卡片（最頂部）
+        item {
+            ModeStatusCard(
+                currentMode = currentMode,
+                onSwitchMode = onNavigateToSettings
+            )
+        }
+        
+        // 探索模式標題卡片
+        item {
+            ExploreModeHeader(discoveryFeed = discoveryFeed)
+        }
+        
+        // 發現流內容
+        if (discoveryFeed.isNotEmpty()) {
+            item {
+                Text(
+                    text = "為你推薦",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
+            
+            items(discoveryFeed.take(5)) { card ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF61A2E7).copy(alpha = 0.1f)
+                    ),
+                    onClick = { /* 點擊處理 */ }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            modifier = Modifier.size(56.dp),
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color(0xFF61A2E7).copy(alpha = 0.2f)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = when (card.type) {
+                                        InspirationType.CAREER_FACT -> Icons.Default.Lightbulb
+                                        InspirationType.SUCCESS_STORY -> Icons.Default.Star
+                                        InspirationType.INTEREST_QUIZ -> Icons.Default.Quiz
+                                        else -> Icons.Default.Info
+                                    },
+                                    contentDescription = null,
+                                    tint = Color(0xFF61A2E7),
+                                    modifier = Modifier.size(32.dp)
+                                )
+                            }
+                        }
+                        
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = card.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = card.content,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        } else {
+            // 空狀態：尚未有推薦內容
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF61A2E7).copy(alpha = 0.1f)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Explore,
+                            contentDescription = null,
+                            tint = Color(0xFF61A2E7).copy(alpha = 0.6f),
+                            modifier = Modifier.size(48.dp)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = "探索更多可能性",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF61A2E7)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "完成興趣探測或查看職業資訊，我們會為你推薦相關內容",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+        
+        // 快速功能入口
+        item {
+            QuickActionsSection(
+                onInterviewClick = onNavigateToInterview,
+                onAIClick = onNavigateToAI,
+                onUniversityClick = onNavigateToUniversity,
+                onMBTIClick = onNavigateToMBTI
+            )
+        }
+        
+        // 推薦大學
+        item {
+            RecommendedUniversitiesSection(
+                viewModel = viewModel,
+                onUniversityClick = onUniversityClick
+            )
+        }
+        
+        // 最新資訊
+        item {
+            UniversityNewsSection(
+                newsData = universityNews,
+                isLoading = newsLoading,
+                onNewsClick = onNewsClick,
+                onRefresh = onRefreshNews,
+                onViewAllNews = onViewAllNews
+            )
+        }
+        
+        // 推薦內容
+        item {
+            RecommendationSection(
+                onNavigateToInterview = onNavigateToInterview,
+                onNavigateToUniversity = onNavigateToUniversity
+            )
+        }
+    }
+}
+
+/**
+ * 🎯 模式狀態卡片
+ * 顯示當前模式，點擊可跳轉到設定頁面切換模式
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ModeStatusCard(
+    currentMode: UserMode,
+    onSwitchMode: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val gradientColors = when (currentMode) {
+        UserMode.SPRINT -> listOf(
+            Color(0xFFFF6B6B), // 紅色
+            Color(0xFFFF8E53)  // 橘紅色
+        )
+        UserMode.EXPLORE -> listOf(
+            Color(0xFF4ECDC4), // 青色
+            Color(0xFF44A08D)   // 深青色
+        )
+    }
+    
+    val icon = when (currentMode) {
+        UserMode.SPRINT -> Icons.Default.Speed
+        UserMode.EXPLORE -> Icons.Default.Explore
+    }
+    
+    val modeEmoji = when (currentMode) {
+        UserMode.SPRINT -> "🚀"
+        UserMode.EXPLORE -> "🧭"
+    }
+    
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        onClick = onSwitchMode,
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    brush = Brush.horizontalGradient(gradientColors)
+                )
+                .padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                    Column {
+                        Text(
+                            text = "當前模式：${currentMode.displayName} $modeEmoji",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = if (currentMode == UserMode.SPRINT) 
+                                "點擊切換到探索模式" 
+                            else 
+                                "點擊切換到衝刺模式",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.9f)
+                        )
+                    }
+                }
+                Icon(
+                    imageVector = Icons.Default.SwapHoriz,
+                    contentDescription = "切換模式",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
             }
         }
     }

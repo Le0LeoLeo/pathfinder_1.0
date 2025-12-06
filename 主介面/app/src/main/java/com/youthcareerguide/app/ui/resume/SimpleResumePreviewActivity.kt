@@ -331,7 +331,7 @@ private fun PDFItemRow(item: ResumeDataItem) {
             .clip(RoundedCornerShape(4.dp))
             .clickable {
                 // ✅ 點擊跳轉到編輯頁面
-                val intent = Intent(context, DataManagementActivity::class.java).apply {
+                val intent = Intent(context, DocumentManagementActivity::class.java).apply {
                     putExtra("edit_item_id", item.id)
                     putExtra("edit_item_type", item.type)
                 }

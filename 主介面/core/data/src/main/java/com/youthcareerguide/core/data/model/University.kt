@@ -2,13 +2,29 @@ package com.youthcareerguide.core.data.model
 
 import android.os.Parcelable
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import kotlinx.parcelize.Parcelize
 
 /**
  * 大學資料模型 - 整合自大學資料庫（支援 Firebase 完整資料結構）
+ * 
+ * ✅ 性能優化：添加索引以加速查詢
+ * - name: 用於搜尋大學名稱
+ * - qsRanking: 用於按 QS 排名排序
+ * - city: 用於按地區篩選
+ * - ranking: 用於按國內排名排序
  */
-@Entity(tableName = "universities")
+@Entity(
+    tableName = "universities",
+    indices = [
+        Index(value = ["name"], name = "idx_university_name"),           // 大學名稱搜尋
+        Index(value = ["qsRanking"], name = "idx_university_qs_ranking"), // QS 排名排序
+        Index(value = ["city"], name = "idx_university_city"),            // 地區篩選
+        Index(value = ["ranking"], name = "idx_university_ranking"),      // 國內排名排序
+        Index(value = ["firebaseId"], name = "idx_university_firebase_id", unique = true) // Firebase ID（唯一索引）
+    ]
+)
 @Parcelize
 data class University(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,

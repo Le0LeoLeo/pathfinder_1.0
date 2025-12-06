@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <!-- 按下時的增強漸層效果 -->
+            <!-- 按下時的增強漸層效果 - 使用面試主題色 -->
             <gradient
                 android:type="linear"
                 android:angle="135"
@@ -46,3 +46,5 @@
         </shape>
     </item>
 </selector>
+
+

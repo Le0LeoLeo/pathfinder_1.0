@@ -1,12 +1,15 @@
 package com.youthcareerguide.core.data.repository
 
+import android.content.Context
 import com.youthcareerguide.core.data.firebase.FirebaseUniversityRepository
 import com.youthcareerguide.core.data.firebase.model.FirebaseUniversity
 import com.youthcareerguide.core.data.firebase.model.toUniversity
+import com.youthcareerguide.core.common.Result
 import com.youthcareerguide.core.data.model.SortOption
 import com.youthcareerguide.core.data.model.University
+import com.youthcareerguide.core.data.service.UniversityAIRecommendationService
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.map as flowMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -23,8 +26,15 @@ import javax.inject.Singleton
  */
 @Singleton
 class UniversityRepository @Inject constructor(
-    private val firebaseRepo: FirebaseUniversityRepository
+    private val firebaseRepo: FirebaseUniversityRepository,
+    private val context: Context,
+    private val userRepository: com.youthcareerguide.core.data.repository.UserRepository
 ) {
+    
+    // AI推薦服務（懶加載）
+    private val aiRecommendationService by lazy {
+        UniversityAIRecommendationService(context, userRepository)
+    }
 
     /**
      * 搜尋大學（Firebase 版本）
@@ -34,16 +44,64 @@ class UniversityRepository @Inject constructor(
      * @return Result<List<University>>
      */
     suspend fun search(query: String, sort: SortOption, limit: Int = 1000): Result<List<University>> {
+        // 如果是AI推薦排序，需要特殊處理
+        if (sort == SortOption.AI_RECOMMENDED) {
+            return handleAIRecommendationSort(query, limit)
+        }
+        
         val sortField = sort.toFirebaseSortField()
         val direction = sort.toFirebaseSortDirection()
         
-        return firebaseRepo.searchUniversities(
+        return when (val result = firebaseRepo.searchUniversities(
             query = query.trim(),
             sortBy = sortField,
             ascending = direction,
             limit = limit
-        ).map { firebaseUniversities ->
-            firebaseUniversities.map { it.toUniversity() }
+        )) {
+            is Result.Success -> Result.success(result.data.map { it.toUniversity() })
+            is Result.Error -> Result.failure(result.exception)
+            is Result.Loading -> Result.success(emptyList())
+        }
+    }
+    
+    /**
+     * 處理AI推薦排序
+     */
+    private suspend fun handleAIRecommendationSort(
+        query: String,
+        limit: Int
+    ): Result<List<University>> {
+        return try {
+            // 先獲取所有符合條件的大學（使用QS排名排序作為基礎）
+            val baseResult = firebaseRepo.searchUniversities(
+                query = query.trim(),
+                sortBy = "ranking.qs",
+                ascending = true,
+                limit = limit * 2 // 獲取更多大學供AI篩選
+            )
+            
+            when (baseResult) {
+                is Result.Success -> {
+                    // 類型擦除後，需要手動檢查數據類型
+                    @Suppress("UNCHECKED_CAST")
+                    val firebaseUniversities = baseResult.data as? List<FirebaseUniversity> ?: emptyList()
+                    val universities = firebaseUniversities.map { it.toUniversity() }
+                    
+                    // 使用AI進行推薦排序
+                    val sorted = aiRecommendationService.sortByAIRecommendation(universities)
+                    
+                    // 限制結果數量
+                    Result.success(sorted.take(limit))
+                }
+                is Result.Error -> {
+                    Result.failure(baseResult.exception)
+                }
+                is Result.Loading -> {
+                    Result.success(emptyList())
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
         }
     }
 
@@ -53,8 +111,10 @@ class UniversityRepository @Inject constructor(
      * @return Result<List<University>>
      */
     suspend fun getAll(limit: Int = 100): Result<List<University>> {
-        return firebaseRepo.getAllUniversities(limit).map { firebaseUniversities ->
-            firebaseUniversities.map { it.toUniversity() }
+        return when (val result = firebaseRepo.getAllUniversities(limit)) {
+            is Result.Success -> Result.success(result.data.map { it.toUniversity() })
+            is Result.Error -> Result.failure(result.exception)
+            is Result.Loading -> Result.success(emptyList())
         }
     }
 
@@ -63,7 +123,7 @@ class UniversityRepository @Inject constructor(
      * @return Flow<List<University>>
      */
     fun observeUniversities(): Flow<List<University>> {
-        return firebaseRepo.observeUniversitiesRealtime().map { firebaseUniversities ->
+        return firebaseRepo.observeUniversitiesRealtime().flowMap { firebaseUniversities ->
             firebaseUniversities.map { it.toUniversity() }
         }
     }
@@ -74,7 +134,11 @@ class UniversityRepository @Inject constructor(
      * @return Result<University?>
      */
     suspend fun getById(universityId: String): Result<University?> {
-        return firebaseRepo.getUniversityById(universityId).map { it?.toUniversity() }
+        return when (val result = firebaseRepo.getUniversityById(universityId)) {
+            is Result.Success -> Result.success(result.data?.toUniversity())
+            is Result.Error -> Result.failure(result.exception)
+            is Result.Loading -> Result.success(null)
+        }
     }
 
     /**
@@ -83,8 +147,10 @@ class UniversityRepository @Inject constructor(
      * @return Result<List<University>>
      */
     suspend fun getByCity(city: String): Result<List<University>> {
-        return firebaseRepo.getUniversitiesByCity(city).map { firebaseUniversities ->
-            firebaseUniversities.map { it.toUniversity() }
+        return when (val result = firebaseRepo.getUniversitiesByCity(city)) {
+            is Result.Success -> Result.success(result.data.map { it.toUniversity() })
+            is Result.Error -> Result.failure(result.exception)
+            is Result.Loading -> Result.success(emptyList())
         }
     }
 
@@ -94,8 +160,10 @@ class UniversityRepository @Inject constructor(
      * @return Result<List<University>>
      */
     suspend fun getTopUniversities(limit: Int = 10): Result<List<University>> {
-        return firebaseRepo.getTopUniversities(limit).map { firebaseUniversities ->
-            firebaseUniversities.map { it.toUniversity() }
+        return when (val result = firebaseRepo.getTopUniversities(limit)) {
+            is Result.Success -> Result.success(result.data.map { it.toUniversity() })
+            is Result.Error -> Result.failure(result.exception)
+            is Result.Loading -> Result.success(emptyList())
         }
     }
 
@@ -120,6 +188,12 @@ class UniversityRepository @Inject constructor(
             
             // 学费排序
             SortOption.TUITION_ASC, SortOption.TUITION_DESC -> "tuition.undergraduate.perYear"
+            
+            // AI推薦排序（不在此處處理，在search方法中特殊處理）
+            SortOption.AI_RECOMMENDED -> "ranking.qs" // 默認使用QS排名作為基礎
+            
+            // 推荐值排序（不在此處處理，在ViewModel層處理）
+            SortOption.RECOMMENDATION_SCORE_ASC, SortOption.RECOMMENDATION_SCORE_DESC -> "ranking.qs" // 默認使用QS排名作為基礎
             
             // 旧的排序选项（向后兼容）
             SortOption.RANKING_ASC, SortOption.RANKING_DESC -> "ranking.qs"
@@ -152,6 +226,13 @@ class UniversityRepository @Inject constructor(
             // 学费排序
             SortOption.TUITION_ASC -> true
             SortOption.TUITION_DESC -> false
+            
+            // AI推薦排序（不在此處處理）
+            SortOption.AI_RECOMMENDED -> true // 默認升序
+            
+            // 推荐值排序（不在此處處理，在ViewModel層處理）
+            SortOption.RECOMMENDATION_SCORE_ASC -> true // 默認升序
+            SortOption.RECOMMENDATION_SCORE_DESC -> false // 默認降序
             
             // 旧的排序选项（向后兼容）
             SortOption.RANKING_ASC -> true

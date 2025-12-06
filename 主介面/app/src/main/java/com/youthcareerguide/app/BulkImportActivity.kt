@@ -81,7 +81,7 @@ fun BulkImportScreen(
                 Spacer(modifier = Modifier.height(24.dp))
                 
                 Text(
-                    text = "正在導入 300 所大學資料...",
+                    text = "正在導入 18 所大學資料（含圖片URL）...",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -161,7 +161,7 @@ fun BulkImportScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                         
                         Text(
-                            text = "• 共 300 所大學\n• 包含完整資訊（地址、聯絡方式、排名、學費等）\n• 使用硬編碼方式，穩定可靠",
+                            text = "• 共 18 所大學\n• 包含完整資訊（地址、聯絡方式、排名、學費等）\n• 包含圖片URL（Logo、校園照片、縮略圖）\n• 使用硬編碼方式，穩定可靠",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

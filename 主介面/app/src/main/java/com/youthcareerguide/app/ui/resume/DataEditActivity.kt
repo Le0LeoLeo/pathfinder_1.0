@@ -3,8 +3,8 @@ package com.youthcareerguide.app.ui.resume
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.youthcareerguide.app.BaseComponentActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,7 +30,7 @@ import java.util.*
 /**
  * 資料編輯Activity - 顯示AI提取的資料並允許用戶修改
  */
-class DataEditActivity : ComponentActivity() {
+class DataEditActivity : BaseComponentActivity() {
     
     private lateinit var userProfileManager: UserProfileManager
     private lateinit var documentRepository: DocumentRepository

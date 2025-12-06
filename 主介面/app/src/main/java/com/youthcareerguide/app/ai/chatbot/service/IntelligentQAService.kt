@@ -1,28 +1,57 @@
 package com.youthcareerguide.app.ai.chatbot.service
 
-import com.youthcareerguide.app.ai.chatbot.network.DeepSeekApiService
+import android.content.Context
+import com.youthcareerguide.app.ai.chatbot.network.QianfanApiService
 import com.youthcareerguide.app.ai.chatbot.data.model.DeepSeekRequest
 import com.youthcareerguide.app.ai.chatbot.data.model.Message
+import com.youthcareerguide.app.ai.chatbot.data.model.AssistantType
 import com.youthcareerguide.app.ai.chatbot.utils.TextCleaner
+import com.youthcareerguide.app.ai.chatbot.utils.AIPromptProvider
+import com.youthcareerguide.core.data.model.UserMode
+import com.youthcareerguide.core.data.session.UserModeManagerObject
+import com.youthcareerguide.core.data.database.AppDatabase
+import com.youthcareerguide.core.data.repository.GoalRepository
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.first
+import java.util.regex.Pattern
 
 /**
- * 智能QA服務 - 整合DeepSeek API與澳門升學諮詢框架
+ * 智能QA服務 - 整合百度千帆 API（文心 4.5 Turbo）與澳門升學諮詢框架
  * 提供基於AI的個性化升學諮詢回應
+ * 🎭 支援人設隔離 (Persona Isolation) - 四種不同的 AI 人設
  */
 class IntelligentQAService(
-    private val apiService: DeepSeekApiService,
+    private val context: Context,
+    private val apiService: QianfanApiService,
     private val localQAManager: LocalQAManager
 ) {
     
     // 對話旅程管理器
     private val journeyManager = com.youthcareerguide.app.ai.chatbot.data.ConversationJourneyManager()
     
+    // 🎭 當前助手類型（默認為升學諮詢）
+    private var currentAssistantType: AssistantType = AssistantType.EDUCATION
+    
+    // 🎯 目標系統 Repository
+    private val goalRepository: GoalRepository by lazy {
+        GoalRepository(AppDatabase.getDatabase(context))
+    }
+    
+    /**
+     * 🎭 設置助手類型
+     * 這會影響 AI 的人設、語氣和回應風格
+     */
+    fun setAssistantType(type: AssistantType) {
+        currentAssistantType = type
+        Log.d(TAG, "🎭 助手類型已設置為: ${type.name}")
+    }
+    
     companion object {
         private const val TAG = "IntelligentQAService"
-        private const val SYSTEM_PROMPT = """
+        // 提示詞現在由 AIPromptProvider 根據語言動態提供
+        private const val SYSTEM_PROMPT_LEGACY = """
 你是澳門升學AI諮詢助手，專門幫助澳門學生規劃升學路徑。你需要根據《澳門學生升學AI諮詢對話框架》提供智能、個性化的升學建議。
 
 # 📊 核心數據基礎（2024-2025年）
@@ -210,7 +239,7 @@ class IntelligentQAService(
 請根據用戶的具體問題，靈活運用以上5種對話策略，提供個性化、數據驅動、具有探索性的升學建議。記住：每個回應都要以2-3個後續問題結尾，持續深入了解用戶需求！
 """
 
-        private const val FOLLOWUP_PROMPT = """
+        private const val FOLLOWUP_PROMPT_LEGACY = """
 根據用戶問題和我的回答，生成2-3個探索性的後續問題，幫助深入了解用戶的升學需求。
 
 問題類型：
@@ -271,15 +300,22 @@ class IntelligentQAService(
                     summary = userMessage.take(100)
                 )
                 
-                // 🔧 第一優先級：使用 DeepSeek AI 生成個性化回應
-                Log.d(TAG, "⚡ [AI優先模式] 嘗試使用 DeepSeek API 生成回應")
+                // 🎯 檢測並處理目標設定和任務完成
+                val goalUpdateResult = detectAndUpdateGoal(userMessage, userId)
+                if (goalUpdateResult != null) {
+                    Log.d(TAG, "✅ 檢測到目標更新: $goalUpdateResult")
+                    return@withContext goalUpdateResult
+                }
+                
+                // 🔧 第一優先級：使用文心 4.5 Turbo 生成個性化回應
+                Log.d(TAG, "⚡ [AI優先模式] 嘗試使用千帆 API (文心 4.5 Turbo) 生成回應")
                 
                 // 根據階段和用戶數據調整 AI 提示詞
                 val stageGuidedPrompt = buildStageGuidedPrompt(userMessage, currentStage, userContext)
                 val aiResponse = generateAIResponse(stageGuidedPrompt)
                 
                 if (!aiResponse.isNullOrBlank()) {
-                    Log.d(TAG, "✅ DeepSeek API 回應成功，使用 AI 生成的個性化回應")
+                    Log.d(TAG, "✅ 千帆 API (文心 4.5 Turbo) 回應成功，使用 AI 生成的個性化回應")
                     // 後端已經清理過，直接使用
                     // 將AI生成的優質回應保存到數據庫，供未來參考
                     saveAIResponseToDatabase(userMessage, aiResponse)
@@ -296,7 +332,7 @@ $aiResponse
                 }
                 
                 // 第二優先級：AI 失敗後，檢查數據庫是否有匹配
-                Log.d(TAG, "⚠️ DeepSeek API 失敗或超時，嘗試查詢本地數據庫")
+                Log.d(TAG, "⚠️ 千帆 API 失敗或超時，嘗試查詢本地數據庫")
                 val localAnswer = localQAManager.findAnswer(userMessage)
                 if (!localAnswer.isNullOrBlank()) {
                     Log.d(TAG, "✅ 找到數據庫答案，使用本地數據")
@@ -318,25 +354,38 @@ $aiResponse
     }
     
     /**
-     * 使用DeepSeek API生成AI回應 - 已启用DEEPSEEK API
+     * 使用千帆 API (文心 4.5 Turbo) 生成AI回應
      * ⚡ 优化版本：添加超时和快速回退
+     * 🎭 根據當前助手類型使用不同的系統提示詞
      */
     private suspend fun generateAIResponse(userMessage: String): String? {
         return try {
-            Log.d(TAG, "正在使用DEEPSEEK API生成回应: $userMessage")
+            Log.d(TAG, "🎭 正在使用 ${currentAssistantType.name} 人設生成回應: $userMessage")
             
-            // ⚡ 使用 withTimeout 确保快速回退（40秒超时，与 OkHttp 配置一致）
-            val response = kotlinx.coroutines.withTimeoutOrNull(40000L) {
+            // 🎭 根據助手類型獲取對應的系統提示詞
+            // 🆕 獲取用戶模式並應用到提示詞
+            val userMode = UserModeManagerObject.getUserMode(context)
+            val systemPrompt = AIPromptProvider.getSystemPromptByType(context, currentAssistantType, userMode)
+            
+            // 根據人設類型調整 temperature（面試官更嚴肅，心理輔導更溫和）
+            val temperature = when (currentAssistantType) {
+                AssistantType.INTERVIEW -> 0.5  // 更嚴肅、一致
+                AssistantType.PSYCHOLOGY -> 0.8 // 更溫和、多樣
+                else -> 0.7
+            }
+            
+            // ⚡ 使用 withTimeout 确保快速回退（60秒超时，千帆 API 可能需要更長時間）
+            val response = kotlinx.coroutines.withTimeoutOrNull(60000L) {
                 val messages = listOf(
-                    Message(role = "system", content = SYSTEM_PROMPT),
+                    Message(role = "system", content = systemPrompt),
                     Message(role = "user", content = userMessage)
                 )
                 
                 val request = DeepSeekRequest(
-                    model = "deepseek-chat",
+                    model = "ernie-4.5-turbo-128k",  // 文心 4.5 Turbo 模型
                     messages = messages,
-                    temperature = 0.7, // 降低温度，更快响应
-                    max_tokens = 800   // 减少 token 数量，更快响应
+                    temperature = temperature,
+                    max_tokens = 800
                 )
                 
                 apiService.chatCompletion(request)
@@ -345,21 +394,21 @@ $aiResponse
             if (response != null && response.isSuccessful) {
                 val content = response.body()?.choices?.firstOrNull()?.message?.content
                 if (!content.isNullOrBlank()) {
-                    Log.d(TAG, "DEEPSEEK API 回应生成成功")
+                    Log.d(TAG, "✅ 千帆 API (${currentAssistantType.name} 人設) 回應生成成功")
                     content
                 } else {
-                    Log.w(TAG, "DEEPSEEK API 返回空内容")
+                    Log.w(TAG, "千帆 API 返回空内容")
                     null
                 }
             } else if (response == null) {
-                Log.w(TAG, "DEEPSEEK API 调用超时（40秒），使用本地回退")
+                Log.w(TAG, "千帆 API 调用超时（60秒），使用本地回退")
                 null
             } else {
-                Log.w(TAG, "DEEPSEEK API 调用失败: ${response.code()} - ${response.message()}")
+                Log.w(TAG, "千帆 API 调用失败: ${response.code()} - ${response.message()}")
                 null
             }
         } catch (e: Exception) {
-            Log.e(TAG, "DEEPSEEK API 调用异常: ${e.message}", e)
+            Log.e(TAG, "千帆 API 调用异常: ${e.message}", e)
             null
         }
     }
@@ -394,37 +443,8 @@ $aiResponse
      * 獲取預設後續問題
      */
     private fun getDefaultFollowUpQuestions(userMessage: String): List<String> {
-        val message = userMessage.lowercase()
-        
-        // 場景化的延展問題 - 避免重複和機械式提問
-        return when {
-            message.contains("專業") || message.contains("科系") -> listOf(
-                "澳門的旅遊業、金融業和科技業各有優勢，你對哪個產業的發展更感興趣？",
-                "你是否考慮過交叉學科方向？例如金融科技或文化創意產業。"
-            )
-            
-            message.contains("大學") || message.contains("學校") -> listOf(
-                "除了學術成績，你在課外活動或社會服務方面有什麼經歷嗎？",
-                "你希望畢業後在澳門工作，還是考慮到內地或海外發展？"
-            )
-            
-            message.contains("申請") || message.contains("報名") -> listOf(
-                "你的時間規劃如何？是否同時準備多個升學途徑作為備選？"
-            )
-            
-            message.contains("保送") || message.contains("聯招") -> listOf(
-                "你對985/211院校的哪些專業比較關注？工科、商科還是人文？"
-            )
-            
-            message.contains("就業") || message.contains("工作") -> listOf(
-                "你對短期目標和長期職業規劃有什麼想法嗎？"
-            )
-            
-            else -> listOf(
-                "分享一下你的TME優勢科目吧，我可以根據你的強項推薦合適的專業和院校。",
-                "你對澳門升學、內地保送還是海外留學更感興趣？"
-            )
-        }
+        // 使用 AIPromptProvider 根據語言設定返回對應的問題
+        return AIPromptProvider.getDefaultFollowUpQuestions(context, userMessage)
     }
     
     /**
@@ -494,59 +514,19 @@ $questionSection
      * 基本諮詢回應
      */
     private fun getBasicConsultationResponse(): String {
-        return """
-您好！我是澳門升學AI諮詢助手。
-
-根據2023/24學年數據，95.7%的澳門學生選擇升學！我可以幫您：
-
-升學規劃
-• 澳門本地院校（澳門大學、澳門科技大學、旅遊學院等）
-• 內地保送生（2025年錄取1,301人）
-• 全國聯招（競爭激烈，134人報名僅錄取6人）
-• 海外留學選擇
-
-專業選擇
-• 根據TME/JAE成績匹配專業
-• 熱門專業分析（商科、工程、旅遊等）
-• 職業前景評估
-
-申請指導
-• JAE志願策略
-• 保送申請準備
-• 面試技巧分享
-
-我想進一步了解：
-• 你目前是高幾的學生？
-• 對哪些專業領域比較感興趣？
-• 希望了解澳門本地還是內地升學機會？
-
-請告訴我您的具體情況，我會為您提供個性化的升學建議！
-        """.trimIndent()
+        return AIPromptProvider.getBasicConsultationResponse(context)
     }
     
     /**
      * 錯誤回應
      */
     private fun getErrorResponse(error: Exception): String {
-        return """
-抱歉，系統暫時繁忙，但我仍然很樂意幫助您！
-
-其他諮詢方式
-• 澳門大學招生辦：+853 8822 4007
-• 澳科大招生處：+853 8897 2221  
-• 旅遊學院招生：+853 8598 1424
-
-常見問題
-• 2025年保送生錄取1,301人，機會很多
-• 95.7%澳門學生選擇升學，您不孤單
-• JAE競爭激烈但本地院校選擇豐富
-
-請稍後再試，或直接聯繫各院校獲取最新資訊！
-        """.trimIndent()
+        return AIPromptProvider.getErrorResponse(context)
     }
     
     /**
      * 根據對話階段構建引導式提示詞
+     * 🎭 使用當前助手類型的系統提示詞
      */
     private fun buildStageGuidedPrompt(
         userMessage: String, 
@@ -558,22 +538,35 @@ $questionSection
         // 構建用戶背景部分
         val userBackgroundPrompt = userContext?.buildUserBackgroundPrompt() ?: ""
         
+        // 🎭 根據助手類型和用戶模式獲取對應的系統提示詞
+        // 🆕 讀取當前用戶模式並傳遞給 AIPromptProvider
+        val currentUserMode = UserModeManagerObject.getUserMode(context)
+        val systemPrompt = AIPromptProvider.getSystemPromptByType(
+            context = context,
+            type = currentAssistantType,
+            userMode = currentUserMode
+        )
+        val stageGuidedSuffix = AIPromptProvider.getStageGuidedPromptSuffix(context, userContext?.mbtiType)
+        
+        Log.d(TAG, "🎯 當前用戶模式: ${currentUserMode.displayName}, 助手類型: ${currentAssistantType.name}")
+        
+        // 根據語言設定選擇對話階段和引導問題的標籤
+        val isSimplified = AIPromptProvider.isSimplifiedChinese(context)
+        val stageLabel = if (isSimplified) "当前对话阶段" else "當前對話階段"
+        val guidingLabel = if (isSimplified) "引导问题" else "引導問題"
+        val userQuestionLabel = if (isSimplified) "用户问题" else "用戶問題"
+        
         return """
-$SYSTEM_PROMPT
+$systemPrompt
 
 $userBackgroundPrompt
 
-當前對話階段：${stage.displayName}
-引導問題：${guidingQuestions.joinToString("; ")}
+$stageLabel：${stage.displayName}
+$guidingLabel：${guidingQuestions.joinToString("; ")}
 
-用戶問題：$userMessage
+$userQuestionLabel：$userMessage
 
-⚠️ 重要：
-1. 必須使用繁體中文回答
-2. 如果有用戶背景資料，請根據其 MBTI 類型、興趣、履歷成就等提供針對性建議
-3. 如果用戶是 ${userContext?.mbtiType ?: "未知"} 類型，請考慮該類型的特質和適合的專業方向
-4. 結合用戶的實際成就（證書、獎項、義工經驗）給出具體建議
-5. 根據當前對話階段和用戶問題，提供個性化、專業的升學建議
+$stageGuidedSuffix
         """.trimIndent()
     }
     
@@ -587,6 +580,84 @@ $userBackgroundPrompt
             .split(Regex("[\\s,，.。!！?？；;：:、]"))
             .filter { it.length > 1 && it !in commonWords }
             .take(5)
+    }
+    
+    /**
+     * 🎯 檢測並處理目標設定和任務完成
+     * 當用戶說 "我把[大學]設為目標" 或 "我完成了[任務]" 時，自動更新資料庫
+     */
+    private suspend fun detectAndUpdateGoal(
+        userMessage: String,
+        userId: String
+    ): String? {
+        return try {
+            // 檢測目標設定模式
+            val setTargetPattern = Pattern.compile("(?:我把|設定|設為|設成)(.+?)(?:設為|設成|為)(?:目標|我的目標)", Pattern.CASE_INSENSITIVE)
+            val setTargetMatcher = setTargetPattern.matcher(userMessage)
+            
+            if (setTargetMatcher.find()) {
+                val targetInfo = setTargetMatcher.group(1)?.trim()
+                if (targetInfo != null) {
+                    // 簡單解析：假設格式為 "大學名稱 科系名稱"
+                    val parts = targetInfo.split("\\s+".toRegex())
+                    if (parts.size >= 2) {
+                        val universityName = parts[0]
+                        val majorName = parts[1]
+                        
+                        // 創建目標（使用默認日期和狀態）
+                        val targetId = goalRepository.createTarget(
+                            userId = userId,
+                            universityName = universityName,
+                            majorName = majorName,
+                            targetDate = java.util.Calendar.getInstance().apply {
+                                add(java.util.Calendar.MONTH, 6)
+                            }.time,
+                            currentStatus = "通過 AI 對話設定"
+                        )
+                        
+                        Log.d(TAG, "✅ 已為用戶設定目標: $universityName $majorName (ID: $targetId)")
+                        return "已為你設定目標：$universityName $majorName。我會幫你追蹤進度，加油！"
+                    }
+                }
+            }
+            
+            // 檢測任務完成模式
+            val completeTaskPattern = Pattern.compile("(?:我完成了|完成了|完成)(.+?)(?:任務|事項|里程碑)?", Pattern.CASE_INSENSITIVE)
+            val completeTaskMatcher = completeTaskPattern.matcher(userMessage)
+            
+            if (completeTaskMatcher.find()) {
+                val taskName = completeTaskMatcher.group(1)?.trim()
+                if (taskName != null) {
+                    // 查找匹配的里程碑
+                    val activeTarget = goalRepository.getActiveTarget(userId)
+                        .first()
+                    
+                    if (activeTarget != null) {
+                        val milestones = goalRepository.getMilestonesByTarget(activeTarget.id)
+                            .first()
+                        
+                        val matchedMilestone = milestones.firstOrNull { milestone ->
+                            milestone.name.contains(taskName, ignoreCase = true) ||
+                            taskName.contains(milestone.name, ignoreCase = true)
+                        }
+                        
+                        if (matchedMilestone != null && matchedMilestone.status != com.youthcareerguide.core.data.model.MilestoneStatus.DONE) {
+                            goalRepository.completeMilestone(matchedMilestone.id)
+                            val newProgress = goalRepository.getTargetProgress(activeTarget.id)
+                            
+                            Log.d(TAG, "✅ 已標記里程碑完成: ${matchedMilestone.name}，進度: $newProgress%")
+                            return "已為你更新進度，離目標又近了一步！當前進度：$newProgress%"
+                        }
+                    }
+                }
+            }
+            
+            null // 未檢測到目標相關操作
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ 處理目標更新失敗", e)
+            null
+        }
     }
 }
 

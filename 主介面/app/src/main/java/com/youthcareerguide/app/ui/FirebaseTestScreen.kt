@@ -130,16 +130,21 @@ fun FirebaseTestScreen() {
                     try {
                         val result = repository.getAll(limit = 20)
                         
-                        result.fold(
-                            onSuccess = { list ->
+                        when (result) {
+                            is com.youthcareerguide.core.common.Result.Success -> {
+                                val list = result.data
                                 universities = list.map { "${it.name} (${it.city})" }
                                 statusMessage = "✅ 成功載入 ${list.size} 所大學"
-                            },
-                            onFailure = { error ->
+                            }
+                            is com.youthcareerguide.core.common.Result.Error -> {
+                                val error = result.exception
                                 statusMessage = "❌ 載入失敗: ${error.message}"
                                 Log.e("FirebaseTest", "Load failed", error)
                             }
-                        )
+                            is com.youthcareerguide.core.common.Result.Loading -> {
+                                statusMessage = "⏳ 正在載入..."
+                            }
+                        }
                     } catch (e: Exception) {
                         statusMessage = "❌ 錯誤: ${e.message}"
                         Log.e("FirebaseTest", "Error loading", e)

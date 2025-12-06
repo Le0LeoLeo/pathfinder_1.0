@@ -6,23 +6,28 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImagePainter
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
+import android.util.Log
 import com.youthcareerguide.core.data.firebase.model.*
 import com.youthcareerguide.core.ui.components.GlassCard
 import com.youthcareerguide.core.ui.theme.*
@@ -76,7 +81,7 @@ fun UniversityDetailScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "返�?")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返�?")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -102,8 +107,6 @@ fun UniversityDetailScreen(
                             university = uni,
                             departments = departments,
                             admissions = admissions,
-                            facilities = facilities,
-                            news = news,
                             aiAdmissionInfo = aiAdmissionInfo,
                             isLoadingAIInfo = isLoadingAIInfo,
                             viewModel = viewModel
@@ -130,13 +133,11 @@ private fun UniversityDetailContent(
     university: FirebaseUniversity,
     departments: List<FirebaseDepartment>,
     admissions: List<FirebaseAdmission>,
-    facilities: List<FirebaseFacility>,
-    news: List<FirebaseUniversityNews>,
     aiAdmissionInfo: com.youthcareerguide.core.data.service.AdmissionInfoResponse?,
     isLoadingAIInfo: Boolean,
     viewModel: UniversityDetailViewModel
 ) {
-    var selectedTab by remember { mutableStateOf(0) }
+    var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf("概覽", "學科", "入學")
     
     Column(modifier = Modifier.fillMaxSize()) {
@@ -173,7 +174,6 @@ private fun UniversityDetailContent(
                 admissions = admissions,
                 aiAdmissionInfo = aiAdmissionInfo,
                 isLoadingAIInfo = isLoadingAIInfo,
-                universityId = universityId,
                 universityName = university.name,
                 onFetchAIInfo = { viewModel.fetchAIAdmissionInfo(universityId, it) }
             )
@@ -190,7 +190,156 @@ private fun OverviewTab(university: FirebaseUniversity) {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-            // 基本資料卡片
+        // 大學圖片卡片
+        item {
+            university.images?.let { images ->
+                val imageUrl = images.campus?.firstOrNull() ?: images.logo ?: images.thumbnail
+                
+                // 調試日誌
+                LaunchedEffect(imageUrl) {
+                    Log.d("UniversityDetail", "圖片URL: $imageUrl")
+                    Log.d("UniversityDetail", "大學名稱: ${university.name}")
+                    Log.d("UniversityDetail", "Images對象: campus=${images.campus}, logo=${images.logo}, thumbnail=${images.thumbnail}")
+                }
+                
+                if (!imageUrl.isNullOrEmpty()) {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(200.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                    ) {
+                        SubcomposeAsyncImage(
+                            model = imageUrl,
+                            contentDescription = "${university.name} 校園圖片",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(16.dp)),
+                            contentScale = ContentScale.Crop
+                        ) {
+                            val state = painter.state
+                            when (state) {
+                                is AsyncImagePainter.State.Loading -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Image,
+                                            contentDescription = "載入中",
+                                            modifier = Modifier.size(48.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                                is AsyncImagePainter.State.Error -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .background(MaterialTheme.colorScheme.errorContainer),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Column(
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.Center
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Warning,
+                                                contentDescription = "圖片載入失敗",
+                                                modifier = Modifier.size(48.dp),
+                                                tint = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Text(
+                                                text = "圖片無法載入",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                        }
+                                    }
+                                }
+                                else -> {
+                                    SubcomposeAsyncImageContent()
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    // 如果沒有圖片，顯示占位符卡片
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(200.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Image,
+                                    contentDescription = "無圖片",
+                                    modifier = Modifier.size(64.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = "暫無圖片",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                )
+                            }
+                        }
+                    }
+                }
+            } ?: run {
+                // 如果 images 為 null，也顯示占位符
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Image,
+                                contentDescription = "無圖片",
+                                modifier = Modifier.size(64.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "暫無圖片",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        
+        // 基本資料卡片
         item {
             InfoCard(
                 title = "基本資料",
@@ -493,7 +642,6 @@ private fun AdmissionsTab(
     admissions: List<FirebaseAdmission>,
     aiAdmissionInfo: com.youthcareerguide.core.data.service.AdmissionInfoResponse?,
     isLoadingAIInfo: Boolean,
-    universityId: String,
     universityName: String,
     onFetchAIInfo: (String) -> Unit
 ) {
@@ -741,7 +889,7 @@ private fun FacilityCard(facility: FirebaseFacility) {
             // 規格
             facility.specifications?.let { specs ->
                 Spacer(modifier = Modifier.height(8.dp))
-                Divider(modifier = Modifier.padding(vertical = 8.dp), color = Color.LightGray)
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color.LightGray)
                 
                 specs.area?.let { InfoRow("面積", "$it 平方米") }
                 specs.floors?.let { InfoRow("樓層", "$it 層") }
@@ -753,7 +901,7 @@ private fun FacilityCard(facility: FirebaseFacility) {
             // 開放時間
             facility.openingHours?.let { hours ->
                 Spacer(modifier = Modifier.height(8.dp))
-                Divider(modifier = Modifier.padding(vertical = 8.dp), color = Color.LightGray)
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color.LightGray)
                 Text(
                     text = "開放時間",
                     style = MaterialTheme.typography.labelSmall,
@@ -1060,7 +1208,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                 }
             }
             
-            Divider(color = Color.LightGray)
+            HorizontalDivider(color = Color.LightGray)
             
             // 录取分数线
             info.admissionScore?.let { score ->
@@ -1080,7 +1228,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         ScoreItem("最高", score.max)
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 🆕 高考分数线
@@ -1147,7 +1295,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         }
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 🆕 澳门入学要求
@@ -1214,7 +1362,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         }
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 招生名额
@@ -1275,7 +1423,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         )
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 入学要求
@@ -1306,7 +1454,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         }
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 热门科系
@@ -1337,7 +1485,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
                         }
                     }
                 }
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
             }
             
             // 特殊入学管道
@@ -1372,7 +1520,7 @@ private fun AIAdmissionInfoCard(info: com.youthcareerguide.core.data.service.Adm
             
             // 国际学生要求
             if (info.internationalRequirements.isNotEmpty()) {
-                Divider(color = Color.LightGray)
+                HorizontalDivider(color = Color.LightGray)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = "国际学生要求",
@@ -1451,7 +1599,7 @@ private fun AIAdvantagesCard(advantages: String) {
                 }
             }
             
-            Divider(color = Color.LightGray)
+            HorizontalDivider(color = Color.LightGray)
             
             // AI分析內容
             Text(

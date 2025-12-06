@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎯 APEX 統一頂部欄位 (Header)
+    
+    設計規範：
+    - 高度：64dp (比標準 56dp 更顯大氣)
+    - 背景：白色 + 底部 1dp 極淡分隔線
+    - App Icon：左側顯示
+    - 標題：右側顯示「APEX導師」，深黑色 (#1A1C1E)
+    - 返回按鈕：左側，預設 gone
+    - 功能按鈕：右側，預設 gone
+    
+    使用方式：
+    <include
+        android:id="@+id/common_header"
+        layout="@layout/view_apex_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/header_height"
+    android:background="@color/white"
+    android:elevation="2dp">
+
+    <!-- 返回按鈕 (預設隱藏，顯示時會取代 App Icon) -->
+    <ImageButton
+        android:id="@+id/btnHeaderBack"
+        android:layout_width="@dimen/header_action_size"
+        android:layout_height="@dimen/header_action_size"
+        android:layout_marginStart="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="返回"
+        android:src="@drawable/ic_arrow_back"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#1A1C1E"
+        tools:visibility="visible" />
+
+    <!-- App Icon (左側) -->
+    <ImageView
+        android:id="@+id/ivHeaderAppIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@string/app_name"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_app_logo"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 右側標題區域 -->
+    <LinearLayout
+        android:id="@+id/headerTitleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:gravity="end"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnHeaderAction"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 主標題 -->
+        <TextView
+            android:id="@+id/tvHeaderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_bold"
+            android:letterSpacing="0.02"
+            android:text="@string/app_name_display"
+            android:textColor="#1A1C1E"
+            android:textSize="@dimen/header_title_size"
+            android:textStyle="bold" />
+
+        <!-- 副標題 -->
+        <TextView
+            android:id="@+id/tvHeaderSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-2dp"
+            android:fontFamily="@font/inter"
+            android:text="@string/app_subtitle"
+            android:textColor="@color/gray_500"
+            android:textSize="@dimen/header_subtitle_size"
+            android:visibility="visible" />
+
+    </LinearLayout>
+
+    <!-- 右側功能按鈕 (預設隱藏) -->
+    <ImageButton
+        android:id="@+id/btnHeaderAction"
+        android:layout_width="@dimen/header_action_size"
+        android:layout_height="@dimen/header_action_size"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="設定"
+        android:src="@drawable/ic_settings"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#1A1C1E"
+        tools:visibility="visible" />
+
+    <!-- 底部分隔線 -->
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header_divider_height"
+        android:background="#E5E7EB"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

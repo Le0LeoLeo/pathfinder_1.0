@@ -138,7 +138,7 @@ class UniversityNewsRepositoryImpl(
     
     override suspend fun refreshNews(deepSeekApiKey: String?): Result<Int> {
         return try {
-            val crawler = UniversityCrawlerService(deepSeekApiKey)
+            val crawler = UniversityCrawlerService(context = null, deepSeekApiKey = deepSeekApiKey)
             val newsList = crawler.crawlAllSources()
             
             if (newsList.isNotEmpty()) {
@@ -156,7 +156,7 @@ class UniversityNewsRepositoryImpl(
         deepSeekApiKey: String?
     ): Result<String?> {
         return try {
-            val crawler = UniversityCrawlerService(deepSeekApiKey)
+            val crawler = UniversityCrawlerService(context = null, deepSeekApiKey = deepSeekApiKey)
             val summary = crawler.summarizeUniversityInfo(universityName)
             Result.Success(summary)
         } catch (e: Exception) {
@@ -169,7 +169,7 @@ class UniversityNewsRepositoryImpl(
         deepSeekApiKey: String?
     ): Result<String?> {
         return try {
-            val crawler = UniversityCrawlerService(deepSeekApiKey)
+            val crawler = UniversityCrawlerService(context = null, deepSeekApiKey = deepSeekApiKey)
             val comparison = crawler.compareUniversities(universities)
             Result.Success(comparison)
         } catch (e: Exception) {

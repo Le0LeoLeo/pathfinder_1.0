@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APEX導師</string>
+    <string name="app_subtitle">升學與職涯規劃助手</string>
+    
+    <!-- Tab Labels -->
+    <string name="tab_ai">AI助手</string>
+    <string name="tab_interview">面試</string>
+    <string name="tab_home">主頁</string>
+    <string name="tab_university">大學</string>
+    <string name="tab_settings">設定</string>
+    
+    <!-- Home Page -->
+    <string name="greeting_badge">週五</string>
+    <string name="greeting_title">歡迎回來</string>
+    <string name="greeting_subtitle">準備好規劃你的職涯道路了嗎？</string>
+    
+    <string name="quick_actions">快速功能</string>
+    <string name="action_interview">面試練習</string>
+    <string name="action_ai">AI 諮詢</string>
+    <string name="action_university">大學查詢</string>
+    
+    <string name="stats_title">使用統計</string>
+    <string name="stat_interview_count">面試次數</string>
+    <string name="stat_average_score">平均分數</string>
+    <string name="stat_days_used">使用天數</string>
+    
+    <string name="news_title">最新資訊</string>
+    <string name="news_1_tag">升學資訊</string>
+    <string name="news_1_title">2025 大學申請重點</string>
+    <string name="news_1_subtitle">新增科系與招生調整</string>
+    <string name="news_2_tag">職涯趨勢</string>
+    <string name="news_2_title">科技業人才需求</string>
+    <string name="news_2_subtitle">職缺成長趨勢分析</string>
+    <string name="news_3_tag">實習資訊</string>
+    <string name="news_3_title">暑期實習機會</string>
+    <string name="news_3_subtitle">申請時程與準備</string>
+    
+    <string name="daily_tip_title">每日提醒</string>
+    <string name="daily_tip_content">面試時保持自信，展現學習能力比完美答案更重要</string>
+    
+    <string name="recent_activities">最近動態</string>
+    <string name="activity_1_title">完成面試測試</string>
+    <string name="activity_1_subtitle">獲得 85 分</string>
+    <string name="activity_1_time">2天前</string>
+    <string name="activity_2_title">查看台灣大學</string>
+    <string name="activity_2_subtitle">瀏覽學校資訊</string>
+    <string name="activity_2_time">3天前</string>
+    
+    <!-- AI Assistant Page -->
+    <string name="ai_page_title">AI 職涯助手</string>
+    <string name="ai_chat_title">開始對話</string>
+    <string name="ai_templates">常用問題</string>
+    <string name="ai_history">聊天記錄</string>
+    
+    <!-- Interview Page -->
+    <string name="interview_title">面試練習</string>
+    <string name="interview_start">開始面試</string>
+    <string name="interview_history">歷史記錄</string>
+    <string name="interview_tips">面試技巧</string>
+    
+    <!-- University Page -->
+    <string name="university_title">大學資訊</string>
+    <string name="university_search">搜尋大學</string>
+    <string name="university_favorite">我的收藏</string>
+    
+    <!-- Settings Page -->
+    <string name="settings_title">設定</string>
+    <string name="settings_profile">個人資料</string>
+    <string name="settings_notifications">通知</string>
+    <string name="settings_privacy">隱私</string>
+    <string name="settings_about">關於</string>
+    
+    <!-- Common -->
+    <string name="search">搜尋</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">確認</string>
+    <string name="save">儲存</string>
+    <string name="edit">編輯</string>
+    <string name="delete">刪除</string>
+</resources>

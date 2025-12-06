@@ -66,4 +66,9 @@
         <item name="strokeColor">@null</item>
         <item name="strokeWidth">0dp</item>
     </style>
+
+    <!-- AI聊天Activity主題 - 使用系統背景色而非漸變 -->
+    <style name="Theme.YouthCareerGuide.Chat" parent="Theme.YouthCareerGuide">
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+    </style>
 </resources>

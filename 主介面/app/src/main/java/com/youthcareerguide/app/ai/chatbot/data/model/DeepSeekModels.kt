@@ -1,8 +1,11 @@
 package com.youthcareerguide.app.ai.chatbot.data.model
 
-// DeepSeek API 模型定义 - 当前使用本地AI实现
+/**
+ * AI 聊天請求模型
+ * 用於百度千帆 API (文心 4.5 Turbo)
+ */
 data class DeepSeekRequest(
-    val model: String = "deepseek-chat",
+    val model: String = "ernie-4.5-turbo-128k",  // 文心 4.5 Turbo 模型
     val messages: List<Message>,
     val temperature: Double = 0.7,
     val max_tokens: Int = 1000

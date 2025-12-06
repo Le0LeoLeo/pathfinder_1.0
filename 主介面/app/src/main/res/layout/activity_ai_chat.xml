@@ -1,55 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    🤖 APEX AI 智能助手聊天介面
+    - 統一 APEX 設計系統
+    - 與面試模組一致的背景與樣式
+    - 圓角輸入框 + 圓形發送按鈕
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true">
 
-    <!-- Toolbar -->
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎯 APEX 統一頂部欄位 (使用共用組件)
+         ═══════════════════════════════════════════════════════════════ -->
+    <include
+        android:id="@+id/common_header"
+        layout="@layout/view_apex_header"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@android:color/transparent"
-        app:title="AI 智能助手"
-        app:titleCentered="true"
-        app:titleTextColor="@android:color/white"
-        app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="@android:color/white"
+        android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 聊天記錄 RecyclerView -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         聊天記錄區域
+         ═══════════════════════════════════════════════════════════════ -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewChat"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:padding="16dp"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
         android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:overScrollMode="never"
+        android:layoutAnimation="@anim/apex_layout_animation_slide_up"
+        app:layout_constraintTop_toBottomOf="@id/common_header"
         app:layout_constraintBottom_toTopOf="@id/inputContainer"
         tools:listitem="@layout/item_chat_message" />
 
-    <!-- 加載指示器 -->
-    <ProgressBar
-        android:id="@+id/progressBar"
+    <!-- ═══════════════════════════════════════════════════════════════
+         加載指示器 (AI 思考中) - 使用 Lottie 動畫
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/loadingContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp"
+        android:background="@drawable/bg_apex_stt_preview_card"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/inputContainer" />
+        app:layout_constraintBottom_toTopOf="@id/inputContainer"
+        android:layout_marginBottom="8dp">
 
-    <!-- 輸入區域 -->
+        <!-- Lottie AI 思考動畫 -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieAiThinking"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_url="https://assets5.lottiefiles.com/packages/lf20_ofa3xwo7.json" />
+
+        <TextView
+            android:id="@+id/tvThinkingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="AI 正在思考中..."
+            android:textColor="@color/apex_text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_medium" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         底部輸入區域
+         - 與面試模組一致的卡片樣式
+         - 圓角輸入框 + 圓形發送按鈕
+         ═══════════════════════════════════════════════════════════════ -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/inputContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        app:cardElevation="4dp"
-        app:cardCornerRadius="24dp"
-        app:cardBackgroundColor="@android:color/white"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        app:cardElevation="8dp"
+        app:cardCornerRadius="28dp"
+        app:cardBackgroundColor="@color/white"
+        app:strokeWidth="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -58,7 +102,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="8dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp"
+            android:paddingVertical="6dp"
             android:gravity="center_vertical">
 
             <!-- 輸入框 -->
@@ -67,33 +113,116 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:minHeight="44dp"
                 android:background="@android:color/transparent"
                 android:hint="輸入您的問題..."
                 android:imeOptions="actionSend"
                 android:inputType="textMultiLine"
                 android:maxLines="4"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
+                android:textColor="@color/apex_text_primary"
+                android:textColorHint="@color/apex_text_tertiary"
+                android:textSize="15sp"
+                android:fontFamily="@font/inter" />
 
-            <!-- 發送按鈕 -->
-            <com.google.android.material.button.MaterialButton
+            <!-- 發送按鈕 (圓形) -->
+            <FrameLayout
                 android:id="@+id/btn_send"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:enabled="false"
-                app:icon="@drawable/ic_send"
-                app:iconGravity="textStart"
-                app:iconPadding="0dp"
-                app:iconTint="@android:color/white"
-                app:cornerRadius="24dp"
-                style="@style/Widget.Material3.Button.IconButton.Filled" />
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/sendButtonBackground"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_apex_recording_circle" />
+
+                <ImageView
+                    android:id="@+id/sendButtonIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_send"
+                    app:tint="@color/white" />
+
+            </FrameLayout>
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- ═══════════════════════════════════════════════════════════════
+         快速問題提示 (首次使用時顯示)
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/quickSuggestionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/inputContainer"
+        android:layout_marginBottom="8dp">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💡 快速提問"
+            android:textColor="@color/apex_text_secondary"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_medium"
+            android:layout_marginBottom="8dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSuggestion1"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="如何準備面試？"
+                    app:chipBackgroundColor="@color/apex_input_background"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="@color/apex_text_primary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSuggestion2"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="推薦哪些大學？"
+                    app:chipBackgroundColor="@color/apex_input_background"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="@color/apex_text_primary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSuggestion3"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="職涯規劃建議"
+                    app:chipBackgroundColor="@color/apex_input_background"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="@color/apex_text_primary" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

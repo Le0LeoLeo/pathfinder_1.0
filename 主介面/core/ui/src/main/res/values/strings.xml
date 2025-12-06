@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 
+        🌐 core/ui 模組字串資源 (繁體中文 - 預設)
+        用於導航欄等 UI 組件的本地化
+    -->
+    
+    <!-- Navigation Labels -->
+    <string name="nav_home">首頁</string>
+    <string name="nav_interview">面試</string>
+    <string name="nav_resume">履歷</string>
+    <string name="nav_assistant">助手</string>
+    <string name="nav_university">大學</string>
+    <string name="nav_settings">設定</string>
+</resources>
+
+

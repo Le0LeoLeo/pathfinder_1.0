@@ -3,7 +3,6 @@ package com.youthcareerguide.app
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
@@ -19,8 +18,9 @@ import com.youthcareerguide.feature.assessment.viewmodel.ResultUiState
 /**
  * MBTI 性格測評 Activity
  * 提供完整的 40 題 MBTI 測試，測試完成後顯示 AI 分析結果
+ * 🌐 繼承 BaseComponentActivity 以支援語言切換
  */
-class MBTIActivity : ComponentActivity() {
+class MBTIActivity : BaseComponentActivity() {
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

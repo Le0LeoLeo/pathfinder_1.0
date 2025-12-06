@@ -1,9 +1,11 @@
 package com.youthcareerguide.core.data.network
 
+import android.content.Context
 import android.util.Log
 import com.youthcareerguide.core.data.model.CrawlerSource
 import com.youthcareerguide.core.data.model.UniversityNews
 import com.youthcareerguide.core.data.model.UpdateType
+import com.youthcareerguide.core.data.utils.CoreAIPromptProvider
 import com.youthcareerguide.core.network.DeepSeekApi
 import com.youthcareerguide.core.network.DeepSeekMessage
 import com.youthcareerguide.core.network.DeepSeekRequest
@@ -22,6 +24,7 @@ import java.util.*
  * 從權威網站爬取最新的大學相關資訊
  */
 class UniversityCrawlerService(
+    private val context: Context? = null,
     private val deepSeekApiKey: String? = null
 ) {
     
@@ -150,7 +153,33 @@ class UniversityCrawlerService(
             
             val deepSeek = DeepSeekApi.create(deepSeekApiKey)
             
-            val systemPrompt = """
+            // 根據語言設定獲取對應的系統提示詞
+            val isSimplified = context?.let { CoreAIPromptProvider.isSimplifiedChinese(it) } ?: false
+            val systemPrompt = if (isSimplified) {
+                """
+                你是一个专业的教育资讯分析师。请根据用户的要求，搜索并分析最新的大学相关资讯。
+                
+                请以 JSON 格式返回资讯，格式如下：
+                [
+                    {
+                        "title": "新闻标题",
+                        "summary": "新闻摘要（100-200字）",
+                        "universityName": "相关大学名称（如果有）",
+                        "category": "NEWS|RANKING|ADMISSION|EVENT|SCHOLARSHIP",
+                        "publishDate": "2025-01-15",
+                        "analysis": "AI深度分析（200-300字）"
+                    }
+                ]
+                
+                要求：
+                1. 只返回纯 JSON 数组，不要包含任何其他文字
+                2. 确保资讯准确且最新
+                3. 摘要要简洁明了
+                4. 分析要深入且有见解
+                5. 不要使用 markdown 代码块包围
+                """.trimIndent()
+            } else {
+                """
                 你是一個專業的教育資訊分析師。請根據用戶的要求，搜索並分析最新的大學相關資訊。
                 
                 請以 JSON 格式返回資訊，格式如下：
@@ -171,7 +200,8 @@ class UniversityCrawlerService(
                 3. 摘要要簡潔明了
                 4. 分析要深入且有見解
                 5. 不要使用 markdown 代碼塊包圍
-            """.trimIndent()
+                """.trimIndent()
+            }
             
             val response = deepSeek.chat(
                 DeepSeekRequest(
@@ -283,7 +313,28 @@ class UniversityCrawlerService(
             
             val deepSeek = DeepSeekApi.create(deepSeekApiKey)
             
-            val prompt = """
+            // 根據語言設定獲取對應的提示詞
+            val isSimplified = context?.let { CoreAIPromptProvider.isSimplifiedChinese(it) } ?: false
+            val languageNote = if (isSimplified) "请用简体中文" else "請用繁體中文"
+            val systemPrompt = if (isSimplified) {
+                "你是一个专业的大学升学顾问。"
+            } else {
+                "你是一個專業的大學升學顧問。"
+            }
+            
+            val prompt = if (isSimplified) {
+                """
+                请搜索并总结 $universityName 的以下资讯：
+                1. 最新排名（QS、THE等）
+                2. 优势学科和特色专业
+                3. 2025年招生重点和变化
+                4. 奖学金机会
+                5. 就业前景
+                
+                $languageNote，以简洁明了的方式呈现，大约300-500字。
+                """.trimIndent()
+            } else {
+                """
                 請搜索並總結 $universityName 的以下資訊：
                 1. 最新排名（QS、THE等）
                 2. 優勢學科和特色專業
@@ -291,13 +342,14 @@ class UniversityCrawlerService(
                 4. 獎學金機會
                 5. 就業前景
                 
-                請用繁體中文，以簡潔明了的方式呈現，大約300-500字。
-            """.trimIndent()
+                $languageNote，以簡潔明了的方式呈現，大約300-500字。
+                """.trimIndent()
+            }
             
             val response = deepSeek.chat(
                 DeepSeekRequest(
                     messages = listOf(
-                        DeepSeekMessage("system", "你是一個專業的大學升學顧問。"),
+                        DeepSeekMessage("system", systemPrompt),
                         DeepSeekMessage("user", prompt)
                     ),
                     temperature = 0.5,
@@ -328,8 +380,30 @@ class UniversityCrawlerService(
             
             val deepSeek = DeepSeekApi.create(deepSeekApiKey)
             
+            // 根據語言設定獲取對應的提示詞
+            val isSimplified = context?.let { CoreAIPromptProvider.isSimplifiedChinese(it) } ?: false
             val universitiesStr = universities.joinToString("、")
-            val prompt = """
+            val systemPrompt = if (isSimplified) {
+                "你是一个专业的大学升学顾问，擅长大学比较分析。"
+            } else {
+                "你是一個專業的大學升學顧問，擅長大學比較分析。"
+            }
+            
+            val prompt = if (isSimplified) {
+                """
+                请比较以下大学：$universitiesStr
+                
+                比较维度：
+                1. 综合排名
+                2. 学术声誉
+                3. 就业竞争力
+                4. 学费和生活成本
+                5. 适合的学生类型
+                
+                请用简体中文，以表格或结构化的方式呈现，并给出选择建议。
+                """.trimIndent()
+            } else {
+                """
                 請比較以下大學：$universitiesStr
                 
                 比較維度：
@@ -340,12 +414,13 @@ class UniversityCrawlerService(
                 5. 適合的學生類型
                 
                 請用繁體中文，以表格或結構化的方式呈現，並給出選擇建議。
-            """.trimIndent()
+                """.trimIndent()
+            }
             
             val response = deepSeek.chat(
                 DeepSeekRequest(
                     messages = listOf(
-                        DeepSeekMessage("system", "你是一個專業的大學升學顧問，擅長大學比較分析。"),
+                        DeepSeekMessage("system", systemPrompt),
                         DeepSeekMessage("user", prompt)
                     ),
                     temperature = 0.5,

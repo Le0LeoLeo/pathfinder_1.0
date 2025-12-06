@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.firestore.FirebaseFirestore
 import com.youthcareerguide.app.R
+import com.youthcareerguide.app.ai.chatbot.data.model.AssistantType
 import com.youthcareerguide.app.databinding.ActivityAiChatBinding
 import com.youthcareerguide.app.ui.ai_assistant.adapter.ChatMessageAdapter
 import com.youthcareerguide.app.ui.ai_assistant.data.ChatMessage
@@ -22,6 +23,12 @@ import kotlinx.coroutines.launch
 /**
  * AI 聊天對話 Activity
  * 連接到導入的 AI 服務（IntelligentQAService, PriorityResponseService）
+ * 
+ * 🎭 支持四種人設：
+ * - university → EDUCATION (升學諮詢)
+ * - interview → INTERVIEW (模擬面試)
+ * - career_planning → CAREER (職涯規劃)
+ * - career → PSYCHOLOGY (心理輔導)
  */
 class AiChatActivity : AppCompatActivity() {
     
@@ -29,10 +36,21 @@ class AiChatActivity : AppCompatActivity() {
     private val viewModel: AiChatViewModel by viewModels()
     private lateinit var chatAdapter: ChatMessageAdapter
     
+    /** 🎭 當前助手類型 */
+    private lateinit var assistantType: AssistantType
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAiChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        
+        // 🎭 解析助手類型
+        val chatType = intent.getStringExtra("chat_type")
+        assistantType = AssistantType.fromChatType(chatType)
+        android.util.Log.d("AiChatActivity", "🎭 助手類型: ${assistantType.name} (chat_type: $chatType)")
+        
+        // 🎭 設置 ViewModel 的助手類型
+        viewModel.setAssistantType(assistantType)
         
         setupToolbar()
         setupRecyclerView()
@@ -47,8 +65,16 @@ class AiChatActivity : AppCompatActivity() {
     }
     
     private fun setupToolbar() {
-        binding.toolbar.setNavigationOnClickListener {
-            finish()
+        // 🎯 使用 APEX 統一 Header
+        binding.commonHeader.apply {
+            // 顯示返回按鈕
+            findViewById<android.widget.ImageButton>(R.id.btnHeaderBack)?.apply {
+                visibility = android.view.View.VISIBLE
+                setOnClickListener { finish() }
+            }
+            // 🎭 根據助手類型設置標題
+            val title = "${assistantType.iconEmoji} ${assistantType.displayNameZhTw}"
+            findViewById<android.widget.TextView>(R.id.tvHeaderTitle)?.text = title
         }
     }
     
@@ -104,7 +130,7 @@ class AiChatActivity : AppCompatActivity() {
         
         lifecycleScope.launch {
             viewModel.isLoading.collect { isLoading ->
-                binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+                binding.lottieAiThinking.visibility = if (isLoading) View.VISIBLE else View.GONE
                 binding.etMessage.isEnabled = !isLoading
                 binding.btnSend.isEnabled = !isLoading && !binding.etMessage.text.isNullOrBlank()
             }
@@ -156,20 +182,17 @@ class AiChatActivity : AppCompatActivity() {
     
     /**
      * 🆕 處理大學點擊事件
+     * 導航到大學詳情頁面
      */
     private fun handleUniversityClick(universityId: String, universityName: String) {
         android.util.Log.d("AiChatActivity", "🎯 用戶點擊大學: $universityName (ID: $universityId)")
         
-        // 顯示提示
-        // TODO: 實現大學詳情頁面
-        Toast.makeText(this, "大學詳情功能開發中：$universityName", Toast.LENGTH_SHORT).show()
-        
-        // 啟動大學詳情頁面（待實現）
-        // val intent = Intent(this, UniversityDetailActivity::class.java).apply {
-        //     putExtra("universityId", universityId)
-        //     putExtra("universityName", universityName)
-        // }
-        // startActivity(intent)
+        // 啟動大學詳情頁面
+        val intent = Intent(this, com.youthcareerguide.app.ui.university.UniversityDetailActivity::class.java).apply {
+            putExtra("universityId", universityId)
+            putExtra("universityName", universityName)
+        }
+        startActivity(intent)
     }
 }
 

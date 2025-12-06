@@ -7,23 +7,23 @@ import com.youthcareerguide.core.data.database.dao.*
 import com.youthcareerguide.core.data.datasource.MockDataSource
 import com.youthcareerguide.core.data.repository.UserRepository
 import com.youthcareerguide.core.data.repository.impl.UserRepositoryImpl
-// import dagger.Module
-// import dagger.Provides
-// import dagger.hilt.InstallIn
-// import dagger.hilt.android.qualifiers.ApplicationContext
-// import dagger.hilt.components.SingletonComponent
-// import javax.inject.Singleton
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
 /**
- * 資料模組的 Hilt 依賴注入設定 (暫時禁用)
+ * 資料模組的 Hilt 依賴注入設定
  */
-// @Module
-// @InstallIn(SingletonComponent::class)
+@Module
+@InstallIn(SingletonComponent::class)
 object DataModule {
     
-    // @Provides
-    // @Singleton
-    fun provideAppDatabase(/* @ApplicationContext */ context: Context): AppDatabase {
+    @Provides
+    @Singleton
+    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
         return Room.databaseBuilder(
             context.applicationContext,
             AppDatabase::class.java,
@@ -33,24 +33,27 @@ object DataModule {
         .build()
     }
     
-    // @Provides
+    @Provides
     fun provideUserDao(database: AppDatabase): UserDao = database.userDao()
     
-    // @Provides
+    @Provides
     fun provideInterviewDao(database: AppDatabase): InterviewDao = database.interviewDao()
     
-    // @Provides
+    @Provides
+    fun provideInterviewLogDao(database: AppDatabase): InterviewLogDao = database.interviewLogDao()
+    
     // ❌ UniversityDao 已遷移至 Firebase
+    // @Provides
     // fun provideUniversityDao(database: AppDatabase): UniversityDao = database.universityDao()
     
-    // @Provides
+    @Provides
     fun provideResumeDao(database: AppDatabase): ResumeDao = database.resumeDao()
     
-    // @Provides
-    // @Singleton
+    @Provides
+    @Singleton
     fun provideMockDataSource(): MockDataSource = MockDataSource()
     
-    // @Provides
-    // @Singleton
+    @Provides
+    @Singleton
     fun provideUserRepository(userDao: UserDao): UserRepository = UserRepositoryImpl(userDao)
 }

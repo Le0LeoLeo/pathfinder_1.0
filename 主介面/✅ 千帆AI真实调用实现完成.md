@@ -36,7 +36,7 @@ Result.success(
 - ✅ 注入 Android Context 获取 API Key
 - ✅ 使用千帆AI的 **Web Search** 功能进行实时网络搜索
 - ✅ 发送HTTP POST请求到 `https://qianfan.baidubce.com/v2/chat/completions`
-- ✅ 使用模型 `deepseek-v3.1-250821`
+- ✅ 使用模型 `ERNIE-4.5-Turbo`（文心4.5Turbo，DeepSeek作为备用）
 - ✅ 解析AI返回的JSON数据
 - ✅ 完整的错误处理和日志记录
 
@@ -50,7 +50,7 @@ private suspend fun callQianfanAPI(
 ): String = withContext(Dispatchers.IO) {
     // 构建请求
     val requestData = JSONObject().apply {
-        put("model", "deepseek-v3.1-250821")
+        put("model", "ERNIE-4.5-Turbo") // 使用文心4.5Turbo模型
         put("messages", JSONArray().apply {
             put(JSONObject().apply {
                 put("role", "user")
@@ -168,7 +168,7 @@ val prompt = """
 
 ### API配置
 - **URL**: `https://qianfan.baidubce.com/v2/chat/completions`
-- **Model**: `deepseek-v3.1-250821`
+- **Model**: `ERNIE-4.5-Turbo`（文心4.5Turbo）
 - **API Key**: 从 `app/src/main/res/values/strings.xml` 的 `qianfan_api_key` 读取
 - **Web Search**: 启用（`enable: true`）
 - **超时设置**: 连接60秒，读取120秒
@@ -227,7 +227,7 @@ class QianfanAIService @Inject constructor(
    QianfanAIService: 🚀 开始调用千帆AI获取入学信息
    QianfanAIService:    大学: 北京大學, 年份: 2024
    QianfanAIService: 📡 发送千帆API请求...
-   QianfanAIService: 📤 请求数据: {"model":"deepseek-v3.1-250821"...
+   QianfanAIService: 📤 请求数据: {"model":"ERNIE-4.5-Turbo"...
    QianfanAIService: 📥 响应码: 200
    QianfanAIService: 📄 响应内容: {"id":"...
    QianfanAIService: ✅ 千帆AI响应: {...}

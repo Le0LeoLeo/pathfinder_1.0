@@ -1,8 +1,10 @@
 package com.youthcareerguide.feature.assessment.service
 
+import android.content.Context
 import android.util.Log
 import com.youthcareerguide.feature.assessment.data.AssessmentResult
 import com.youthcareerguide.feature.assessment.data.MBTIResult
+import com.youthcareerguide.feature.assessment.utils.AssessmentPromptProvider
 import org.json.JSONObject
 
 /**
@@ -19,7 +21,32 @@ class AssessmentAnalysisService {
      * 構建 MBTI 測評的 AI 分析提示詞
      * 
      * 使用 4 選項李克特量表的詳細結果進行分析
+     * 
+     * @param context 用於獲取當前語言設定
+     * @param mbtiResult MBTI 測評結果
+     * @param assessmentResult 完整測評結果
      */
+    fun buildMBTIAnalysisPrompt(
+        context: Context,
+        mbtiResult: MBTIResult,
+        assessmentResult: AssessmentResult
+    ): String {
+        // 获取 MBTI 类型的标准描述
+        val mbtiTypeDescription = getMBTITypeDescription(mbtiResult.type)
+        
+        // 使用 AssessmentPromptProvider 根據語言設定返回對應的提示詞
+        return AssessmentPromptProvider.buildMBTIAnalysisPrompt(
+            context,
+            mbtiResult,
+            mbtiTypeDescription
+        )
+    }
+    
+    /**
+     * 構建 MBTI 測評的 AI 分析提示詞（不帶 Context，使用繁體中文）
+     * 保留此方法以保持向後兼容
+     */
+    @Deprecated("Use buildMBTIAnalysisPrompt(context, mbtiResult, assessmentResult) instead")
     fun buildMBTIAnalysisPrompt(
         mbtiResult: MBTIResult,
         assessmentResult: AssessmentResult

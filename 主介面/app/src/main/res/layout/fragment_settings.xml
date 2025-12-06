@@ -1,213 +1,499 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    🔧 設定頁面 - 統一使用 activity_main.xml 的 APEX 欄位
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="@color/apex_background"
+    android:fillViewport="true">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:title="@string/nav_settings"
-        android:background="@android:color/transparent"
-        app:titleCentered="true" />
-
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <LinearLayout android:id="@+id/btn_edit_profile" android:background="@drawable/glass_card_background" android:padding="16dp" android:layout_marginBottom="12dp" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
-         <ImageView android:src="@drawable/ic_user_circle" android:layout_marginEnd="16dp" android:layout_width="32dp" android:layout_height="32dp"/>
-         <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-            <TextView android:text="編輯個人資料" style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            <TextView android:id="@+id/tv_edit_profile_desc" android:text="修改您的姓名、年齡、與趣等資料" style="@style/TextAppearance.Material3.BodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-         </LinearLayout>
-         <ImageView android:src="@drawable/ic_chevron_right" android:layout_width="24dp" android:layout_height="24dp"/>
-    </LinearLayout>
-    
-    <LinearLayout android:id="@+id/btn_notification_settings" android:background="@drawable/glass_card_background" android:padding="16dp" android:layout_marginBottom="12dp" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
-         <ImageView android:src="@drawable/ic_bell" android:layout_marginEnd="16dp" android:layout_width="32dp" android:layout_height="32dp"/>
-         <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-            <TextView android:text="通知設定" style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            <TextView android:text="管理應用程式通知" style="@style/TextAppearance.Material3.BodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-         </LinearLayout>
-         <TextView android:text="開發中" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-    </LinearLayout>
-    
-    <LinearLayout android:id="@+id/btn_privacy_settings" android:background="@drawable/glass_card_background" android:padding="16dp" android:layout_marginBottom="12dp" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
-         <ImageView android:src="@drawable/ic_shield" android:layout_marginEnd="16dp" android:layout_width="32dp" android:layout_height="32dp"/>
-         <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-            <TextView android:text="隱私設定" style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            <TextView android:text="管理您的隱私和數據" style="@style/TextAppearance.Material3.BodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-         </LinearLayout>
-         <TextView android:text="開發中" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-    </LinearLayout>
-
-    <!-- 應用程式資訊區塊 -->
     <LinearLayout
-        android:background="@drawable/glass_card_background"
-        android:padding="20dp"
-        android:layout_marginTop="24dp"
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_xl"
+        android:paddingTop="@dimen/spacing_lg"
+        android:paddingBottom="100dp">
+
+        <!-- 用戶資料卡片 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_2xl"
+            app:cardCornerRadius="@dimen/radius_xl"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_xl"
+                android:gravity="center_horizontal">
+
+                <!-- 頭像 -->
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/bg_apex_icon_primary">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_user_circle"
+                        app:tint="@color/white"
+                        android:layout_gravity="center"
+                        android:contentDescription="用戶頭像" />
+
+                </FrameLayout>
+
+                <!-- 用戶名稱 -->
+                <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="使用者"
+                    android:textSize="20sp"
+                    android:textColor="@color/apex_text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginTop="@dimen/spacing_md" />
+
+                <!-- 用戶資訊 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_school"
+                        app:tint="@color/apex_text_tertiary"
+                        android:contentDescription="年級" />
+
+                    <TextView
+                        android:id="@+id/tvUserGrade"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="年級 -"
+                        android:textSize="14sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginStart="4dp" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="12dp"
+                        android:background="@color/apex_text_tertiary"
+                        android:layout_marginHorizontal="@dimen/spacing_sm" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_user"
+                        app:tint="@color/apex_text_tertiary"
+                        android:contentDescription="年齡" />
+
+                    <TextView
+                        android:id="@+id/tvUserAge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="- 歲"
+                        android:textSize="14sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginStart="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- 個人設定區塊標題 -->
         <TextView
-            android:text="應用程式資訊"
-            style="@style/TextAppearance.Material3.TitleLarge"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-        
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
-            <TextView
-                android:text="版本"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:text="1.0.0"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_primary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"/>
-        </LinearLayout>
-        
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
-            <TextView
-                android:text="開發團隊"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:text="Youth Career Guide"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_primary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"/>
-        </LinearLayout>
-        
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <TextView
-                android:text="更新日期"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:text="2024-09-26"
-                style="@style/TextAppearance.Material3.BodyLarge"
-                android:textColor="@color/text_primary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"/>
-        </LinearLayout>
-    </LinearLayout>
+            android:text="個人設定"
+            android:textSize="18sp"
+            android:textColor="@color/apex_text_primary"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="@dimen/spacing_md" />
 
-    <!-- 支援與回饋區塊 -->
-    <LinearLayout
-        android:background="@drawable/glass_card_background"
-        android:padding="20dp"
-        android:layout_marginTop="16dp"
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        <!-- 編輯個人資料 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btn_edit_profile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_edit"
+                    app:tint="@color/apex_accent"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="編輯" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="編輯個人資料"
+                        android:textSize="16sp"
+                        android:textColor="@color/apex_text_primary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <TextView
+                        android:id="@+id/tv_edit_profile_desc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="修改姓名、年齡、年級、興趣、理想大學等"
+                        android:textSize="13sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/apex_text_tertiary"
+                    android:contentDescription="前往" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- 進行 MBTI 測試 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btn_mbti_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_2xl"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_target"
+                    app:tint="@color/apex_primary"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="MBTI" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="進行 MBTI 測試"
+                        android:textSize="16sp"
+                        android:textColor="@color/apex_text_primary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="了解您的性格類型與職業方向"
+                        android:textSize="13sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/apex_text_tertiary"
+                    android:contentDescription="前往" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- 其他設定區塊標題 -->
         <TextView
-            android:text="支援與回饋"
-            style="@style/TextAppearance.Material3.TitleLarge"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-        
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <LinearLayout
-                android:id="@+id/btn_help_center"
-                android:background="@drawable/glass_card_background"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?android:attr/selectableItemBackground"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp">
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
-                    <ImageView
-                        android:src="@drawable/ic_help_circle"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginBottom="8dp"/>
-                    <TextView
-                        android:text="幫助中心"
-                        style="@style/TextAppearance.Material3.TitleSmall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-            </LinearLayout>
-            
-            <LinearLayout
-                android:id="@+id/btn_feedback"
-                android:background="@drawable/glass_card_background"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?android:attr/selectableItemBackground"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp">
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
-                    <ImageView
-                        android:src="@drawable/ic_message_circle"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginBottom="8dp"/>
-                    <TextView
-                        android:text="意見回饋"
-                        style="@style/TextAppearance.Material3.TitleSmall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+            android:text="其他設定"
+            android:textSize="18sp"
+            android:textColor="@color/apex_text_primary"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="@dimen/spacing_md" />
 
-</LinearLayout>
+        <!-- 通知設定 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btn_notification_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface"
+            android:alpha="0.6">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/apex_text_tertiary"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="通知" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="通知設定"
+                        android:textSize="16sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="管理應用程式通知"
+                        android:textSize="13sp"
+                        android:textColor="@color/apex_text_tertiary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="開發中"
+                    android:textSize="12sp"
+                    android:textColor="@color/apex_text_tertiary"
+                    android:fontFamily="@font/inter" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- 隱私設定 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btn_privacy_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_2xl"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface"
+            android:alpha="0.6">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_message_circle"
+                    app:tint="@color/apex_text_tertiary"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="隱私" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="隱私設定"
+                        android:textSize="16sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="管理您的隱私和數據"
+                        android:textSize="13sp"
+                        android:textColor="@color/apex_text_tertiary"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="開發中"
+                    android:textSize="12sp"
+                    android:textColor="@color/apex_text_tertiary"
+                    android:fontFamily="@font/inter" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- 關於區塊標題 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="關於"
+            android:textSize="18sp"
+            android:textColor="@color/apex_text_primary"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="@dimen/spacing_md" />
+
+        <!-- 應用程式資訊卡片 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/apex_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <!-- 版本 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="版本"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1.0.0"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_primary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                </LinearLayout>
+
+                <!-- 開發團隊 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="開發團隊"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Youth Career Guide"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_primary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                </LinearLayout>
+
+                <!-- 更新日期 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="更新日期"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_secondary"
+                        android:fontFamily="@font/inter" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2024-10-27"
+                        android:textSize="15sp"
+                        android:textColor="@color/apex_text_primary"
+                        android:fontFamily="@font/inter_semibold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -485,7 +485,7 @@ fun RecommendedMajorCard(major: RecommendedMajor, rank: Int) {
                 }
                 
                 // 匹配度分數
-                MatchScoreBadge(major.matchScore)
+                MatchScoreBadge(major.matchScore.toDouble())
             }
             
             Spacer(modifier = Modifier.height(12.dp))
@@ -531,16 +531,16 @@ fun RecommendedMajorCard(major: RecommendedMajor, rank: Int) {
 }
 
 /**
- * 匹配度徽章
+ * 匹配度徽章（支持小數分數）
  */
 @Composable
-fun MatchScoreBadge(score: Int) {
+fun MatchScoreBadge(score: Double) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = when {
-            score >= 90 -> Color(0xFF10B981)
-            score >= 80 -> Color(0xFF3B82F6)
-            score >= 70 -> Color(0xFFF59E0B)
+            score >= 90.0 -> Color(0xFF10B981)
+            score >= 80.0 -> Color(0xFF3B82F6)
+            score >= 70.0 -> Color(0xFFF59E0B)
             else -> Color(0xFF6B7280)
         }
     ) {
@@ -556,12 +556,23 @@ fun MatchScoreBadge(score: Int) {
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = "$score%",
+                text = "${formatScore(score)}%",
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp
             )
         }
+    }
+}
+
+/**
+ * 格式化分數顯示（如果是整數則不顯示小數點，否則顯示一位小數）
+ */
+private fun formatScore(score: Double): String {
+    return if (score % 1.0 == 0.0) {
+        score.toInt().toString()
+    } else {
+        String.format("%.1f", score)
     }
 }
 

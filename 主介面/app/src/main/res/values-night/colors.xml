@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式顏色 -->
+    
+    <!-- 灰階 (反轉用於深色模式) -->
+    <color name="gray_50">#1A1A1A</color>
+    <color name="gray_100">#2A2A2A</color>
+    <color name="gray_200">#3A3A3A</color>
+    <color name="gray_300">#4A4A4A</color>
+    <color name="gray_400">#9CA3AF</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_600">#374151</color>
+    <color name="gray_700">#D1D5DB</color>
+    <color name="gray_800">#E5E7EB</color>
+    <color name="gray_900">#F9FAFB</color>
+    
+    <!-- 白色和黑色 -->
+    <color name="white">#1A1A1A</color>
+    <color name="black">#FFFFFF</color>
+    
+    <!-- 保持漸變和強調色不變 -->
+    
+    <!-- Resume Glass Effect Colors (Amber/Orange theme) - Same as light mode -->
+    <color name="glass_resume_20">#33F59E0B</color>
+    <color name="glass_resume_30">#4DF59E0B</color>
+    <color name="glass_resume_40">#66F59E0B</color>
+    <color name="glass_resume_50">#80F59E0B</color>
+    <color name="glass_resume_60">#99F59E0B</color>
+    <color name="glass_resume_70">#B3F59E0B</color>
+    <color name="glass_resume_80">#CCF59E0B</color>
+    
+    <!-- Resume Solid Colors - Adjusted for dark mode -->
+    <color name="solid_button_resume">#F59E0B</color>
+    <color name="solid_button_resume_stroke">#FCD34D</color>
+    <color name="solid_card_background">#2A1F0A</color>
+    <color name="solid_card_stroke">#F59E0B</color>
+    
+    <!-- Additional Colors - Dark mode -->
+    <color name="primary_variant">#60A5FA</color>
+    <color name="button_success_light">#34D399</color>
+    <color name="glass_card_background">#33000000</color>
+	
+	<!-- 背景色（隨系統深色模式） -->
+	<color name="background">#121212</color>
+</resources>
+
+

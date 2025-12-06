@@ -2,8 +2,10 @@ package com.youthcareerguide.app.di
 
 import android.content.Context
 import com.google.firebase.firestore.FirebaseFirestore
+import com.youthcareerguide.core.data.di.DataModule
 import com.youthcareerguide.core.data.firebase.FirebaseUniversityRepository
 import com.youthcareerguide.core.data.repository.UniversityRepository
+import com.youthcareerguide.core.data.repository.impl.UserRepositoryImpl
 
 /**
  * Repository 提供者（替代 Hilt 依賴注入）
@@ -37,9 +39,16 @@ object RepositoryProvider {
      */
     fun getUniversityRepository(context: Context): UniversityRepository {
         return universityRepository ?: synchronized(this) {
-            universityRepository ?: UniversityRepository(
-                getFirebaseUniversityRepository(context)
-            ).also { universityRepository = it }
+            universityRepository ?: run {
+                val database = DataModule.provideAppDatabase(context.applicationContext)
+                val userDao = database.userDao()
+                val userRepository = UserRepositoryImpl(userDao)
+                UniversityRepository(
+                    getFirebaseUniversityRepository(context),
+                    context.applicationContext,
+                    userRepository
+                )
+            }.also { universityRepository = it }
         }
     }
     

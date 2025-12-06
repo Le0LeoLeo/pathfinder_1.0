@@ -1,268 +1,453 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">青少年職涯指南</string>
+    <string name="app_name">APEX導師</string>
+    <string name="app_name_display">APEX導師</string>
+    <string name="app_subtitle">升學與職涯規劃助手</string>
     
-    <!-- 導航標籤 -->
-    <string name="nav_home">首頁</string>
+    <!-- Tab Labels -->
+    <string name="tab_ai">AI助手</string>
+    <string name="tab_interview">面試</string>
+    <string name="tab_home">主頁</string>
+    <string name="tab_university">大學</string>
+    <string name="tab_settings">設定</string>
+    
+    <!-- Navigation Labels -->
+    <string name="nav_home">主頁</string>
     <string name="nav_interview">面試</string>
     <string name="nav_resume">履歷</string>
-    <string name="nav_assistant">助手</string>
+    <string name="nav_assistant">AI助手</string>
     <string name="nav_university">大學</string>
-    <string name="nav_certification">認證</string>
     <string name="nav_settings">設定</string>
     
-    <!-- 首頁 -->
-    <string name="home_date">9月26日 週五</string>
-    <string name="home_welcome">歡迎回來，李大仁！</string>
-    <string name="home_subtitle">準備好探索你的職涯道路了嗎？</string>
-    <string name="home_quick_features">快速功能</string>
-    <string name="home_interview_test">面試測試</string>
-    <string name="home_ai_assistant">AI 助手</string>
-    <string name="home_university_data">大學資料</string>
-    <string name="home_recent_activity">最新動態</string>
-    <string name="home_learning_progress">學習進度</string>
+    <!-- Home Page -->
+    <string name="greeting_badge">週五</string>
+    <string name="greeting_title">歡迎回來</string>
+    <string name="greeting_subtitle">準備好規劃你的職涯道路了嗎？</string>
     
-    <!-- 快速功能 -->
-    <string name="quick_action_interview">面試測試</string>
-    <string name="quick_action_resume">履歷編寫</string>
-    <string name="quick_action_ai">AI 助手</string>
-    <string name="quick_action_university">大學資料</string>
+    <string name="quick_actions">快速功能</string>
+    <string name="action_interview">面試練習</string>
+    <string name="action_ai">AI 諮詢</string>
+    <string name="action_university">大學查詢</string>
+    <string name="action_settings">設定</string>
     
-    <!-- 快速功能 Emoji -->
-    <string name="emoji_interview">📊</string>
-    <string name="emoji_resume">📄</string>
-    <string name="emoji_ai">🤖</string>
-    <string name="emoji_university">🎓</string>
-    <string name="emoji_web">🌐</string>
-    <string name="emoji_book">📚</string>
-    <string name="emoji_edit">📝</string>
+    <string name="stats_title">使用統計</string>
+    <string name="stat_interview_count">面試次數</string>
+    <string name="stat_average_score">平均分數</string>
+    <string name="stat_days_used">使用天數</string>
     
-    <!-- 快速功能背景颜色 -->
-    <string name="color_interview_bg">#f7e6ff</string>
-    <string name="color_resume_bg">#e5f6e8</string>
-    <string name="color_ai_bg">#fffbe6</string>
-    <string name="color_university_bg">#e6f7ff</string>
+    <string name="news_title">最新資訊</string>
+    <string name="news_1_tag">升學資訊</string>
+    <string name="news_1_title">2025 大學申請重點</string>
+    <string name="news_1_subtitle">新增科系與招生調整</string>
+    <string name="news_2_tag">職涯趨勢</string>
+    <string name="news_2_title">科技業人才需求</string>
+    <string name="news_2_subtitle">職缺成長趨勢分析</string>
+    <string name="news_3_tag">實習資訊</string>
+    <string name="news_3_title">暑期實習機會</string>
+    <string name="news_3_subtitle">申請時程與準備</string>
     
-    <!-- 最新动态 -->
-    <string name="activity_interview_complete">完成面試測試</string>
-    <string name="activity_interview_detail">軟體工程師面試題目</string>
-    <string name="activity_university_browse">瀏覽大學資料</string>
-    <string name="activity_university_detail">國立台灣大學資訊工程系</string>
-    <string name="activity_resume_update">更新履歷</string>
-    <string name="activity_resume_detail">軟體工程師履歷範本</string>
+    <string name="daily_tip_title">每日提醒</string>
+    <string name="daily_tip_content">面試時保持自信，展現學習能力比完美答案更重要</string>
     
-    <!-- 时间显示 -->
-    <string name="time_today">今天</string>
-    <string name="time_days_ago">%d天前</string>
-    <string name="time_1_day_ago">1天前</string>
+    <string name="recent_activities">最近動態</string>
+    <string name="activity_1_title">完成面試測試</string>
+    <string name="activity_1_subtitle">獲得 85 分</string>
+    <string name="activity_1_time">2天前</string>
+    <string name="activity_2_title">查看台灣大學</string>
+    <string name="activity_2_subtitle">瀏覽學校資訊</string>
+    <string name="activity_2_time">3天前</string>
     
-    <!-- 通用 -->
-    <string name="loading">載入中...</string>
-    <string name="error">發生錯誤</string>
-    <string name="retry">重試</string>
+    <!-- AI Assistant Page -->
+    <string name="ai_page_title">AI 職涯助手</string>
+    <string name="ai_page_subtitle">選擇一個 AI 服務開始對話</string>
+    <string name="ai_chat_title">開始對話</string>
+    <string name="ai_templates">常用問題</string>
+    <string name="ai_history">聊天記錄</string>
+    
+    <!-- AI Assistant Cards -->
+    <string name="ai_card_career_title">心理輔導</string>
+    <string name="ai_card_career_desc">獲取個性化的職業發展建議</string>
+    <string name="ai_card_interview_title">面試準備</string>
+    <string name="ai_card_interview_desc">AI 輔助面試練習和建議</string>
+    <string name="ai_card_university_title">大學選擇</string>
+    <string name="ai_card_university_desc">根據興趣和能力推薦適合的大學</string>
+    <string name="ai_card_career_planning_title">職涯規劃</string>
+    <string name="ai_card_career_planning_desc">制定長期的職涯發展計劃</string>
+    
+    <!-- AI Chat Welcome Message -->
+    <string name="ai_welcome_message">您好！我是您的智能升學助手 🎓\n\n我可以幫助您：\n• 提供大學和專業建議\n• 解答升學相關問題\n• 分析您的興趣和性格\n• 規劃學習路徑\n\n請問您有什麼問題嗎？</string>
+    <string name="ai_error_message">抱歉，我遇到了一些問題。請稍後再試。\n\n錯誤信息：%1$s</string>
+    <string name="ai_unknown_error">未知錯誤</string>
+    <string name="ai_chat_sender_interviewer">面試官</string>
+    <string name="ai_error_label">⚠️ 錯誤</string>
+    
+    <!-- Interview Page -->
+    <string name="interview_title">面試練習</string>
+    <string name="interview_interview_title">面試練習</string>
+    <string name="interview_subtitle">透過AI面試練習，提升你的面試技巧</string>
+    <string name="interview_features_title">功能亮點</string>
+    <string name="interview_features_body">透過多輪互動問題、即時情緒偵測與AI語音回饋，打造最貼近實戰的面試體驗。</string>
+    <string name="interview_start_button">開始AI面試</string>
+    <string name="interview_mode_test_title">測試模式</string>
+    <string name="interview_mode_test_desc">顯示即時建議，評分較友善，適合練習與熟悉流程</string>
+    <string name="interview_mode_real_title">真實模式</string>
+    <string name="interview_mode_real_desc">不顯示即時建議，評分更嚴格，貼近真實面試</string>
+    <string name="interview_disclaimer">面試過程會使用語音錄製與情緒分析，僅用於個人練習與回饋。</string>
+    <string name="interview_start">開始面試</string>
+    <string name="interview_start_desc">開始一場AI模擬面試，練習你的回答技巧</string>
+    <string name="interview_history">歷史記錄</string>
+    <string name="interview_history_desc">查看過往的面試記錄與評分</string>
+    <string name="interview_settings">面試設定</string>
+    <string name="interview_settings_desc">調整面試難度與偏好設定</string>
+    <string name="interview_tts_settings">語音(TTS)設定</string>
+    <string name="interview_test_score">測試評分</string>
+    <string name="interview_test_score_desc">查看你的面試能力評分</string>
+    <string name="interview_tips">面試技巧</string>
+    <string name="survey_title">用戶調查</string>
+    <string name="survey_subtitle">填寫背景資訊，獲得更貼近你的面試內容</string>
+    <string name="survey_name_hint">姓名</string>
+    <string name="survey_profession_hint">目前專業 / 職稱</string>
+    <string name="survey_experience_hint">工作或實習經驗</string>
+    <string name="survey_education_hint">教育背景</string>
+    <string name="survey_skills_hint">技能與專長</string>
+    <string name="survey_target_position_hint">目標職位</string>
+    <string name="survey_company_type_hint">偏好的公司類型</string>
+    <string name="survey_interview_type_hint">期望的面試類型</string>
+    <string name="survey_difficulty_hint">面試難度偏好</string>
+    <string name="survey_focus_areas_hint">希望重點關注的面試主題</string>
+    <string name="survey_skip">跳過</string>
+    <string name="survey_start_interview">開始面試</string>
+    <string name="interview_profile_required">請先完成個人資料填寫，包括興趣領域和理想大學</string>
+    <string name="interview_default_user">訪客</string>
+    <string name="interview_default_interests">未設定</string>
+    <string name="interview_default_university">未設定</string>
+    <string name="interview_ai_speaking">AI正在說話，請稍候</string>
+    <string name="interview_start_failed">開始面試失敗：%1$s</string>
+    <string name="interview_welcome_message">歡迎來到AI面試練習！準備好開始了嗎？</string>
+    <string name="interview_avatar_speaking">AI正在說話...</string>
+    <string name="interview_dialogue_placeholder">對話記錄將顯示在這裡</string>
+    <string name="interview_interviewer">面試官</string>
+    <string name="interview_candidate">候選人</string>
+    <string name="interview_ai_response">AI回應</string>
+    <string name="interview_emotion">情緒</string>
+    <string name="interview_candidate_info_not_provided">候選人資訊未提供</string>
+    
+    <!-- Interview Difficulty Dialog -->
+    <string name="interview_select_difficulty">選擇測試難度</string>
+    <string name="interview_select_language">選擇語言</string>
+    <string name="interview_difficulty_hint">難度越高，體驗越接近真實模式</string>
+    <string name="interview_difficulty_easy">簡單</string>
+    <string name="interview_difficulty_medium">標準</string>
+    <string name="interview_difficulty_hard">困難</string>
+    <string name="interview_real_mode_hint">真實模式將依據所選語言進行語音辨識與題目生成。</string>
+    <string name="interview_start_button_text">開始</string>
+    <string name="interview_language_mandarin">普通話</string>
+    <string name="interview_language_cantonese">粵語</string>
+    <string name="interview_language_english">English</string>
+    
+    <!-- Interview Status Messages (TTS/Recording states) -->
+    <string name="interview_status_idle">🎤 點擊開始錄音</string>
+    <string name="interview_status_recording">🔴 錄音中…點擊停止</string>
+    <string name="interview_status_recording_error">❌ 錄音失敗，請重試</string>
+    <string name="interview_status_review_complete">✅ 錄音完成，請試聽後確認或重錄</string>
+    <string name="interview_status_play_recording">▶️ 試聽</string>
+    <string name="interview_status_stop_recording">⏸️ 停止</string>
+    <string name="interview_status_playing_preview">🔊 正在播放錄音…</string>
+    <string name="interview_status_stt_loading">🔄 正在識別語音…</string>
+    <string name="interview_status_stt_retry_pending">⏳ 伺服器繁忙，請稍後重試</string>
+    <string name="interview_status_text_review">📝 請確認識別結果</string>
+    <string name="interview_status_processing">⏳ 正在生成 AI 回應…</string>
+    <string name="interview_status_tts_speaking">🔊 面試官正在說話，請等待…</string>
+    <string name="interview_status_question_finished">✅ 問題播放完成，請開始回答…</string>
+    <string name="interview_status_asking">🎤 面試官正在提問…</string>
+    <string name="interview_status_generating_question">AI正在生成個性化問題…</string>
+    <string name="interview_status_speaking">面試官正在說話…</string>
+    <string name="interview_status_ready">準備開始</string>
+    <string name="interview_status_rerecord">🎤 請重新錄音回答問題</string>
+    <string name="interview_label_interviewer">面試官</string>
+    <string name="interview_label_candidate">你</string>
+    <string name="interview_label_system">系統</string>
+    <string name="interview_label_ai_feedback">AI反饋</string>
+    <string name="interview_label_mock_interview">模擬面試</string>
+    <string name="interview_label_test_mode">測試模式</string>
+    <string name="interview_label_real_mode">真實模式</string>
+    <string name="interview_part1_intro">PART 1: 自我介紹</string>
+    <string name="interview_part2_academic">PART 2: 學術與學習</string>
+    <string name="interview_part3_activity">PART 3: 課外活動與領導力</string>
+    <string name="interview_part4_current_affairs">PART 4: 時事與社會議題</string>
+    <string name="interview_part5_personality">PART 5: 個人特質與抗壓</string>
+    <string name="interview_part6_future">PART 6: 未來規劃與價值觀</string>
+    <string name="interview_part7_scenario">PART 7: 開放式情境題</string>
+    <string name="interview_part8_ending">PART 8: 結束語</string>
+    <string name="interview_ending_message">今天先到這裡，點擊結束。</string>
+    <string name="interview_welcome">歡迎參加模擬面試！我是您的AI面試官。請準備好回答問題，我們現在開始。</string>
+    
+    <!-- Interview Additional Strings -->
+    <string name="interview_language_indicator">語言：%1$s</string>
+    <string name="interview_recording_started">錄音已開始</string>
+    <string name="interview_recording_permission_required">需要錄音權限</string>
+    <string name="interview_recording_too_short">錄音時間太短或檔案無效</string>
+    <string name="interview_recording_cancelled">已取消錄音，請重新錄製</string>
+    <string name="interview_playback_failed">播放失敗</string>
+    <string name="interview_stt_recognizing">🔄 正在識別語音...</string>
+    <string name="interview_stt_complete">✅ 語音識別完成，請確認以下文字是否正確：</string>
+    <string name="interview_stt_failed">語音識別失敗</string>
+    <string name="interview_stt_retry">🔄 正在重新識別語音...</string>
+    <string name="interview_stt_server_busy">⏳ 伺服器繁忙，正在排隊中。請點擊「重試」按鈕再次識別。</string>
+    <string name="interview_stt_file_lost">❌ 錄音檔案已遺失，請重新錄音</string>
+    <string name="interview_please_rerecord">🎤 請重新錄音</string>
+    <string name="interview_generating_ai_response">🤖 正在生成AI回應...</string>
+    <string name="interview_realtime_suggestion_title">💡 即時建議</string>
+    <string name="interview_realtime_suggestion_loading">即時建議生成中...</string>
+    <string name="interview_no_realtime_suggestion">暫無即時建議</string>
+    <string name="interview_ai_thinking">🧠 AI正在構思...（流式）</string>
+    <string name="interview_question_tip">想想：開場交代背景，分享一個實例，最後點出學到的重點。</string>
+    <string name="interview_question_guidance_loading">📝 正在為你整理答題方向…</string>
+    <string name="interview_secondary_placeholder">稍後將顯示其他資訊</string>
+    <string name="interview_all_permissions_granted">所有權限已授予</string>
+    <string name="interview_permission_required">需要必要權限才能正常使用應用</string>
+    <string name="interview_audio_permission_required">需要錄音權限才能進行面試</string>
+    <string name="interview_start_failed_generic">啟動面試失敗</string>
+    <string name="interview_end_failed">結束面試失敗</string>
+    <string name="interview_timer_up">⏰ 時間已到（10分鐘）！</string>
+    <string name="interview_auto_end_message">面試時間已超過10分鐘，自動結束面試</string>
+    <string name="interview_timer_format">⏰ 剩餘時間: %1$02d:%2$02d</string>
+    <string name="interview_high_pressure_submitted">⚡ 錄音已提交，正在處理...</string>
+    <string name="interview_recording_complete">錄音已完成，請試聽確認</string>
+    <string name="interview_speech_paused">語音已暫停</string>
+    <string name="interview_next_question">✅ 已切換到下一題</string>
+    <string name="interview_ai_response_complete">✅ AI回應播放完成</string>
+    <string name="interview_question_play_complete">✅ 問題播放完成，請開始回答...</string>
+    <string name="interview_question_play_failed">⚠️ 問題播放失敗，但文字已顯示，請開始回答...</string>
+    <string name="interview_response_play_failed">⚠️ AI回應播放失敗，但文字已顯示</string>
+    <string name="interview_response_play_error">❌ 播放回應異常</string>
+    <string name="interview_tts_male">男聲</string>
+    <string name="interview_tts_female">女聲</string>
+    <string name="interview_api_setting_success">百度API密鑰設置完成</string>
+    <string name="interview_api_not_configured">API密鑰未配置，使用模擬模式</string>
+    <string name="interview_grade_elementary">小學%1$d年級</string>
+    <string name="interview_grade_junior">國中%1$d年級</string>
+    <string name="interview_grade_senior">高中%1$d年級</string>
+    <string name="interview_grade_student">學生</string>
+    <string name="interview_backup_question_loading">AI 正在生成備用題目...</string>
+    <string name="interview_backup_question_retry">AI 正在重新生成題目... (%1$d/%2$d)</string>
+    <string name="interview_question_unavailable">AI 暫時無法生成題目，請稍候再試。</string>
+    <string name="interview_question_unavailable_system">目前 AI 無法提供新的題目，請稍後再嘗試。</string>
+    <string name="interview_system_prompt">系統提示</string>
+    
+    <!-- Final Summary Strings -->
+    <string name="final_summary_title">面試總結</string>
+    <string name="final_summary_loading">正在生成面試總結與總評分...</string>
+    <string name="final_summary_failed">無法生成總結：%1$s</string>
+    <string name="final_summary_error">生成總結異常：%1$s</string>
+    <string name="final_summary_copied">已複製到剪貼簿</string>
+    <string name="final_summary_total_score">總評分：</string>
+    <string name="final_summary_part_scores">各部分評分：</string>
+    <string name="final_summary_comparison">📊 與上次評分對比：</string>
+    <string name="final_summary_improved">✅ 有進步的部分：</string>
+    <string name="final_summary_declined">⚠️ 仍需改進的部分：</string>
+    <string name="final_summary_unchanged">➡️ 保持穩定的部分：</string>
+    <string name="final_summary_strengths">優勢：</string>
+    <string name="final_summary_weaknesses">不足：</string>
+    <string name="final_summary_suggestions">建議：</string>
+    <string name="final_summary_keep">保持</string>
+    
+    <!-- User Survey Dialogs -->
+    <string name="survey_skip_title">跳過調查</string>
+    <string name="survey_skip_message">跳過調查將使用預設設定開始面試，您確定要跳過嗎？</string>
+    <string name="survey_confirm">確定</string>
+    <string name="survey_cancel">取消</string>
+    <string name="survey_start_title">開始面試</string>
+    <string name="survey_start_message">將根據您的背景資訊生成個人化面試問題，確定開始嗎？</string>
+    <string name="survey_start_confirm">開始</string>
+    <string name="survey_incomplete">請至少填寫姓名、專業、經驗和目標職位</string>
+    <string name="survey_exit_title">退出調查</string>
+    <string name="survey_exit_message">確定要退出調查嗎？未保存的資訊將遺失。</string>
+    <string name="survey_exit_confirm">退出</string>
+    <string name="survey_default_name">用戶</string>
+    <string name="survey_default_profession">通用</string>
+    <string name="survey_default_experience">不限</string>
+    <string name="survey_default_position">通用職位</string>
+    
+    <!-- Settings Activity Strings -->
+    <string name="settings_api_incomplete">請填寫完整的API資訊</string>
+    <string name="settings_saved">設定已保存</string>
+    <string name="settings_api_first">請先填寫API資訊</string>
+    <string name="settings_tts_test_text">這是語音測試，如果您能聽到這段話，說明設定正確。</string>
+    <string name="settings_tts_test_success">語音測試成功</string>
+    <string name="settings_tts_test_failed">語音測試失敗：%1$s</string>
+    <string name="settings_test_failed">測試失敗：%1$s</string>
+    <string name="settings_reset">設定已重置</string>
+    
+    <!-- University Page -->
+    <string name="university_title">大學資訊</string>
+    <string name="university_search">搜尋大學</string>
+    <string name="university_favorite">我的收藏</string>
+    
+    <!-- Settings Page -->
+    <string name="settings_title">設定</string>
+    <string name="settings_profile">個人資料</string>
+    <string name="settings_notifications">通知</string>
+    <string name="settings_privacy">隱私</string>
+    <string name="settings_about">關於</string>
+    <string name="tts_settings_title">語音設定</string>
+    <string name="tts_rate">語速</string>
+    <string name="tts_pitch">音調</string>
+    <string name="tts_volume">音量</string>
+    <string name="tts_gender">性別（發音人）</string>
+    <string name="tts_female">女聲</string>
+    <string name="tts_male">男聲</string>
+    <string name="tts_settings_saved">已儲存語音設定</string>
+    
+    <!-- Common -->
+    <string name="search">搜尋</string>
     <string name="cancel">取消</string>
     <string name="confirm">確認</string>
     <string name="save">儲存</string>
     <string name="edit">編輯</string>
     <string name="delete">刪除</string>
-    <string name="search">搜尋</string>
-    <string name="filter">篩選</string>
     
-    <!-- 錯誤訊息 -->
-    <string name="error_network">網路連線錯誤</string>
-    <string name="error_server">伺服器錯誤</string>
-    <string name="error_unknown">未知錯誤</string>
-    <string name="error_user_not_found">用戶不存在</string>
+    <!-- Time Strings -->
+    <string name="time_today">今天</string>
+    <string name="time_1_day_ago">1天前</string>
+    <string name="time_days_ago">%1$d天前</string>
     
-    <!-- 面試相關 -->
-    <string name="interview_title">智能面試助手</string>
-    <string name="interview_subtitle">AI 驅動的面試練習平台</string>
-    <string name="interview_start">開始面試</string>
-    <string name="interview_start_desc">開始一次新的 AI 模擬面試練習</string>
-    <string name="interview_history">面試記錄</string>
-    <string name="interview_history_desc">查看歷史記錄和表現分析</string>
-    <string name="interview_settings">面試設定</string>
-    <string name="interview_settings_desc">配置語音、AI 和個性化設定</string>
-    <string name="interview_continue">繼續測試</string>
-    <string name="interview_result">查看結果</string>
-    <string name="interview_score">分數：%1$d/%2$d</string>
+    <!-- Registration -->
+    <string name="register_welcome_title">歡迎使用 APEX導師！</string>
+    <string name="register_welcome_subtitle">請填寫以下資訊來建立您的個人檔案</string>
+    <string name="register_edit_title">編輯個人資料</string>
+    <string name="register_edit_subtitle">修改您的個人資訊</string>
+    <string name="register_name">姓名</string>
+    <string name="register_age">年齡</string>
+    <string name="register_grade">年級</string>
+    <string name="register_grade_hint">請選擇年級</string>
+    <string name="register_interests">興趣（可選）</string>
+    <string name="register_dream_university">理想大學（可選）</string>
+    <string name="register_dream_major">理想學科/專業（可選）</string>
+    <string name="register_university_budget">預估大學預算（可選）</string>
+    <string name="register_financial_capability">家庭經濟能力（可選）</string>
+    <string name="register_city">城市（可選）</string>
+    <string name="register_button">開始使用</string>
+    <string name="register_button_edit">保存修改</string>
     
+    <!-- Grade Options -->
+    <string name="grade_high_school_1">高中一年級</string>
+    <string name="grade_high_school_2">高中二年級</string>
+    <string name="grade_high_school_3">高中三年級</string>
+    <string name="grade_university_1">大學一年級</string>
+    <string name="grade_university_2">大學二年級</string>
+    <string name="grade_university_3">大學三年級</string>
+    <string name="grade_university_4">大學四年級</string>
     
-    <!-- AI 助手相關 -->
-    <string name="ai_title">AI 助手</string>
-    <string name="ai_chat">開始對話</string>
-    <string name="ai_analysis">興趣分析</string>
-    <string name="ai_recommendations">職涯建議</string>
+    <!-- Validation Errors -->
+    <string name="error_name_required">請輸入姓名</string>
+    <string name="error_name_length">姓名至少需要2個字符</string>
+    <string name="error_age_required">請輸入年齡</string>
+    <string name="error_age_invalid">請輸入有效的年齡</string>
+    <string name="error_age_range">年齡必須在15-25歲之間（高中到大學階段）</string>
+    <string name="error_grade_required">請選擇年級</string>
     
-    <!-- 大學相關 -->
-    <string name="university_title">大學資料</string>
-    <string name="university_search">搜尋大學</string>
-    <string name="university_departments">科系介紹</string>
-    <string name="university_requirements">入學要求</string>
-    
-    <!-- 設定相關 -->
-    <string name="settings_title">設定</string>
-    <string name="settings_profile">個人資料</string>
-    <string name="settings_preferences">偏好設定</string>
-    <string name="settings_about">關於我們</string>
-    <string name="settings_help">幫助中心</string>
-    
-    <!-- 面試功能相關 -->
-    <string name="interview_welcome_title">歡迎使用智能面試助手</string>
-    <string name="interview_welcome_subtitle">AI驅動的面試練習平台</string>
-    <string name="interview_start_interview">開始面試</string>
-    
-    <!-- 面試界面 -->
-    <string name="interview_interview_title">模擬面試</string>
-    <string name="interview_speak_now">請開始說話...</string>
-    <string name="interview_listening">正在聆聽...</string>
-    <string name="interview_processing">AI正在思考...</string>
-    <string name="interview_avatar_speaking">面試官正在說話</string>
-    <string name="interview_end_interview">結束面試</string>
-    <string name="interview_pause_interview">暫停</string>
-    <string name="interview_continue_interview">繼續</string>
-    
-    <!-- 面試介面額外字符串 -->
-    <string name="interview_profile_required">請先在個人資料中填寫興趣和理想大學，才能使用面試功能</string>
-    <string name="interview_enter">進入</string>
-    <string name="interview_test_score">測試評分介面</string>
-    <string name="interview_test_score_desc">測試面試評分結果介面</string>
-    
-    <!-- 面試對話相關 -->
-    <string name="interview_ai_speaking">AI正在說話，請稍等...</string>
-    <string name="interview_start_failed">啟動面試失敗：%s</string>
-    <string name="interview_welcome_message">歡迎參加模擬面試！我是您的AI面試官。請準備好回答問題，我們現在開始。</string>
-    <string name="interview_dialogue_placeholder">💬 對話將在這裡顯示</string>
-    <string name="interview_interviewer">面試官</string>
-    <string name="interview_candidate">求職者</string>
-    <string name="interview_ai_response">AI回應</string>
-    <string name="interview_emotion">情緒</string>
-    
-    <!-- 面試默認值 -->
-    <string name="interview_default_user">用戶</string>
-    <string name="interview_default_interests">通用</string>
-    <string name="interview_default_university">理想大學</string>
-    
-    <!-- 面試評分相關 -->
-    <string name="interview_candidate_info_not_provided">候選人背景資訊未提供</string>
-    <string name="interview_default_detailed_feedback">基於實際表現的詳細評價，包含具體分析</string>
-    <string name="interview_default_strength_1">具體優點1</string>
-    <string name="interview_default_strength_2">具體優點2</string>
-    <string name="interview_default_strength_3">具體優點3</string>
-    <string name="interview_default_improvement_1">具體改進建議1</string>
-    <string name="interview_default_improvement_2">具體改進建議2</string>
-    <string name="interview_default_improvement_3">具體改進建議3</string>
-    <string name="interview_default_recommendation">針對性的總體建議和發展方向</string>
-    <string name="interview_default_scoring_reason">評分理由說明，解釋各維度分數的依據</string>
-    
-    <!-- 情緒檢測 -->
-    <string name="interview_emotion_confident">自信</string>
-    <string name="interview_emotion_nervous">緊張</string>
-    <string name="interview_emotion_excited">興奮</string>
-    <string name="interview_emotion_neutral">平靜</string>
-    
-    <!-- 設置界面 -->
-    <string name="interview_settings_title">設置</string>
-    <string name="interview_api_settings">API設置</string>
-    <string name="interview_voice_settings">語音設置</string>
-    <string name="interview_avatar_settings">頭像設置</string>
-    <string name="interview_baidu_api_key_label">百度API密鑰</string>
-    <string name="interview_baidu_secret_key_label">百度Secret密鑰</string>
-    <string name="interview_voice_speed">語音速度</string>
-    <string name="interview_voice_pitch">語音音調</string>
-    <string name="interview_voice_gender">語音性別</string>
-    <string name="interview_male_voice">男聲</string>
-    <string name="interview_female_voice">女聲</string>
-    
-    <!-- 錯誤資訊 -->
-    <string name="interview_error_network">網路連接失敗</string>
-    <string name="interview_error_api_key">API密鑰無效</string>
-    <string name="interview_error_microphone">麥克風權限被拒絕</string>
-    <string name="interview_error_tts">語音合成失敗</string>
-    <string name="interview_error_emotion_detection">情緒檢測失敗</string>
-    <string name="interview_error_tts_failed">語音服務暫時不可用，將使用文字顯示。</string>
-    <string name="interview_error_asr_failed">語音識別失敗，請重新錄音或使用文字輸入。</string>
-    <string name="interview_error_ai_service_unavailable">AI服務暫時不可用，請稍後重試。</string>
-    <string name="interview_error_general_fallback">發生未知錯誤，請稍後重試。</string>
-    
-    <!-- 成功資訊 -->
-    <string name="interview_success_api_connected">API連接成功</string>
-    <string name="interview_success_voice_ready">語音系統就緒</string>
-    <string name="interview_success_emotion_detected">情緒檢測成功</string>
-    
-    <!-- 按鈕 -->
-    <string name="interview_btn_retry">重試</string>
-    <string name="interview_btn_ok">確定</string>
-    <string name="interview_btn_cancel">取消</string>
-    <string name="interview_btn_save">儲存</string>
-    <string name="interview_btn_test">測試</string>
-    
-    <!-- 百度AI開放平台API配置 -->
+    <!-- API Keys (From successful project) -->
     <string name="baidu_app_id">119491055</string>
     <string name="baidu_api_key">MzakylxwMs22DzBMokLqZvAN</string>
     <string name="baidu_secret_key">FvFP2IZMErVOMyXqgQEXKDUdA9RFbG75</string>
-    
-    <!-- API端點配置 -->
-    <string name="baidu_token_url">https://aip.baidubce.com/oauth/2.0/token</string>
-    <string name="baidu_speech_recognition_url">http://vop.baidu.com/server_api</string>
-    <string name="baidu_text_to_speech_url">http://tsn.baidu.com/text2audio</string>
-    <string name="baidu_chat_completion_url">https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/completions_pro</string>
-    
-    <!-- 語音識別配置 -->
-    <string name="speech_format">pcm</string>
-    <string name="speech_rate">16000</string>
-    <string name="speech_channel">1</string>
-    <string name="speech_dev_pid">1537</string>
-    
-    <!-- 語音合成配置 -->
-    <string name="tts_language">zh</string>
-    <string name="tts_client_type">1</string>
-    <string name="tts_audio_format">3</string>
-    <string name="tts_speed">5</string>
-    <string name="tts_pitch">5</string>
-    <string name="tts_volume">5</string>
-    <string name="tts_speaker">0</string>
-    
-    <!-- 文心一言ERNIE 4.0配置 -->
-    <string name="ernie_model">ERNIE-4.0-8K</string>
-    <string name="ernie_temperature">0.7</string>
-    <string name="ernie_max_tokens">2000</string>
-    <string name="ernie_top_p">0.8</string>
-    <string name="ernie_penalty_score">1.0</string>
-
-    <!-- 文心一言认证配置 (使用access_token) -->
-    <string name="use_access_token_auth">true</string>
-    
-    <!-- 百度千帆API配置 - 根据成功案例 -->
     <string name="qianfan_api_key">bce-v3/ALTAK-ujQFLeNrekvVqtoSjmoTC/339cc1ef4a0ee8ad295c3b2e31d66712aee57980</string>
     <string name="qianfan_secret_key">c249677ed66c4276b29e798ba0cd45b4</string>
-    <string name="qianfan_base_url">https://qianfan.baidubce.com/</string>
-    <string name="qianfan_model">deepseek-v3.1-250821</string>
-    
-    <!-- DeepSeek API 后备配置 -->
     <string name="deepseek_api_key">sk-ea13fc4a7efe4bb786a3fc0c28bae6ce</string>
-    <string name="deepseek_base_url">https://api.deepseek.com/v1</string>
-    <string name="deepseek_model">deepseek-chat</string>
-    <string name="deepseek_max_tokens">2000</string>
-    <string name="deepseek_temperature">0.8</string>
     
-    <!-- API 优先级配置 -->
-    <string name="primary_ai_provider">qianfan</string>
-    <string name="fallback_ai_provider">deepseek</string>
+    <!-- Language Settings (語言設定) -->
+    <string name="language_settings">語言設定</string>
+    <string name="language_current">目前語言</string>
+    <string name="language_traditional_chinese">繁體中文</string>
+    <string name="language_simplified_chinese">簡體中文</string>
+    <string name="language_system">跟隨系統</string>
+    <string name="language_select_title">選擇語言</string>
+    <string name="language_select_subtitle">選擇您偏好的顯示語言</string>
+    <string name="language_change_hint">切換語言後，應用程式將自動重新載入</string>
     
-    <!-- 用戶調查界面 -->
-    <string name="survey_title">面試前調查</string>
-    <string name="survey_subtitle">請填寫以下資訊，AI將根據您的背景生成個性化面試問題</string>
-    <string name="survey_name_hint">請輸入您的姓名</string>
-    <string name="survey_profession_hint">專業/職業 (如：軟體工程師、產品經理)</string>
-    <string name="survey_experience_hint">工作經驗 (如：3年、應屆畢業生)</string>
-    <string name="survey_education_hint">教育背景 (如：計算機科學本科)</string>
-    <string name="survey_skills_hint">技能特長 (如：Java、Python、專案管理)</string>
-    <string name="survey_target_position_hint">目標職位 (如：高級開發工程師)</string>
-    <string name="survey_company_type_hint">公司類型偏好 (如：互聯網、金融、創業公司)</string>
-    <string name="survey_interview_type_hint">面試類型 (如：技術面試、行為面試)</string>
-    <string name="survey_difficulty_hint">難度偏好 (如：初級、中級、高級)</string>
-    <string name="survey_focus_areas_hint">重點關注領域 (如：演算法、系統設計、團隊協作)</string>
-    <string name="survey_skip">跳過</string>
-    <string name="survey_start_interview">開始面試</string>
+    <!-- Settings Page Sections (設定頁面區塊) -->
+    <string name="settings_section_personal">個人設定</string>
+    <string name="settings_section_other">其他設定</string>
+    <string name="settings_edit_profile">編輯個人資料</string>
+    <string name="settings_edit_profile_desc">修改姓名、年齡、年級、興趣、理想大學等</string>
+    <string name="settings_mbti_test">進行 MBTI 測試</string>
+    <string name="settings_mbti_retest">重新測試 MBTI</string>
+    <string name="settings_mbti_desc">了解您的性格類型與職業方向</string>
+    <string name="settings_completed">已完成</string>
+    <string name="settings_developing">開發中</string>
+    <string name="settings_notifications_desc">管理應用程式通知</string>
+    <string name="settings_privacy_desc">管理您的隱私和數據</string>
+    
+    <!-- About Section -->
+    <string name="about_version">版本</string>
+    <string name="about_team">開發團隊</string>
+    <string name="about_update_date">更新日期</string>
+    
+    <!-- AI Assistant -->
+    <string name="ai_assistant_title">AI 智能助手</string>
+    <string name="ai_assistant_subtitle">升學與職涯規劃助手</string>
+    <string name="ai_input_placeholder">輸入您的問題...</string>
+    <string name="ai_send">發送</string>
+    <string name="ai_back">返回</string>
+    <string name="ai_error_prefix">錯誤</string>
+    
+    <!-- AI Assistant Personas -->
+    <string name="ai_education_title">升學諮詢</string>
+    <string name="ai_education_subtitle">數據導向的專業升學顧問</string>
+    <string name="ai_interview_title">模擬面試</string>
+    <string name="ai_interview_subtitle">嚴格的面試官，助你提升表現</string>
+    <string name="ai_career_title">職涯規劃</string>
+    <string name="ai_career_subtitle">富有遠見的職涯發展導師</string>
+    <string name="ai_psychology_title">心理輔導</string>
+    <string name="ai_psychology_subtitle">溫暖的心理陪伴夥伴</string>
+    
+    <!-- Settings Screen -->
+    <string name="user_avatar_desc">用戶頭像</string>
+    <string name="selected_desc">已選擇</string>
+    
+    <!-- News Analysis -->
+    <string name="news_analysis_failed">無法獲取新聞內容</string>
+    <string name="news_analysis_error">分析失敗</string>
+    <string name="news_retry">重試</string>
+    <string name="news_info_title">資訊標題</string>
+    <string name="news_key_points">關鍵要點</string>
+    <string name="news_suggested_actions">建議行動</string>
+    <string name="news_original_preview">原始內容預覽</string>
+    
+    <!-- Data Edit / Resume -->
+    <string name="data_save_success">資料保存成功</string>
+    <string name="feature_developing">功能開發中</string>
+    <string name="academic_save_developing">學術成就保存功能開發中</string>
+    <string name="activity_save_developing">課外活動保存功能開發中</string>
+    <string name="volunteer_save_developing">志工服務保存功能開發中</string>
+    <string name="skill_save_developing">技能證照保存功能開發中</string>
+    <string name="project_save_developing">個人專案保存功能開發中</string>
+    <string name="other_type_not_supported">其他類型文件暫不支援保存</string>
+    <string name="add_document_developing">新增文檔功能開發中</string>
+    <string name="academic_delete_developing">學術成就刪除功能開發中</string>
+    <string name="activity_delete_developing">課外活動刪除功能開發中</string>
+    <string name="original_ocr_text">原始識別文字</string>
+    <string name="label_cert_name">證書名稱</string>
+    <string name="label_issuer">發證單位</string>
+    <string name="label_award_name">獎項名稱</string>
+    <string name="label_award_org">頒獎機構</string>
+    <string name="label_award_level">獎項等級</string>
+    <string name="label_description">詳細描述</string>
+    <string name="label_grade">年級</string>
+    <string name="label_semester">學期</string>
+    <string name="label_academic_year">學年度</string>
+    <string name="label_subject_scores">各科成績</string>
+    <string name="label_average">總平均</string>
+    <string name="label_ranking">排名</string>
+    
+    <!-- Home Fragment -->
+    <string name="entering_interview">正在進入面試練習...</string>
+    <string name="starting_ai">正在啟動AI助手...</string>
+    <string name="opening_university">正在打開大學查詢...</string>
+    <string name="opening_settings">正在打開設定...</string>
+    <string name="view_progress">查看你的學習進度...</string>
+    <string name="load_data_error">載入數據時發生錯誤</string>
+    <string name="interview_count_format">已完成 %1$d 次面試練習</string>
+    <string name="start_first_interview">開始你的第一次面試練習吧！</string>
+    <string name="cannot_open_link">無法打開連結</string>
 </resources>

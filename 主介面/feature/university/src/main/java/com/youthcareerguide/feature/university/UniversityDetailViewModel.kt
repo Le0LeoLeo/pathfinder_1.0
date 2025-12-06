@@ -6,6 +6,9 @@ import com.youthcareerguide.core.data.firebase.FirebaseUniversityRepository
 import com.youthcareerguide.core.data.firebase.model.*
 import com.youthcareerguide.core.data.service.QianfanAIService
 import com.youthcareerguide.core.data.service.AdmissionInfoResponse
+import com.youthcareerguide.core.common.Result
+import com.youthcareerguide.core.data.repository.UserRepository
+import com.youthcareerguide.core.data.session.UserSession
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,7 +55,8 @@ private data class UniversityDetailCache(
 class UniversityDetailViewModel @Inject constructor(
     private val firebaseRepository: FirebaseUniversityRepository,
     private val qianfanService: QianfanAIService,
-    private val aiCache: UniversityAICache  // 本地 AI 緩存
+    private val aiCache: UniversityAICache,  // 本地 AI 緩存
+    private val userRepository: UserRepository  // 用戶資料 Repository
 ) : ViewModel() {
     
     // 緩存配置
@@ -224,49 +228,67 @@ class UniversityDetailViewModel @Inject constructor(
                 // 1. 載入大學基本資料
                 android.util.Log.d("UniversityDetailViewModel", "📥 正在從 Firebase 載入大學基本資料...")
                 val universityResult = firebaseRepository.getUniversityById(universityId)
-                if (universityResult.isSuccess) {
-                    val university = universityResult.getOrNull()
-                    _university.value = university
-                    android.util.Log.d("UniversityDetailViewModel", "✅ 大學資料載入成功: ${university?.name}")
-                } else {
-                    val error = universityResult.exceptionOrNull()
-                    android.util.Log.e("UniversityDetailViewModel", "❌ 大學資料載入失敗: ${error?.message}", error)
-                    throw Exception("無法載入大學資料: ${error?.message}")
+                when (universityResult) {
+                    is Result.Success -> {
+                        val university = universityResult.data
+                        _university.value = university
+                        android.util.Log.d("UniversityDetailViewModel", "✅ 大學資料載入成功: ${university?.name}")
+                    }
+                    is Result.Error -> {
+                        val error = universityResult.exception
+                        android.util.Log.e("UniversityDetailViewModel", "❌ 大學資料載入失敗: ${error.message}", error)
+                        throw Exception("無法載入大學資料: ${error.message}")
+                    }
+                    is Result.Loading -> {
+                        android.util.Log.d("UniversityDetailViewModel", "⏳ 大學資料載入中...")
+                    }
                 }
                 
                 // 2. 載入學科列表（並發）
                 launch {
                     val departmentsResult = firebaseRepository.getDepartments(universityId)
-                    if (departmentsResult.isSuccess) {
-                        _departments.value = departmentsResult.getOrNull() ?: emptyList()
-                        android.util.Log.d("UniversityDetailViewModel", "✅ 學科列表載入成功: ${_departments.value.size} 個學科")
+                    when (departmentsResult) {
+                        is Result.Success -> {
+                            _departments.value = departmentsResult.data ?: emptyList()
+                            android.util.Log.d("UniversityDetailViewModel", "✅ 學科列表載入成功: ${_departments.value.size} 個學科")
+                        }
+                        else -> {}
                     }
                 }
                 
                 // 3. 載入入學要求（並發）
                 launch {
                     val admissionsResult = firebaseRepository.getAdmissions(universityId)
-                    if (admissionsResult.isSuccess) {
-                        _admissions.value = admissionsResult.getOrNull() ?: emptyList()
-                        android.util.Log.d("UniversityDetailViewModel", "✅ 入學要求載入成功: ${_admissions.value.size} 筆資料")
+                    when (admissionsResult) {
+                        is Result.Success -> {
+                            _admissions.value = admissionsResult.data ?: emptyList()
+                            android.util.Log.d("UniversityDetailViewModel", "✅ 入學要求載入成功: ${_admissions.value.size} 筆資料")
+                        }
+                        else -> {}
                     }
                 }
                 
                 // 4. 載入校園設施（並發）
                 launch {
                     val facilitiesResult = firebaseRepository.getFacilities(universityId)
-                    if (facilitiesResult.isSuccess) {
-                        _facilities.value = facilitiesResult.getOrNull() ?: emptyList()
-                        android.util.Log.d("UniversityDetailViewModel", "✅ 校園設施載入成功: ${_facilities.value.size} 個設施")
+                    when (facilitiesResult) {
+                        is Result.Success -> {
+                            _facilities.value = facilitiesResult.data ?: emptyList()
+                            android.util.Log.d("UniversityDetailViewModel", "✅ 校園設施載入成功: ${_facilities.value.size} 個設施")
+                        }
+                        else -> {}
                     }
                 }
                 
                 // 5. 載入大學新聞（並發）
                 launch {
                     val newsResult = firebaseRepository.getNews(universityId, limit = 5)
-                    if (newsResult.isSuccess) {
-                        _news.value = newsResult.getOrNull() ?: emptyList()
-                        android.util.Log.d("UniversityDetailViewModel", "✅ 大學新聞載入成功: ${_news.value.size} 則新聞")
+                    when (newsResult) {
+                        is Result.Success -> {
+                            _news.value = newsResult.data ?: emptyList()
+                            android.util.Log.d("UniversityDetailViewModel", "✅ 大學新聞載入成功: ${_news.value.size} 則新聞")
+                        }
+                        else -> {}
                     }
                 }
                 
@@ -349,11 +371,11 @@ class UniversityDetailViewModel @Inject constructor(
             _aiAdmissionInfo.value = null
             
             try {
-                val result = qianfanService.getAdmissionInfo(universityName, year ?: 2024)
+                val result: Result<AdmissionInfoResponse> = qianfanService.getAdmissionInfo(universityName, year ?: 2024)
                 
-                if (result.isSuccess) {
-                    val admissionInfo = result.getOrNull()
-                    if (admissionInfo != null) {
+                when (result) {
+                    is Result.Success<AdmissionInfoResponse> -> {
+                        val admissionInfo: AdmissionInfoResponse = result.data
                         _aiAdmissionInfo.value = admissionInfo
                         android.util.Log.d("UniversityDetailViewModel", "✅ AI入學信息獲取成功")
                         
@@ -370,14 +392,15 @@ class UniversityDetailViewModel @Inject constructor(
                         // 更新內存緩存
                         saveToCache(universityId)
                         android.util.Log.d("UniversityDetailViewModel", "💾 已更新緩存（包含AI入學信息）")
-                    } else {
-                        _errorMessage.value = "AI返回的数据为空"
-                        android.util.Log.e("UniversityDetailViewModel", "❌ AI返回的数据为空")
                     }
-                } else {
-                    val error = result.exceptionOrNull()
-                    _errorMessage.value = "获取AI入学信息失败: ${error?.message}"
-                    android.util.Log.e("UniversityDetailViewModel", "❌ 获取AI入学信息失败", error)
+                    is Result.Error -> {
+                        val error = result.exception
+                        _errorMessage.value = "获取AI入学信息失败: ${error.message}"
+                        android.util.Log.e("UniversityDetailViewModel", "❌ 获取AI入学信息失败", error)
+                    }
+                    is Result.Loading -> {
+                        android.util.Log.d("UniversityDetailViewModel", "⏳ AI入學信息載入中...")
+                    }
                 }
             } catch (e: Exception) {
                 _errorMessage.value = "获取AI入学信息时发生异常: ${e.message}"
@@ -396,12 +419,12 @@ class UniversityDetailViewModel @Inject constructor(
     }
     
     /**
-     * 使用DeepSeek AI分析大學學科優勢
+     * 使用DeepSeek AI分析大學學科優勢（結合用戶資料生成個性化分析）
      * @param universityId 大學 ID（用於更新緩存）
      * @param universityName 大學名稱
      */
     fun fetchDepartmentAdvantages(universityId: String, universityName: String) {
-        android.util.Log.d("UniversityDetailViewModel", "🤖 開始使用DeepSeek AI分析學科優勢")
+        android.util.Log.d("UniversityDetailViewModel", "🤖 開始使用DeepSeek AI分析學科優勢（結合用戶資料）")
         android.util.Log.d("UniversityDetailViewModel", "   大學 ID: $universityId")
         android.util.Log.d("UniversityDetailViewModel", "   大學名稱: $universityName")
         
@@ -410,20 +433,32 @@ class UniversityDetailViewModel @Inject constructor(
             _aiDepartmentAdvantages.value = null
             
             try {
-                // 使用DeepSeek AI分析學科優勢
-                val prompt = """
-                    請分析 $universityName 的學科優勢和特色，包括：
-                    1. 該大學的王牌學科和強勢專業
-                    2. 各學科在國內外的排名情況
-                    3. 學科的研究方向和特色
-                    4. 與業界的合作和就業前景
-                    5. 適合報考的學生類型
-                    
-                    ⚠️ 重要：必須使用繁體中文回答！
-                    
-                    請以專業、客觀的角度進行分析，並提供具體的數據和例子。
-                    字數控制在300-500字之間。
-                """.trimIndent()
+                // 🎯 獲取當前用戶資料
+                val userId = UserSession.getCurrentUserId()
+                var user: com.youthcareerguide.core.data.model.User? = null
+                
+                if (userId != null) {
+                    when (val userResult = userRepository.getUserById(userId)) {
+                        is Result.Success -> {
+                            user = userResult.data
+                            android.util.Log.d("UniversityDetailViewModel", "✅ 成功獲取用戶資料: ${user.name}")
+                            android.util.Log.d("UniversityDetailViewModel", "   理想專業: ${user.dreamMajor}")
+                            android.util.Log.d("UniversityDetailViewModel", "   所在城市: ${user.city}")
+                            android.util.Log.d("UniversityDetailViewModel", "   興趣: ${user.interests}")
+                        }
+                        is Result.Error -> {
+                            android.util.Log.w("UniversityDetailViewModel", "⚠️ 獲取用戶資料失敗: ${userResult.exception.message}，將使用通用分析")
+                        }
+                        is Result.Loading -> {
+                            android.util.Log.d("UniversityDetailViewModel", "⏳ 正在載入用戶資料...")
+                        }
+                    }
+                } else {
+                    android.util.Log.w("UniversityDetailViewModel", "⚠️ 未找到當前用戶ID，將使用通用分析")
+                }
+                
+                // 🎯 構建個性化 prompt（結合用戶資料）
+                val prompt = buildPersonalizedDepartmentPrompt(universityName, user)
                 
                 // 調用DeepSeek API
                 val response = callDeepSeekAPI(prompt)
@@ -456,6 +491,90 @@ class UniversityDetailViewModel @Inject constructor(
                 _isLoadingDepartmentAI.value = false
             }
         }
+    }
+    
+    /**
+     * 構建個性化學科分析 prompt（結合用戶資料）
+     */
+    private fun buildPersonalizedDepartmentPrompt(
+        universityName: String,
+        user: com.youthcareerguide.core.data.model.User?
+    ): String {
+        val sb = StringBuilder()
+        
+        sb.append("請分析 $universityName 的學科優勢和特色，並結合以下用戶資料提供個性化建議：\n\n")
+        
+        // 如果有用戶資料，添加用戶信息
+        if (user != null) {
+            sb.append("## 用戶資料\n")
+            
+            if (user.dreamMajor.isNotBlank()) {
+                sb.append("- 理想專業：${user.dreamMajor}\n")
+            }
+            if (user.city.isNotBlank()) {
+                sb.append("- 所在城市：${user.city}\n")
+            }
+            if (user.interests.isNotBlank()) {
+                sb.append("- 興趣愛好：${user.interests}\n")
+            }
+            if (user.universityBudget.isNotBlank()) {
+                sb.append("- 大學預算：${user.universityBudget}\n")
+            }
+            if (user.financialCapability.isNotBlank()) {
+                sb.append("- 經濟能力：${user.financialCapability}\n")
+            }
+            if (user.grade > 0) {
+                sb.append("- 年級：${user.grade}年級\n")
+            }
+            
+            sb.append("\n")
+        }
+        
+        sb.append("## 分析要求\n")
+        sb.append("請分析以下內容：\n")
+        sb.append("1. 該大學的王牌學科和強勢專業\n")
+        sb.append("2. 各學科在國內外的排名情況\n")
+        sb.append("3. 學科的研究方向和特色\n")
+        sb.append("4. 與業界的合作和就業前景\n")
+        
+        // 如果有用戶資料，添加個性化建議
+        if (user != null) {
+            sb.append("5. **個性化建議**：\n")
+            
+            if (user.dreamMajor.isNotBlank()) {
+                sb.append("   - 該大學的 ${user.dreamMajor} 專業是否適合該用戶？為什麼？\n")
+                sb.append("   - 該專業的課程設置、師資力量、就業前景如何？\n")
+            }
+            
+            if (user.city.isNotBlank()) {
+                sb.append("   - 考慮到用戶在 ${user.city}，該大學的地理位置是否便利？\n")
+                sb.append("   - 是否有相關的實習或就業機會在該城市？\n")
+            }
+            
+            if (user.interests.isNotBlank()) {
+                sb.append("   - 該大學是否有與用戶興趣（${user.interests}）相關的學科或社團？\n")
+            }
+            
+            if (user.universityBudget.isNotBlank() || user.financialCapability.isNotBlank()) {
+                sb.append("   - 該大學的學費和獎學金政策是否適合用戶的經濟狀況？\n")
+            }
+            
+            sb.append("   - 綜合考慮用戶的個人情況，該大學的哪些學科最適合該用戶？\n")
+        } else {
+            sb.append("5. 適合報考的學生類型\n")
+        }
+        
+        sb.append("\n")
+        sb.append("⚠️ 重要：必須使用繁體中文回答！\n")
+        sb.append("請以專業、客觀的角度進行分析，並提供具體的數據和例子。\n")
+        
+        if (user != null) {
+            sb.append("字數控制在400-600字之間，重點突出個性化建議。\n")
+        } else {
+            sb.append("字數控制在300-500字之間。\n")
+        }
+        
+        return sb.toString()
     }
     
     /**

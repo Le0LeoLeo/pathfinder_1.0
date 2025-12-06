@@ -44,7 +44,7 @@
 **修改**:
 ```kotlin
 val request = QianfanRequest(
-    model = "deepseek-v3.1-250821",
+    model = "ERNIE-4.5-Turbo", // 切换为文心4.5Turbo模型
     messages = listOf(/* ... */),
     temperature = 0.1,
     max_tokens = 16000,  // 🚀 从3000增加到16000 (提升433%)

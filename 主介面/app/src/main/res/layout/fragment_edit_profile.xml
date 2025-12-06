@@ -4,7 +4,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="@color/gray_50">
 
     <!-- 標題欄 -->
     <com.google.android.material.appbar.MaterialToolbar
@@ -53,10 +53,17 @@
             android:padding="16dp">
 
             <!-- 基本資料區塊 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_medium"
+                app:cardCornerRadius="@dimen/corner_radius_2xl"
+                app:cardElevation="1dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/border_gray_200"
+                android:backgroundTint="@color/white"
+                android:padding="20dp">
             <LinearLayout
-                android:background="@drawable/glass_card_background"
-                android:padding="20dp"
-                android:layout_marginBottom="16dp"
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -65,7 +72,7 @@
                     android:text="基本資料"
                     style="@style/TextAppearance.Material3.TitleLarge"
                     android:textStyle="bold"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/text_gray_900"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"/>
@@ -85,7 +92,7 @@
                         android:hint="姓名"
                         android:inputType="textPersonName"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- 年齡 -->
@@ -103,7 +110,7 @@
                         android:hint="年齡"
                         android:inputType="number"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- 年級 -->
@@ -121,7 +128,7 @@
                         android:hint="年級 (1-12)"
                         android:inputType="number"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- 電話 -->
@@ -138,15 +145,23 @@
                         android:hint="電話號碼 (選填)"
                         android:inputType="phone"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- 興趣與目標區塊 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_medium"
+                app:cardCornerRadius="@dimen/corner_radius_2xl"
+                app:cardElevation="1dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/border_gray_200"
+                android:backgroundTint="@color/white"
+                android:padding="20dp">
             <LinearLayout
-                android:background="@drawable/glass_card_background"
-                android:padding="20dp"
-                android:layout_marginBottom="16dp"
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -155,7 +170,7 @@
                     android:text="興趣與目標"
                     style="@style/TextAppearance.Material3.TitleLarge"
                     android:textStyle="bold"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/text_gray_900"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"/>
@@ -176,7 +191,7 @@
                         android:inputType="textMultiLine"
                         android:lines="3"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- 理想大學 -->
@@ -194,20 +209,29 @@
                         android:inputType="textMultiLine"
                         android:lines="2"
                         android:textSize="16sp"
-                        android:textColor="@color/text_primary"/>
+                        android:textColor="@color/text_gray_900"/>
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- 提示文字 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="@dimen/corner_radius_2xl"
+                app:cardElevation="1dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/border_gray_200"
+                android:backgroundTint="@color/white"
+                android:padding="16dp">
             <TextView
                 android:text="💡 提示：更新個人資料後，AI 面試會根據您的新資料提供更個性化的問題。"
                 style="@style/TextAppearance.Material3.BodySmall"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/text_gray_600"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:background="@drawable/glass_card_background"
-                android:layout_marginBottom="32dp"/>
+                android:layout_height="wrap_content"/>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>

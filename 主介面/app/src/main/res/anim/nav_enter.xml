@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎬 Navigation Enter Animation
+    新頁面從右側滑入並淡入，營造流暢的進場效果
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/decelerate_interpolator">
+    
+    <!-- 從右側滑入 -->
+    <translate
+        android:fromXDelta="8%"
+        android:toXDelta="0%"
+        android:duration="350" />
+    
+    <!-- 淡入效果 -->
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:duration="350" />
+    
+</set>
+

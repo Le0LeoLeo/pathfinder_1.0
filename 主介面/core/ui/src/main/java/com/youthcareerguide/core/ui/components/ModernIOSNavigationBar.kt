@@ -19,11 +19,14 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.youthcareerguide.core.ui.R
 import kotlin.math.roundToInt
 
 /**
@@ -283,19 +286,32 @@ private fun ModernNavigationTab(
  */
 data class NavigationItem(
     val label: String,
-    val icon: String
+    val icon: String,
+    val labelResId: Int? = null  // 可選的字串資源 ID
 )
 
 /**
- * 默認導航項目
+ * 默認導航項目（履歷功能已移除）
+ * 使用字串資源 ID 以支援多語言
  */
 fun defaultNavigationItems(): List<NavigationItem> = listOf(
-    NavigationItem("首頁", "🏠"),
-    NavigationItem("面試", "💬"),
-    NavigationItem("履歷", "📃"),
-    NavigationItem("助手", "🤖"),
-    NavigationItem("大學", "🏛️"),
-    NavigationItem("設定", "⚙️")
+    NavigationItem("首頁", "🏠", R.string.nav_home),
+    NavigationItem("面試", "💬", R.string.nav_interview),
+    NavigationItem("助手", "🤖", R.string.nav_assistant),
+    NavigationItem("大學", "🏛️", R.string.nav_university),
+    NavigationItem("設定", "⚙️", R.string.nav_settings)
+)
+
+/**
+ * 使用 Composable 獲取本地化的導航項目
+ */
+@Composable
+fun localizedNavigationItems(): List<NavigationItem> = listOf(
+    NavigationItem(stringResource(R.string.nav_home), "🏠", R.string.nav_home),
+    NavigationItem(stringResource(R.string.nav_interview), "💬", R.string.nav_interview),
+    NavigationItem(stringResource(R.string.nav_assistant), "🤖", R.string.nav_assistant),
+    NavigationItem(stringResource(R.string.nav_university), "🏛️", R.string.nav_university),
+    NavigationItem(stringResource(R.string.nav_settings), "⚙️", R.string.nav_settings)
 )
 
 /**

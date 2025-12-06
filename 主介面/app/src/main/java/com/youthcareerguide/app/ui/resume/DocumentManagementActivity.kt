@@ -2,8 +2,8 @@ package com.youthcareerguide.app.ui.resume
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.youthcareerguide.app.BaseComponentActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,7 +29,7 @@ import java.util.*
 /**
  * 文檔管理Activity - 顯示用戶所有已保存的文檔
  */
-class DocumentManagementActivity : ComponentActivity() {
+class DocumentManagementActivity : BaseComponentActivity() {
     
     private lateinit var documentRepository: DocumentRepository
     private lateinit var userProfileManager: UserProfileManager
@@ -43,7 +43,8 @@ class DocumentManagementActivity : ComponentActivity() {
         setContent {
             DocumentManagementScreen(
                 onAddNewDocument = {
-                    startActivity(Intent(this, AddDataActivity::class.java))
+                    // 新增文檔功能開發中
+                    android.widget.Toast.makeText(this, "新增文檔功能開發中", android.widget.Toast.LENGTH_SHORT).show()
                 },
                 onEditDocument = { documentType, documentId ->
                     // 編輯文檔的邏輯

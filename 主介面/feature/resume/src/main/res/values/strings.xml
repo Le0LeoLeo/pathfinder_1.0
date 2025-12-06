@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="resume_app_name">履歷生成器</string>
-    <string name="resume_welcome_title">歡迎來到履歷生成器！</string>
+    <string name="resume_welcome_title">歡迎使用 APEX導師履歷生成器！</string>
     <string name="resume_welcome_subtitle">使用 AI 技術輕鬆創建、編輯和優化您的專業履歷</string>
     <string name="resume_quick_start">快速開始</string>
     <string name="resume_upload_file">上傳文件</string>

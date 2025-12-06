@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.youthcareerguide.app.BaseComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -34,7 +34,7 @@ import org.json.JSONObject
  * 新聞深度分析 Activity
  * 使用 AI 分析 API 返回的新聞內容
  */
-class NewsAnalysisActivity : ComponentActivity() {
+class NewsAnalysisActivity : BaseComponentActivity() {
     
     companion object {
         private const val EXTRA_NEWS_URL = "extra_news_url"

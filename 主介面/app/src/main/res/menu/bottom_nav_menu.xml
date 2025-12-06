@@ -2,7 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/navigation_home" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
     <item android:id="@+id/navigation_interview" android:icon="@drawable/ic_clipboard_list" android:title="@string/nav_interview" />
-    <item android:id="@+id/navigation_resume" android:icon="@drawable/ic_description" android:title="@string/nav_resume" />
     <item android:id="@+id/navigation_ai_assistant" android:icon="@drawable/ic_bot" android:title="@string/nav_assistant" />
     <item android:id="@+id/navigation_university" android:icon="@drawable/ic_school" android:title="@string/nav_university" />
 </menu>

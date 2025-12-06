@@ -1,92 +1,268 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    💬 APEX 對話氣泡設計
+    - AI (導師): 左側，深藍色背景，白色文字
+    - User (學員): 右側，淺灰色背景，深色文字
+    - 無分隔線，利用背景色區分
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="8dp">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="6dp">
 
-    <!-- AI 消息（左側） -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_ai_message"
-        android:layout_width="0dp"
+    <!-- ═══════════════════════════════════════════════════════════════
+         AI 消息 (左側對齊)
+         - 深藍色背景 (#1E3A5F)
+         - 白色文字
+         - 左上角尖角
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/aiMessageContainer"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="64dp"
+        android:orientation="horizontal"
+        android:gravity="start"
         android:visibility="gone"
-        app:cardElevation="2dp"
-        app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="@color/ai_message_background"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        tools:visibility="visible">
 
+        <!-- AI 頭像 -->
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/ic_ai_apex"
+            android:scaleType="fitCenter" />
+
+        <!-- 氣泡內容 -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/aiBubbleContent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="48dp"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="14dp">
 
+            <!-- 角色標籤 -->
+            <TextView
+                android:id="@+id/tvAiRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="APEX助手"
+                android:textColor="@color/white"
+                android:alpha="0.7"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_medium"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 消息內容 -->
             <TextView
                 android:id="@+id/tv_ai_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/white"
                 android:textSize="15sp"
+                android:fontFamily="@font/inter"
                 android:lineSpacingExtra="4dp"
-                tools:text="AI 回覆內容" />
+                tools:text="歡迎參加模擬面試！請先簡單介紹一下你自己，包括你的背景和學習經歷。" />
 
+            <!-- 時間戳 -->
             <TextView
                 android:id="@+id/tv_ai_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/white"
+                android:alpha="0.6"
                 android:textSize="11sp"
+                android:fontFamily="@font/inter"
                 tools:text="14:30" />
+
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 
-    <!-- 用戶消息（右側） -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_user_message"
-        android:layout_width="0dp"
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         User 消息 (右側對齊)
+         - 淺灰色背景 (#F5F5F5)
+         - 深色文字
+         - 右上角尖角
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/userMessageContainer"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="64dp"
-        android:visibility="gone"
-        app:cardElevation="2dp"
-        app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="@color/user_message_background"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:visibility="gone">
 
+        <!-- 氣泡內容 -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/userBubbleContent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="48dp"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="14dp">
 
+            <!-- 角色標籤 -->
+            <TextView
+                android:id="@+id/tvUserRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="你"
+                android:textColor="@color/apex_text_tertiary"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_medium"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 消息內容 -->
             <TextView
                 android:id="@+id/tv_user_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@android:color/white"
+                android:layout_gravity="end"
+                android:textColor="@color/apex_text_primary"
                 android:textSize="15sp"
+                android:fontFamily="@font/inter"
                 android:lineSpacingExtra="4dp"
-                tools:text="用戶問題" />
+                tools:text="大家好，我是一名高三學生，目前就讀於台北市立第一女子高級中學..." />
 
+            <!-- 時間戳 -->
             <TextView
                 android:id="@+id/tv_user_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_marginTop="4dp"
-                android:textColor="@android:color/white"
-                android:alpha="0.8"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/apex_text_tertiary"
                 android:textSize="11sp"
-                tools:text="14:29" />
+                android:fontFamily="@font/inter"
+                tools:text="14:32" />
+
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- User 頭像 -->
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp">
 
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_circle_blue" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_user"
+                app:tint="@color/white" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         系統消息 (居中)
+         - 無背景，淺灰色文字
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/systemMessageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/tv_system_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:textColor="@color/apex_text_tertiary"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter"
+            android:gravity="center"
+            tools:text="PART 1: 自我介紹與個人背景" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         AI 反饋消息 (左側對齊，帶特殊樣式)
+         - 淺青色背景
+         - 深色文字
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/feedbackMessageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="start"
+        android:visibility="gone">
+
+        <!-- 圖標 -->
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="4dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_circle_orange" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_lightbulb"
+                app:tint="@color/white" />
+
+        </FrameLayout>
+
+        <!-- 反饋內容 -->
+        <LinearLayout
+            android:id="@+id/feedbackBubbleContent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="48dp"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💡 AI 反饋"
+                android:textColor="@color/apex_accent_dark"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_medium"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tv_feedback_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/apex_text_primary"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter"
+                android:lineSpacingExtra="3dp"
+                tools:text="你的自我介紹結構清晰，建議可以更具體地說明你的學習動機。" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

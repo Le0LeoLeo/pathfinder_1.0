@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    🎉 Lottie 成功/慶祝動畫組件
+    完成任務時顯示
+    
+    使用方式：
+    <include layout="@layout/view_lottie_success" />
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/successContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white_80"
+    android:visibility="gone"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/spacing_2xl">
+
+        <!-- 彩帶/慶祝動畫 (背景層) -->
+        <FrameLayout
+            android:layout_width="250dp"
+            android:layout_height="250dp">
+
+            <!-- 彩帶效果 -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieConfetti"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:lottie_autoPlay="false"
+                app:lottie_loop="false"
+                app:lottie_url="https://assets1.lottiefiles.com/packages/lf20_u4yrau.json" />
+
+            <!-- 成功打勾動畫 (前景層) -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieSuccess"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                app:lottie_autoPlay="false"
+                app:lottie_loop="false"
+                app:lottie_url="https://assets4.lottiefiles.com/packages/lf20_jbrw3hcz.json" />
+
+        </FrameLayout>
+
+        <!-- 成功標題 -->
+        <TextView
+            android:id="@+id/successTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="太棒了！🎉"
+            android:textColor="@color/gray_900"
+            android:textSize="24sp"
+            android:fontFamily="@font/inter_bold" />
+
+        <!-- 成功描述 -->
+        <TextView
+            android:id="@+id/successDescription"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="任務完成！"
+            android:textColor="@color/gray_600"
+            android:textSize="16sp"
+            android:fontFamily="@font/inter"
+            android:gravity="center" />
+
+        <!-- 繼續按鈕 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/successButton"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:paddingStart="@dimen/spacing_2xl"
+            android:paddingEnd="@dimen/spacing_2xl"
+            android:text="繼續"
+            android:fontFamily="@font/inter_medium" />
+
+    </LinearLayout>
+
+</FrameLayout>
+

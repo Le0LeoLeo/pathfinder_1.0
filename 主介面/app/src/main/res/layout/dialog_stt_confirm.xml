@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    📝 APEX STT 文字確認 BottomSheet
+    - 用於 EASY 模式的語音識別結果確認
+    - 包含：文字預覽區、重錄按鈕(icon)、確認按鈕(Pill)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_apex_bottomsheet"
+    android:paddingBottom="24dp">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         拖曳把手
+         ═══════════════════════════════════════════════════════════════ -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_apex_handle" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         標題區域
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="8dp">
+
+        <!-- 麥克風圖標 -->
+        <FrameLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp">
+
+            <View
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_apex_recording_circle" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_mic"
+                app:tint="@color/white" />
+
+        </FrameLayout>
+
+        <!-- 標題文字 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="語音識別完成"
+                android:textColor="@color/apex_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_medium" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="請確認以下內容是否正確"
+                android:textColor="@color/apex_text_secondary"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter" />
+
+        </LinearLayout>
+
+        <!-- 關閉按鈕 -->
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            android:contentDescription="關閉"
+            app:tint="@color/apex_text_tertiary" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         文字預覽卡片
+         ═══════════════════════════════════════════════════════════════ -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="@color/apex_input_background"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- 識別狀態指示器 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <View
+                    android:id="@+id/statusIndicator"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_circle_blue" />
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="識別成功"
+                    android:textColor="@color/apex_info"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/inter_medium" />
+
+            </LinearLayout>
+
+            <!-- 識別出的文字內容 -->
+            <TextView
+                android:id="@+id/tvRecognizedText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="100dp"
+                android:maxHeight="200dp"
+                android:scrollbars="vertical"
+                android:overScrollMode="ifContentScrolls"
+                android:textColor="@color/apex_text_primary"
+                android:textSize="16sp"
+                android:fontFamily="@font/inter"
+                android:lineSpacingExtra="4dp"
+                tools:text="大家好，我是一名高三學生，目前就讀於台北市立第一女子高級中學。我對醫學領域非常有興趣，特別是神經科學方面的研究。在高中期間，我參加了多項科學競賽，並且在生物奧林匹亞獲得了銀牌..." />
+
+            <!-- 字數統計 -->
+            <TextView
+                android:id="@+id/tvWordCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:text="共 128 字"
+                android:textColor="@color/apex_text_tertiary"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         操作按鈕區域
+         ═══════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="20dp">
+
+        <!-- 播放錄音按鈕 (Icon) -->
+        <FrameLayout
+            android:id="@+id/btnPlayRecording"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <View
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_apex_stt_preview_card" />
+
+            <ImageView
+                android:id="@+id/ivPlayIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_circle"
+                app:tint="@color/apex_text_secondary" />
+
+        </FrameLayout>
+
+        <!-- 重錄按鈕 (Icon) -->
+        <FrameLayout
+            android:id="@+id/btnRetry"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <View
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_apex_stt_preview_card" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_refresh"
+                app:tint="@color/apex_warning" />
+
+        </FrameLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- 確認發送按鈕 (Pill Button) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirm"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:paddingHorizontal="32dp"
+            android:text="確認發送"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_medium"
+            app:cornerRadius="26dp"
+            app:backgroundTint="@color/apex_accent"
+            android:textColor="@color/white"
+            app:icon="@drawable/ic_send"
+            app:iconGravity="end"
+            app:iconPadding="8dp"
+            app:iconTint="@color/white" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         底部提示
+         ═══════════════════════════════════════════════════════════════ -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="💡 如有錯誤，可點擊重錄按鈕重新錄音"
+        android:textColor="@color/apex_text_tertiary"
+        android:textSize="12sp"
+        android:fontFamily="@font/inter" />
+
+</LinearLayout>
+
+

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_gradient">
+    android:background="@color/gray_50">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,7 +25,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:background="@drawable/glass_card_background">
+                android:background="@color/white">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -35,6 +35,35 @@
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"
                     android:layout_marginBottom="16dp" />
+
+                <!-- TTS 性別 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="TTS性別"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTtsGender"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="女聲"
+                        android:textColor="@color/primary_color"
+                        app:cornerRadius="16dp"
+                        app:backgroundTint="@android:color/transparent"
+                        android:background="@drawable/glass_button_secondary"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp" />
+                </LinearLayout>
 
                 <!-- TTS引擎选择 -->
                 <LinearLayout
@@ -161,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:background="@drawable/glass_card_background">
+                android:background="@color/white">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -202,43 +231,7 @@
 
                 </LinearLayout>
 
-                <!-- 问题数量 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="問題數量"
-                        android:textSize="16sp"
-                        android:textColor="@color/text_secondary" />
-
-                    <TextView
-                        android:id="@+id/questionCountValueText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="8"
-                        android:textSize="16sp"
-                        android:textColor="@color/primary_color"
-                        android:layout_marginEnd="8dp" />
-
-                </LinearLayout>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/questionCountSlider"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="3"
-                    android:valueTo="15"
-                    android:value="8"
-                    android:stepSize="1"
-                    app:thumbColor="@color/primary_color"
-                    app:trackColorActive="@color/primary_color" />
+                <!-- 已移除：問題數量設定 -->
 
             </LinearLayout>
 
@@ -258,7 +251,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:background="@drawable/glass_card_background">
+                android:background="@color/white">
 
                 <TextView
                     android:layout_width="match_parent"

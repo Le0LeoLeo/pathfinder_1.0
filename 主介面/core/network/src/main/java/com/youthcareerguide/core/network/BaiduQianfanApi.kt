@@ -5,6 +5,7 @@ import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.ResponseBody
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.*
@@ -33,7 +34,7 @@ data class QianfanMessage(
 
 // 百度千帆請求 - 根據官方文檔格式
 data class QianfanRequest(
-    @Json(name = "model") val model: String = "deepseek-v3.1-250821",
+    @Json(name = "model") val model: String = "ernie-4.5-turbo-128k", // 默认使用文心4.5Turbo模型（正確的模型名稱格式）
     @Json(name = "messages") val messages: List<QianfanMessage>,
     @Json(name = "stream") val stream: Boolean = false,
     @Json(name = "temperature") val temperature: Double? = null,
@@ -122,7 +123,22 @@ interface BaiduQianfanApi {
                 try {
                     val response = chain.proceed(req)
                     android.util.Log.e("QianfanAPI", "🔴 收到響應: HTTP ${response.code}")
-                    response
+                    
+                    // 如果是錯誤響應，記錄響應體內容
+                    if (!response.isSuccessful) {
+                        val errorBody = response.body?.string()
+                        android.util.Log.e("QianfanAPI", "🔴🔴🔴 HTTP ${response.code} 錯誤響應:")
+                        android.util.Log.e("QianfanAPI", "   響應體: $errorBody")
+                        
+                        // 重新創建響應體，因為已經讀取過了
+                        val contentType = response.body?.contentType()
+                        val newBody = okhttp3.ResponseBody.create(contentType, errorBody ?: "")
+                        response.newBuilder()
+                            .body(newBody)
+                            .build()
+                    } else {
+                        response
+                    }
                 } catch (e: Exception) {
                     android.util.Log.e("QianfanAPI", "🔴🔴🔴 請求失敗: ${e.message}", e)
                     throw e

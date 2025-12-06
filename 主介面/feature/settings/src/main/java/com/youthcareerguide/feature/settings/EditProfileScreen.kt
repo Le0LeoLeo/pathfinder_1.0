@@ -1,6 +1,8 @@
 package com.youthcareerguide.feature.settings
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -11,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -21,10 +25,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import com.youthcareerguide.core.data.model.User
 import com.youthcareerguide.core.ui.theme.*
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 /**
  * 編輯個人資料頁面
@@ -48,11 +52,12 @@ fun EditProfileScreen(
     var successMessage by rememberSaveable { mutableStateOf("") }
     
     val focusManager = LocalFocusManager.current
+    val coroutineScope = rememberCoroutineScope()
     
     // 初始化年級選擇
     LaunchedEffect(currentUser?.grade) {
         currentUser?.grade?.let { grade ->
-            selectedGradeOption = GradeOption.values().find { it.grade == grade }
+            selectedGradeOption = GradeOption.fromLegacyGrade(grade)
         }
     }
     
@@ -88,9 +93,20 @@ fun EditProfileScreen(
     val isFormValid = name.isNotBlank() && age.isNotBlank() && selectedGradeOption != null &&
                      nameError.isEmpty() && ageError.isEmpty() && gradeError.isEmpty()
     
+    val scrollState = rememberScrollState()
+    
+    // 調試：記錄按鈕狀態
+    LaunchedEffect(isLoading, isFormValid) {
+        android.util.Log.d("EditProfileScreen", "📊 按鈕狀態:")
+        android.util.Log.d("EditProfileScreen", "   isLoading: $isLoading")
+        android.util.Log.d("EditProfileScreen", "   isFormValid: $isFormValid")
+        android.util.Log.d("EditProfileScreen", "   按鈕 enabled: ${!isLoading}")
+    }
+    
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(scrollState)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -249,52 +265,103 @@ fun EditProfileScreen(
                 // 保存按鈕
                 Button(
                     onClick = { 
+                        android.util.Log.d("EditProfileScreen", "========================================")
+                        android.util.Log.d("EditProfileScreen", "🔘🔘🔘 保存按鈕被點擊 🔘🔘🔘")
+                        android.util.Log.d("EditProfileScreen", "   時間戳: ${System.currentTimeMillis()}")
+                        android.util.Log.d("EditProfileScreen", "   isLoading: $isLoading")
+                        android.util.Log.d("EditProfileScreen", "   isFormValid: $isFormValid")
+                        android.util.Log.d("EditProfileScreen", "========================================")
+                        
+                        // 驗證表單
+                        if (!isFormValid) {
+                            android.util.Log.w("EditProfileScreen", "⚠️ 表單驗證失敗")
+                            android.util.Log.d("EditProfileScreen", "   name: '$name', nameError: '$nameError'")
+                            android.util.Log.d("EditProfileScreen", "   age: '$age', ageError: '$ageError'")
+                            android.util.Log.d("EditProfileScreen", "   grade: ${selectedGradeOption?.displayName}, gradeError: '$gradeError'")
+                            errorMessage = "請填寫所有必填欄位"
+                            return@Button
+                        }
+                        
+                        android.util.Log.d("EditProfileScreen", "✅ 表單驗證通過，開始保存")
+                        
                         isLoading = true
                         errorMessage = ""
                         successMessage = ""
                         
-                        // 模擬保存過程
-                        CoroutineScope(Dispatchers.Main).launch {
-                            delay(1000) // 模擬網路請求
-                            
-                            // 創建更新後的用戶對象
-                            val updatedUser = currentUser?.copy(
-                                name = name,
-                                age = age.toIntOrNull() ?: 0,
-                                grade = selectedGradeOption?.grade ?: 0,
-                                interests = interests,
-                                dreamUniversity = dreamUniversity,
-                                updatedAt = System.currentTimeMillis()
-                            ) ?: User(
-                                id = "1", // 模擬用戶ID
+                        // 創建更新後的用戶對象
+                        val updatedUser = currentUser?.copy(
+                            name = name,
+                            age = age.toIntOrNull() ?: 0,
+                            grade = selectedGradeOption?.grade ?: 0,
+                            interests = interests,
+                            dreamUniversity = dreamUniversity,
+                            updatedAt = System.currentTimeMillis()
+                        ) ?: run {
+                            // 如果沒有現有用戶，創建新用戶（使用當前時間戳作為ID）
+                            User(
+                                id = System.currentTimeMillis().toString(),
                                 name = name,
                                 age = age.toIntOrNull() ?: 0,
                                 grade = selectedGradeOption?.grade ?: 0,
                                 interests = interests,
                                 dreamUniversity = dreamUniversity
                             )
-                            
-                            // TODO: 實際應用中應該調用 UserRepository 更新用戶數據
-                            // userRepository.updateUser(updatedUser)
-                            
-                            isLoading = false
-                            successMessage = "個人資料已成功更新！"
-                            onSaveSuccess(updatedUser)
+                        }
+                        
+                        android.util.Log.d("EditProfileScreen", "📝 創建更新後的用戶對象: ${updatedUser.name}, 年齡: ${updatedUser.age}, 年級: ${updatedUser.grade}")
+                        
+                        // 調用回調保存用戶數據
+                        coroutineScope.launch {
+                            try {
+                                android.util.Log.d("EditProfileScreen", "🔄 調用 onSaveSuccess 回調...")
+                                // 調用 onSaveSuccess 回調，讓父組件處理實際的數據庫保存
+                                onSaveSuccess(updatedUser)
+                                android.util.Log.d("EditProfileScreen", "✅ onSaveSuccess 回調已調用")
+                                
+                                // 等待一小段時間，讓父組件有時間處理保存操作
+                                delay(500)
+                                
+                                // 顯示成功消息（實際的保存結果由父組件通過 Toast 顯示）
+                                isLoading = false
+                                successMessage = "個人資料已成功更新！"
+                                android.util.Log.d("EditProfileScreen", "✅ 保存流程完成")
+                                
+                                // 1.5秒後自動關閉（由父組件處理）
+                                delay(1500)
+                            } catch (e: Exception) {
+                                android.util.Log.e("EditProfileScreen", "❌ 保存時發生錯誤", e)
+                                isLoading = false
+                                errorMessage = "保存失敗：${e.message ?: "未知錯誤"}"
+                            }
                         }
                     },
-                    enabled = !isLoading && isFormValid,
+                    enabled = !isLoading, // 允許點擊以顯示驗證錯誤
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF424242), // 深灰色背景
+                        contentColor = Color.White, // 白色文字
+                        disabledContainerColor = Color(0xFF757575),
+                        disabledContentColor = Color(0xFFBDBDBD)
+                    ),
+                    shape = MaterialTheme.shapes.medium, // 圓角按鈕
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
+                        .onGloballyPositioned { coordinates ->
+                            // 調試：記錄按鈕位置信息
+                            android.util.Log.d("EditProfileScreen", "📍 按鈕位置:")
+                            android.util.Log.d("EditProfileScreen", "   大小: ${coordinates.size.width}x${coordinates.size.height}")
+                            android.util.Log.d("EditProfileScreen", "   位置: ${coordinates.positionInRoot()}")
+                            android.util.Log.d("EditProfileScreen", "   是否在窗口內: ${coordinates.isAttached}")
+                        }
                 ) {
                     if (isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(20.dp),
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = Color.White
                         )
                     } else {
                         Text(
-                            text = "保存更改",
+                            text = "保存修改",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -383,7 +450,24 @@ enum class GradeOption(val displayName: String, val grade: Int) {
     UNIVERSITY_1("大學一年級", 13),
     UNIVERSITY_2("大學二年級", 14),
     UNIVERSITY_3("大學三年級", 15),
-    UNIVERSITY_4("大學四年級", 16)
+    UNIVERSITY_4("大學四年級", 16);
+
+    companion object {
+        fun fromLegacyGrade(grade: Int): GradeOption? {
+            values().find { it.grade == grade }?.let { return it }
+            val normalizedGrade = when (grade) {
+                1 -> 10
+                2 -> 11
+                3 -> 12
+                4 -> 13
+                5 -> 14
+                6 -> 15
+                7 -> 16
+                else -> null
+            } ?: return null
+            return values().find { it.grade == normalizedGrade }
+        }
+    }
 }
 
 /**

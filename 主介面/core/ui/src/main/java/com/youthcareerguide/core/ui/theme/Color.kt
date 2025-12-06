@@ -18,6 +18,34 @@ val Background = Color(0xFFFAFAFA)
 val Surface = Color(0xFFFFFFFF)
 val SurfaceVariant = Color(0xFFF5F5F5)
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🎨 APEX 品牌中性色（用於 AI 聊天界面，完全禁用 Material 3 紫色渲染）
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * APEX 品牌淺色背景
+ * 極淺的灰白，比純白更有質感
+ */
+val ApexLightBackground = Color(0xFFF8F9FA)
+
+/**
+ * APEX 品牌深色背景
+ * 深邃黑，非純黑
+ */
+val ApexDarkBackground = Color(0xFF121212)
+
+/**
+ * APEX 品牌卡片表面色
+ * 淺色模式下使用純白
+ */
+val ApexLightSurface = Color(0xFFFFFFFF)
+
+/**
+ * APEX 品牌深色表面色
+ * 深色模式下使用稍亮的深灰
+ */
+val ApexDarkSurface = Color(0xFF1E1E1E)
+
 // 文字色彩
 val OnPrimary = Color(0xFFFFFFFF)
 val OnSecondary = Color(0xFF000000)

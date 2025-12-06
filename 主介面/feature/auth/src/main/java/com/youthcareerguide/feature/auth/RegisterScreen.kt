@@ -61,10 +61,9 @@ fun RegisterScreen(
     var dreamUniversity by rememberSaveable { mutableStateOf(existingUser?.dreamUniversity ?: "") }
     var dreamMajor by rememberSaveable { mutableStateOf(existingUser?.dreamMajor ?: "") }
     // 新增完整個人資料欄位
-    var email by rememberSaveable { mutableStateOf(existingUser?.email ?: "") }
-    var phone by rememberSaveable { mutableStateOf(existingUser?.phone ?: "") }
+    var universityBudget by rememberSaveable { mutableStateOf(existingUser?.universityBudget ?: "") }
+    var financialCapability by rememberSaveable { mutableStateOf(existingUser?.financialCapability ?: "") }
     var city by rememberSaveable { mutableStateOf(existingUser?.city ?: "") }
-    var postalCode by rememberSaveable { mutableStateOf(existingUser?.postalCode ?: "") }
     var isLoading by rememberSaveable { mutableStateOf(false) }
     var errorMessage by rememberSaveable { mutableStateOf("") }
     
@@ -122,31 +121,11 @@ fun RegisterScreen(
         }
     }
     
-    fun validateEmail(email: String): String {
-        if (email.isBlank()) return "" // 可選欄位
-        return when {
-            !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "請輸入有效的電子郵件地址"
-            else -> ""
-        }
-    }
-    
-    fun validatePhone(phone: String): String {
-        if (phone.isBlank()) return "" // 可選欄位
-        return when {
-            phone.length < 10 -> "電話號碼至少10位數"
-            !phone.all { it.isDigit() || it == '-' || it == ' ' } -> "請輸入有效的電話號碼"
-            else -> ""
-        }
-    }
-    
     val nameError = validateName(name)
     val ageError = validateAge(age)
     val gradeError = validateGradeOption(selectedGradeOption)
-    val emailError = validateEmail(email)
-    val phoneError = validatePhone(phone)
     val isFormValid = name.isNotBlank() && age.isNotBlank() && selectedGradeOption != null &&
-                     nameError.isEmpty() && ageError.isEmpty() && gradeError.isEmpty() &&
-                     emailError.isEmpty() && phoneError.isEmpty()
+                     nameError.isEmpty() && ageError.isEmpty() && gradeError.isEmpty()
     
     Box(
         modifier = Modifier
@@ -378,24 +357,20 @@ fun RegisterScreen(
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 
-                // 電子郵件輸入（可選）
+                // 大學預算（可選）
                 OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("電子郵件（可選）") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                    placeholder = { Text("example@email.com") },
+                    value = universityBudget,
+                    onValueChange = { universityBudget = it },
+                    label = { Text("預估大學預算（可選）") },
+                    leadingIcon = { Icon(Icons.Default.AttachMoney, contentDescription = null) },
+                    placeholder = { Text("例如：每年 20 萬") },
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Email,
+                        keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Next
                     ),
                     keyboardActions = KeyboardActions(
                         onNext = { focusManager.moveFocus(FocusDirection.Down) }
                     ),
-                    isError = emailError.isNotEmpty(),
-                    supportingText = if (emailError.isNotEmpty()) {
-                        { Text(emailError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
                     singleLine = true,
                     maxLines = 1,
                     colors = OutlinedTextFieldDefaults.colors(
@@ -409,24 +384,20 @@ fun RegisterScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
                 
-                // 電話號碼輸入（可選）
+                // 經濟能力（可選）
                 OutlinedTextField(
-                    value = phone,
-                    onValueChange = { phone = it },
-                    label = { Text("電話號碼（可選）") },
-                    leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) },
-                    placeholder = { Text("0912-345-678") },
+                    value = financialCapability,
+                    onValueChange = { financialCapability = it },
+                    label = { Text("家庭經濟能力（可選）") },
+                    leadingIcon = { Icon(Icons.Default.AccountBalance, contentDescription = null) },
+                    placeholder = { Text("例如：可負擔私校學費") },
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Phone,
+                        keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Next
                     ),
                     keyboardActions = KeyboardActions(
                         onNext = { focusManager.moveFocus(FocusDirection.Down) }
                     ),
-                    isError = phoneError.isNotEmpty(),
-                    supportingText = if (phoneError.isNotEmpty()) {
-                        { Text(phoneError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
                     singleLine = true,
                     maxLines = 1,
                     colors = OutlinedTextFieldDefaults.colors(
@@ -467,33 +438,6 @@ fun RegisterScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
                 
-                // 郵政編號輸入（可選）
-                OutlinedTextField(
-                    value = postalCode,
-                    onValueChange = { postalCode = it },
-                    label = { Text("郵政編號（可選）") },
-                    leadingIcon = { Icon(Icons.Default.LocalPostOffice, contentDescription = null) },
-                    placeholder = { Text("例如：100、400...") },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Done
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onDone = { focusManager.clearFocus() }
-                    ),
-                    singleLine = true,
-                    maxLines = 1,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.Black,
-                        unfocusedTextColor = Color.Black,
-                        focusedLabelColor = Color(0xFF1976D2),
-                        unfocusedLabelColor = Color(0xFF6B7280),
-                        focusedBorderColor = Color(0xFF1976D2),
-                        unfocusedBorderColor = Color(0xFFE5E7EB)
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                
                 Spacer(modifier = Modifier.height(8.dp))
                 
                 // 註冊按鈕
@@ -515,10 +459,9 @@ fun RegisterScreen(
                                     interests = interests,
                                     dreamUniversity = dreamUniversity,
                                     dreamMajor = dreamMajor,
-                                    email = email,
-                                    phone = phone,
-                                    city = city,
-                                    postalCode = postalCode
+                                    universityBudget = universityBudget,
+                                    financialCapability = financialCapability,
+                                    city = city
                                 )
                             } else {
                                 // 註冊模式：創建新用戶
@@ -530,10 +473,9 @@ fun RegisterScreen(
                                     interests = interests,
                                     dreamUniversity = dreamUniversity,
                                     dreamMajor = dreamMajor,
-                                    email = email,
-                                    phone = phone,
-                                    city = city,
-                                    postalCode = postalCode
+                                    universityBudget = universityBudget,
+                                    financialCapability = financialCapability,
+                                    city = city
                                 )
                             }
                             
