@@ -75,10 +75,12 @@ class SettingsActivity : AppCompatActivity() {
             // 載入語音設置
             val speechRate = sharedPreferences.getFloat("speech_rate", 1.0f)
             val speechPitch = sharedPreferences.getFloat("speech_pitch", 1.0f)
+            val speechVolume = sharedPreferences.getFloat("speech_volume", 1.0f)
             val voiceGender = sharedPreferences.getString("voice_gender", "female")
             
-            seekBarSpeechRate.progress = (speechRate * 10).toInt()
-            seekBarSpeechPitch.progress = (speechPitch * 10).toInt()
+            seekBarSpeechRate.progress = (speechRate.coerceIn(0f, 2f) * 10).toInt()
+            seekBarSpeechPitch.progress = (speechPitch.coerceIn(0f, 2f) * 10).toInt()
+            seekBarSpeechVolume.progress = (speechVolume.coerceIn(0f, 2f) * 10).toInt()
             
             when (voiceGender) {
                 "male" -> radioMale.isChecked = true
@@ -88,6 +90,7 @@ class SettingsActivity : AppCompatActivity() {
             // 更新顯示值
             tvSpeechRateValue.text = "%.1f".format(speechRate)
             tvSpeechPitchValue.text = "%.1f".format(speechPitch)
+            tvSpeechVolumeValue.text = "%.1f".format(speechVolume)
             
             // 設置滑動條監聽器
             seekBarSpeechRate.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
@@ -103,6 +106,15 @@ class SettingsActivity : AppCompatActivity() {
                 override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
                     val value = progress / 10.0f
                     tvSpeechPitchValue.text = "%.1f".format(value)
+                }
+                override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {}
+            })
+
+            seekBarSpeechVolume.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+                    val value = progress / 10.0f
+                    tvSpeechVolumeValue.text = "%.1f".format(value)
                 }
                 override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
                 override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {}
@@ -134,10 +146,12 @@ class SettingsActivity : AppCompatActivity() {
                 // 保存語音設置
                 val speechRate = seekBarSpeechRate.progress / 10.0f
                 val speechPitch = seekBarSpeechPitch.progress / 10.0f
+                val speechVolume = seekBarSpeechVolume.progress / 10.0f
                 val voiceGender = if (radioMale.isChecked) "male" else "female"
                 
                 putFloat("speech_rate", speechRate)
                 putFloat("speech_pitch", speechPitch)
+                putFloat("speech_volume", speechVolume)
                 putString("voice_gender", voiceGender)
                 
                 apply()
@@ -155,9 +169,11 @@ class SettingsActivity : AppCompatActivity() {
             
             val speechRate = seekBarSpeechRate.progress / 10.0f
             val speechPitch = seekBarSpeechPitch.progress / 10.0f
+            val speechVolume = seekBarSpeechVolume.progress / 10.0f
             ttsService.setTTSSettings(
                 speechRate,
                 speechPitch,
+                speechVolume,
                 if (radioMale.isChecked) TTSService.VoiceGender.MALE else TTSService.VoiceGender.FEMALE
             )
             
@@ -193,9 +209,10 @@ class SettingsActivity : AppCompatActivity() {
             val testText = "這是語音測試，如果您能聽到這段話，說明設置正確。"
             val speechRate = seekBarSpeechRate.progress / 10.0f
             val speechPitch = seekBarSpeechPitch.progress / 10.0f
+            val speechVolume = seekBarSpeechVolume.progress / 10.0f
             val voiceGender = if (radioMale.isChecked) TTSService.VoiceGender.MALE else TTSService.VoiceGender.FEMALE
             
-            ttsService.setTTSSettings(speechRate, speechPitch, voiceGender)
+            ttsService.setTTSSettings(speechRate, speechPitch, speechVolume, voiceGender)
             
             lifecycleScope.launch {
                 try {
@@ -225,10 +242,12 @@ class SettingsActivity : AppCompatActivity() {
             // 重置語音設置
             seekBarSpeechRate.progress = 10 // 1.0
             seekBarSpeechPitch.progress = 10 // 1.0
+            seekBarSpeechVolume.progress = 10 // 1.0
             radioFemale.isChecked = true
             
             tvSpeechRateValue.text = "1.0"
             tvSpeechPitchValue.text = "1.0"
+            tvSpeechVolumeValue.text = "1.0"
             
             Toast.makeText(this@SettingsActivity, "設置已重置", Toast.LENGTH_SHORT).show()
         }

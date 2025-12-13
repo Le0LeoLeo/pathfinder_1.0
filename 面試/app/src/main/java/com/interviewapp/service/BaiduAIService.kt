@@ -35,6 +35,7 @@ class BaiduAIService private constructor(private val context: Context) {
     // 千帆API密钥 - 根据成功案例配置
     private var qianfanApiKey: String = ""
     private var qianfanSecretKey: String = ""
+    private var qianfanModel: String = ""
     
     // 百度API端點
     private val SPEECH_TO_TEXT_URL = "https://vop.baidu.com/server_api"
@@ -44,6 +45,9 @@ class BaiduAIService private constructor(private val context: Context) {
     // 百度千帆API端点 - 根据成功案例配置
     private val QIANFAN_BASE_URL = "https://qianfan.baidubce.com/"
     private val QIANFAN_CHAT_URL = "${QIANFAN_BASE_URL}v2/chat/completions"
+    
+    // 文心快速(ERNIE Speed) 型號名（僅用於即時建議）
+    private val ERNIE_SPEED_MODEL = "ernie-speed-128k"
     
     
     // DeepSeek API 配置
@@ -84,6 +88,7 @@ class BaiduAIService private constructor(private val context: Context) {
             // 加载千帆 API 密钥 - 根据成功案例配置
             qianfanApiKey = resources.getString(resources.getIdentifier("qianfan_api_key", "string", packageName))
             qianfanSecretKey = resources.getString(resources.getIdentifier("qianfan_secret_key", "string", packageName))
+            qianfanModel = resources.getString(resources.getIdentifier("qianfan_model", "string", packageName))
             
             // 加载 DeepSeek API 密钥
             deepSeekApiKey = resources.getString(resources.getIdentifier("deepseek_api_key", "string", packageName))
@@ -92,6 +97,7 @@ class BaiduAIService private constructor(private val context: Context) {
             android.util.Log.d("BaiduAIService", "百度 App ID: $appId")
             android.util.Log.d("BaiduAIService", "百度 API Key已加载: ${apiKey.take(10)}...")
             android.util.Log.d("BaiduAIService", "千帆 API Key已加载: ${qianfanApiKey.take(10)}...")
+            android.util.Log.d("BaiduAIService", "千帆模型: $qianfanModel")
             android.util.Log.d("BaiduAIService", "DeepSeek API密钥已加载: ${deepSeekApiKey.take(10)}...")
             
         } catch (e: Exception) {
@@ -316,7 +322,7 @@ class BaiduAIService private constructor(private val context: Context) {
             
             // 構建請求參數 - 符合千帆 API規范
             val requestData = JSONObject().apply {
-                put("model", "deepseek-v3.1-250821") // 使用成功案例中的模型
+                put("model", if (qianfanModel.isNotEmpty()) qianfanModel else "ernie-4.5-turbo-128k")
                 put("messages", JSONArray().apply {
                     // 添加系統消息
                     put(JSONObject().apply {
@@ -414,6 +420,131 @@ class BaiduAIService private constructor(private val context: Context) {
             android.util.Log.e("BaiduAIService", "千帆 API調用失敗: ${e.message}")
             throw e
         }
+    }
+    
+    /**
+     * 使用文心快速（ERNIE Speed）生成即時建議（為底部建議框準備，短小、可操作）
+     */
+    suspend fun generateRealtimeSuggestions(
+        userInput: String,
+        emotion: EmotionType
+    ): Result<String> = withContext(Dispatchers.IO) {
+        try {
+            // 構建更短、更偏行動導向的提示詞
+            val prompt = """
+                根據候選人的最新回答，生成3條「非常短、可操作」的面試建議。
+                風格：中文，簡潔、指令式，每條不超過20字。
+                顯示為條列點（- 開頭）。避免重複。
+                
+                候選人回答：$userInput
+            """.trimIndent()
+            
+            val suggestions = callQianfanForSuggestions(prompt)
+            Result.success(suggestions)
+        } catch (e: Exception) {
+            android.util.Log.e("BaiduAIService", "即時建議生成失敗: ${e.message}")
+            Result.failure(e)
+        }
+    }
+    
+    /**
+     * 調用千帆API（ERNIE Speed 型號）生成建議文本
+     */
+    private suspend fun callQianfanForSuggestions(prompt: String): String = withContext(Dispatchers.IO) {
+        // 密鑰檢查
+        if (qianfanApiKey.isEmpty()) {
+            throw Exception("千帆API密钥未配置")
+        }
+        
+        // 構建請求（使用快速型號，較小輸出）
+        val requestData = JSONObject().apply {
+            put("model", ERNIE_SPEED_MODEL)
+            put("messages", JSONArray().apply {
+                put(JSONObject().apply {
+                    put("role", "system")
+                    put("content", "你是面試教練，輸出短小且可操作的建議，列表格式。")
+                })
+                put(JSONObject().apply {
+                    put("role", "user")
+                    put("content", prompt)
+                })
+            })
+            put("temperature", 0.3)
+            put("max_tokens", 180)
+            put("stream", false)
+        }
+        
+        android.util.Log.d("BaiduAIService", "發送ERNIE Speed建議請求: $requestData")
+        
+        val url = URL(QIANFAN_CHAT_URL)
+        val connection = url.openConnection() as HttpURLConnection
+        connection.requestMethod = "POST"
+        connection.setRequestProperty("Content-Type", "application/json")
+        connection.setRequestProperty("Authorization", "Bearer $qianfanApiKey")
+        connection.setRequestProperty("User-Agent", "InterviewApp/1.0")
+        connection.doOutput = true
+        connection.connectTimeout = 30000
+        connection.readTimeout = 30000
+        
+        connection.outputStream.use { os ->
+            OutputStreamWriter(os, "UTF-8").use { it.write(requestData.toString()) }
+        }
+        
+        val responseCode = connection.responseCode
+        val responseText = if (responseCode == 200) {
+            BufferedReader(InputStreamReader(connection.inputStream, "UTF-8")).use { it.readText() }
+        } else {
+            BufferedReader(InputStreamReader(connection.errorStream ?: connection.inputStream, "UTF-8")).use { it.readText() }
+                .also { throw Exception("ERNIE Speed 請求失敗 (HTTP $responseCode): $it") }
+        }
+        
+        android.util.Log.d("BaiduAIService", "ERNIE Speed 建議響應: $responseText")
+        
+        val json = JSONObject(responseText)
+        if (json.has("error_code")) {
+            val code = json.getInt("error_code")
+            val msg = json.optString("error_msg", "未知錯誤")
+            throw Exception("ERNIE Speed 錯誤 ($code): $msg")
+        }
+        
+        val choices = json.getJSONArray("choices")
+        if (choices.length() == 0) throw Exception("ERNIE Speed 未返回內容")
+        val content = choices.getJSONObject(0).getJSONObject("message").getString("content").trim()
+        if (content.isEmpty()) throw Exception("ERNIE Speed 返回空內容")
+        
+        formatSuggestionsOutput(content)
+    }
+    
+    /**
+     * 將模型回應整理為純條列點：
+     * - 移除任何開場或說明句（非條列點）
+     * - 僅保留以 - / • / － 開頭的行
+     * - 最多保留3條，並做長度裁剪至20字
+     */
+    private fun formatSuggestionsOutput(raw: String): String {
+        val lines = raw.split('\n')
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        
+        val bulletPrefixes = listOf("-", "•", "－")
+        val bullets = lines.filter { line ->
+            bulletPrefixes.any { prefix -> line.startsWith(prefix) }
+        }.map { line ->
+            // 去掉原前綴並裁剪長度
+            val withoutPrefix = line.removePrefix("-").removePrefix("•").removePrefix("－").trim()
+            val clipped = if (withoutPrefix.length > 20) withoutPrefix.substring(0, 20) else withoutPrefix
+            "- $clipped"
+        }.take(3)
+        
+        // 如果模型沒有嚴格遵循條列格式，嘗試從全文中提取句子作為條列
+        val ensured = if (bullets.isNotEmpty()) bullets else {
+            lines.map { it.replace(Regex("^[\\p{Punct}\\p{Zs}]+"), "") }
+                .filter { it.isNotEmpty() }
+                .map { s -> "- " + (if (s.length > 20) s.substring(0, 20) else s) }
+                .take(3)
+        }
+        
+        return ensured.joinToString("\n")
     }
     
     /**

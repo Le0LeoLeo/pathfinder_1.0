@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.media.MediaRecorder
 import android.os.Bundle
 import android.widget.Toast
+import android.text.method.ScrollingMovementMethod
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -47,6 +48,7 @@ class InterviewActivity : AppCompatActivity() {
     private var currentQuestion: InterviewQuestion? = null
     private var userSurvey: UserSurvey? = null
     private var isFirstQuestion = true
+    private val conversationEntries = mutableListOf<String>()
     
     companion object {
         private const val REQUEST_RECORD_AUDIO_PERMISSION = 200
@@ -195,7 +197,59 @@ class InterviewActivity : AppCompatActivity() {
             btnEndInterview.setOnClickListener {
                 endInterview()
             }
+            
+            conversationText.movementMethod = ScrollingMovementMethod()
+            resetSecondaryDialog()
         }
+    }
+    
+    private fun resetConversationLog(initialMessage: String) {
+        conversationEntries.clear()
+        addConversationEntry("面試官", initialMessage)
+        binding.conversationText.setBackgroundResource(R.drawable.question_background)
+    }
+    
+    private fun addConversationEntry(speaker: String, message: String) {
+        val trimmed = message.trim()
+        if (trimmed.isEmpty()) return
+        val formatted = if (trimmed.contains("\n")) {
+            "$speaker:\n$trimmed"
+        } else {
+            "$speaker: $trimmed"
+        }
+        conversationEntries.add(formatted)
+        binding.conversationText.text = conversationEntries.joinToString("\n\n")
+        binding.conversationText.post {
+            val layout = binding.conversationText.layout
+            if (layout != null) {
+                val scrollAmount = layout.height - binding.conversationText.height
+                if (scrollAmount > 0) {
+                    binding.conversationText.scrollTo(0, scrollAmount)
+                } else {
+                    binding.conversationText.scrollTo(0, 0)
+                }
+            }
+        }
+    }
+    
+    private fun addSystemMessage(message: String) {
+        addConversationEntry("系統", message)
+    }
+    
+    private fun addUserMessage(message: String) {
+        addConversationEntry("你", message)
+    }
+    
+    private fun addAssistantMessage(message: String) {
+        addConversationEntry("AI", message)
+    }
+    
+    private fun addFeedbackMessage(message: String) {
+        addConversationEntry("AI反饋", message)
+    }
+    
+    private fun resetSecondaryDialog() {
+        binding.secondaryDialogText.text = "稍後將顯示其他資訊"
     }
     
     /**
@@ -329,6 +383,7 @@ class InterviewActivity : AppCompatActivity() {
     private fun showWelcomeMessage() {
         val welcomeText = "歡迎參加模擬面試！我是您的AI面試官。請準備好回答問題，我們現在開始。"
         
+        resetConversationLog(welcomeText)
         binding.statusText.text = "面試官正在說話..."
         avatarService.playSpeakingAnimation(EmotionType.NEUTRAL)
         
@@ -392,15 +447,12 @@ class InterviewActivity : AppCompatActivity() {
                     )
                     
                     // 顯示問題
-                    binding.questionText.text = questionText
+                    resetConversationLog(questionText)
                     binding.statusText.text = "🎤 面試官正在提問..."
                     binding.btnStartStop.text = "開始錄音"
                     
-                    // 清除之前的回答和回應
-                    binding.userAnswerText.text = "您的回答將在這裡顯示"
-                    binding.aiResponseText.text = "AI回應將在這裡顯示"
-                    binding.feedbackText.text = "反饋將在這裡顯示"
                     binding.emotionText.text = "情緒: 等待檢測"
+                    resetSecondaryDialog()
                     
                     avatarService.playSpeakingAnimation(EmotionType.NEUTRAL)
                     
@@ -441,15 +493,12 @@ class InterviewActivity : AppCompatActivity() {
         )
         
         // 確保問題正確顯示
-        binding.questionText.text = questionText
+        resetConversationLog(questionText)
         binding.statusText.text = "🎤 面試官正在提問..."
         binding.btnStartStop.text = "開始錄音"
         
-        // 清除之前的回答和回應
-        binding.userAnswerText.text = "您的回答將在這裡顯示"
-        binding.aiResponseText.text = "AI回應將在這裡顯示"
-        binding.feedbackText.text = "反饋將在這裡顯示"
         binding.emotionText.text = "情緒: 等待檢測"
+        resetSecondaryDialog()
         
         android.util.Log.d("InterviewActivity", "顯示預設問題: $questionText")
         
@@ -502,8 +551,8 @@ class InterviewActivity : AppCompatActivity() {
             binding.emotionText.text = "情緒: 錄音中..."
             
             // 添加錄音狀態指示器
-            binding.questionText.setBackgroundColor(0xFFFFE0E0.toInt()) // 淺紅色背景
-            binding.userAnswerText.text = "正在錄音，請說話..."
+            binding.conversationText.setBackgroundColor(0xFFFFE0E0.toInt()) // 淺紅色背景
+            addSystemMessage("正在錄音，請開始說話")
             
             avatarService.playListeningAnimation()
             
@@ -535,7 +584,7 @@ class InterviewActivity : AppCompatActivity() {
             binding.emotionText.text = "情緒: 分析中..."
             
             // 恢復正常背景色
-            binding.questionText.setBackgroundColor(0xFFE8F5E8.toInt()) // 淺綠色背景
+            binding.conversationText.setBackgroundColor(0xFFE8F5E8.toInt()) // 淺綠色背景
             
             avatarService.playThinkingAnimation()
             
@@ -549,29 +598,29 @@ class InterviewActivity : AppCompatActivity() {
                     // 檢查錄音時長是否足夠
                     if (recordingDuration < 1000) { // 少於1秒
                         Toast.makeText(this, "錄音時間太短，請至少錄音1秒", Toast.LENGTH_LONG).show()
-                        binding.userAnswerText.text = "錄音時間太短，請重新錄音"
+                        addSystemMessage("錄音時間太短，請重新錄音")
                         binding.statusText.text = "⚠️ 錄音時間太短"
                         return
                     }
                     
                     Toast.makeText(this, "錄音成功！文件大小: ${fileSize} bytes, 時長: ${recordingDuration}ms", Toast.LENGTH_SHORT).show()
-                    binding.userAnswerText.text = "錄音完成，正在處理..."
+                    addSystemMessage("錄音完成，正在處理錄音...")
                     
                     // 處理錄音數據
                     processRecording()
                 } else {
                     Toast.makeText(this, "錄音文件為空，請重新錄音", Toast.LENGTH_LONG).show()
-                    binding.userAnswerText.text = "錄音失敗，請重新錄音"
+                    addSystemMessage("錄音失敗，請重新錄音")
                 }
             } else {
                 Toast.makeText(this, "錄音文件不存在，請重新錄音", Toast.LENGTH_LONG).show()
-                binding.userAnswerText.text = "錄音失敗，請重新錄音"
+                addSystemMessage("錄音失敗，請重新錄音")
             }
             
         } catch (e: Exception) {
             android.util.Log.e("InterviewActivity", "停止錄音失敗: ${e.message}")
             Toast.makeText(this, "停止錄音失敗: ${e.message}", Toast.LENGTH_LONG).show()
-            binding.userAnswerText.text = "錄音失敗: ${e.message}"
+            addSystemMessage("錄音失敗: ${e.message}")
         } finally {
             // 確保錄音器被釋放
             releaseMediaRecorder()
@@ -629,7 +678,7 @@ class InterviewActivity : AppCompatActivity() {
                 // 验证音频数据
                 if (audioData.isEmpty()) {
                     android.util.Log.e("InterviewActivity", "音頻數據為空")
-                    binding.userAnswerText.text = "錄音數據為空，請重新錄音"
+                    addSystemMessage("錄音數據為空，請重新錄音")
                     binding.statusText.text = "❌ 錄音數據無效"
                     Toast.makeText(this@InterviewActivity, "錄音數據為空，請重新錄音", Toast.LENGTH_LONG).show()
                     return@launch
@@ -637,7 +686,7 @@ class InterviewActivity : AppCompatActivity() {
                 
                 if (audioData.size < 2000) { // 小于2KB的音频可能太短
                     android.util.Log.w("InterviewActivity", "音頻數據太短: ${audioData.size} bytes")
-                    binding.userAnswerText.text = "錄音時間太短，請重新錄音"
+                    addSystemMessage("錄音時間太短，請重新錄音")
                     binding.statusText.text = "⚠️ 錄音時間太短"
                     Toast.makeText(this@InterviewActivity, "錄音時間太短，請重新錄音", Toast.LENGTH_LONG).show()
                     return@launch
@@ -651,19 +700,19 @@ class InterviewActivity : AppCompatActivity() {
                     
                     // 检查是否是系统提示信息（空识别结果的情况）
                     if (text.contains("请再说一遍") || text.contains("没有识别到语音") || text.contains("重新录音")) {
-                        binding.userAnswerText.text = "⚠️ $text"
+                        addSystemMessage("⚠️ $text")
                         binding.statusText.text = "🎤 请重新录音回答问题"
                         Toast.makeText(this@InterviewActivity, text, Toast.LENGTH_LONG).show()
                         
                         // 显示当前问题，让用户重新回答
                         currentQuestion?.let { question ->
-                            binding.questionText.text = "请重新回答: ${question.question}"
+                            addConversationEntry("面試官", "请重新回答: ${question.question}")
                         }
                         return@onSuccess
                     }
                     
                     // 正常的语音识别结果
-                    binding.userAnswerText.text = "您的回答: $text"
+                    addUserMessage(text)
                     binding.statusText.text = "✅ 語音識別完成，正在分析情緒..."
                     
                     // 情緒檢測
@@ -685,19 +734,19 @@ class InterviewActivity : AppCompatActivity() {
                     }
                 }.onFailure { error ->
                     android.util.Log.e("InterviewActivity", "語音識別失敗: ${error.message}")
-                    binding.userAnswerText.text = "語音識別失敗: ${error.message}"
+                    addSystemMessage("語音識別失敗: ${error.message}")
                     binding.statusText.text = "❌ 語音識別失敗，请重新录音"
                     ErrorHandler.handleSpeechRecognitionError(this@InterviewActivity, error.message ?: "未知错误", showToast = true)
                     
                     // 显示重试提示
                     currentQuestion?.let { question ->
-                        binding.questionText.text = "请重新回答: ${question.question}"
+                        addConversationEntry("面試官", "请重新回答: ${question.question}")
                     }
                 }
                 
             } catch (e: Exception) {
                 android.util.Log.e("InterviewActivity", "處理錄音失敗: ${e.message}")
-                binding.userAnswerText.text = "處理錄音失敗: ${e.message}"
+                addSystemMessage("處理錄音失敗: ${e.message}")
                 binding.statusText.text = "❌ 處理錄音失敗"
                 Toast.makeText(this@InterviewActivity, "處理錄音失敗: ${e.message}", Toast.LENGTH_LONG).show()
             }
@@ -712,6 +761,23 @@ class InterviewActivity : AppCompatActivity() {
             try {
                 binding.statusText.text = "🤖 正在生成AI回應..."
                 
+                // 併發生成即時建議（使用ERNIE Speed）並更新底部框
+                lifecycleScope.launch {
+                    try {
+                        binding.secondaryDialogText.text = "即時建議生成中..."
+                        val suggestionResult = baiduAIService.generateRealtimeSuggestions(userAnswer, emotion)
+                        suggestionResult.onSuccess { suggestions ->
+                            binding.secondaryDialogText.text = suggestions
+                        }.onFailure { e ->
+                            android.util.Log.w("InterviewActivity", "即時建議生成失敗: ${e.message}")
+                            binding.secondaryDialogText.text = "暫無即時建議"
+                        }
+                    } catch (e: Exception) {
+                        android.util.Log.w("InterviewActivity", "即時建議異常: ${e.message}")
+                        binding.secondaryDialogText.text = "暫無即時建議"
+                    }
+                }
+                
                 val responseResult = baiduAIService.generateInterviewResponse(
                     userAnswer, 
                     emotion,
@@ -722,8 +788,7 @@ class InterviewActivity : AppCompatActivity() {
                     android.util.Log.d("InterviewActivity", "AI回應生成成功")
                     
                     // 顯示AI回應
-                    binding.aiResponseText.text = "AI回應: ${response.message}"
-                    binding.feedbackText.text = "反饋: ${response.feedback}"
+                    addAssistantMessage(response.message)
                     binding.statusText.text = "✅ AI回應生成完成，正在播放..."
                     
                     // 播放AI回應
@@ -738,16 +803,14 @@ class InterviewActivity : AppCompatActivity() {
                     
                 }.onFailure { error ->
                     android.util.Log.e("InterviewActivity", "AI回應生成失敗: ${error.message}")
-                    binding.aiResponseText.text = "AI回應生成失敗: ${error.message}"
-                    binding.feedbackText.text = "無法生成反饋"
+                    addSystemMessage("AI回應生成失敗: ${error.message}")
                     binding.statusText.text = "❌ AI回應生成失敗"
                     ErrorHandler.handleAPIError(this@InterviewActivity, error, showToast = true)
                 }
                 
             } catch (e: Exception) {
                 android.util.Log.e("InterviewActivity", "生成AI回應異常: ${e.message}")
-                binding.aiResponseText.text = "生成AI回應異常: ${e.message}"
-                binding.feedbackText.text = "無法生成反饋"
+                addSystemMessage("生成AI回應異常: ${e.message}")
                 binding.statusText.text = "❌ 生成AI回應異常"
                 Toast.makeText(this@InterviewActivity, "生成AI回應失敗: ${e.message}", Toast.LENGTH_LONG).show()
             }

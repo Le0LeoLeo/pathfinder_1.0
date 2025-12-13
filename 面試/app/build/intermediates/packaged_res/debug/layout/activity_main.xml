@@ -16,13 +16,6 @@
         android:layout_marginTop="48dp"
         android:layout_marginBottom="48dp">
 
-        <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:src="@drawable/ic_interview_avatar"
-            android:contentDescription="面試助手頭像"
-            android:layout_marginBottom="24dp" />
-
         <TextView
             android:id="@+id/titleText"
             android:layout_width="wrap_content"

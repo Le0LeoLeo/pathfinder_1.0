@@ -54,17 +54,24 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final SeekBar seekBarSpeechRate;
 
   @NonNull
+  public final SeekBar seekBarSpeechVolume;
+
+  @NonNull
   public final TextView tvSpeechPitchValue;
 
   @NonNull
   public final TextView tvSpeechRateValue;
+
+  @NonNull
+  public final TextView tvSpeechVolumeValue;
 
   private ActivitySettingsBinding(@NonNull ScrollView rootView, @NonNull Button btnReset,
       @NonNull Button btnSave, @NonNull Button btnTest, @NonNull TextInputEditText etApiKey,
       @NonNull TextInputEditText etAppId, @NonNull TextInputEditText etSecretKey,
       @NonNull RadioButton radioFemale, @NonNull RadioButton radioMale,
       @NonNull SeekBar seekBarSpeechPitch, @NonNull SeekBar seekBarSpeechRate,
-      @NonNull TextView tvSpeechPitchValue, @NonNull TextView tvSpeechRateValue) {
+      @NonNull SeekBar seekBarSpeechVolume, @NonNull TextView tvSpeechPitchValue,
+      @NonNull TextView tvSpeechRateValue, @NonNull TextView tvSpeechVolumeValue) {
     this.rootView = rootView;
     this.btnReset = btnReset;
     this.btnSave = btnSave;
@@ -76,8 +83,10 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.radioMale = radioMale;
     this.seekBarSpeechPitch = seekBarSpeechPitch;
     this.seekBarSpeechRate = seekBarSpeechRate;
+    this.seekBarSpeechVolume = seekBarSpeechVolume;
     this.tvSpeechPitchValue = tvSpeechPitchValue;
     this.tvSpeechRateValue = tvSpeechRateValue;
+    this.tvSpeechVolumeValue = tvSpeechVolumeValue;
   }
 
   @Override
@@ -167,6 +176,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.seekBarSpeechVolume;
+      SeekBar seekBarSpeechVolume = ViewBindings.findChildViewById(rootView, id);
+      if (seekBarSpeechVolume == null) {
+        break missingId;
+      }
+
       id = R.id.tvSpeechPitchValue;
       TextView tvSpeechPitchValue = ViewBindings.findChildViewById(rootView, id);
       if (tvSpeechPitchValue == null) {
@@ -179,9 +194,16 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvSpeechVolumeValue;
+      TextView tvSpeechVolumeValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvSpeechVolumeValue == null) {
+        break missingId;
+      }
+
       return new ActivitySettingsBinding((ScrollView) rootView, btnReset, btnSave, btnTest,
           etApiKey, etAppId, etSecretKey, radioFemale, radioMale, seekBarSpeechPitch,
-          seekBarSpeechRate, tvSpeechPitchValue, tvSpeechRateValue);
+          seekBarSpeechRate, seekBarSpeechVolume, tvSpeechPitchValue, tvSpeechRateValue,
+          tvSpeechVolumeValue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

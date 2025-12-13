@@ -3,9 +3,9 @@ package com.interviewapp.service
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 // import com.baidu.aip.speech.AipSpeech
@@ -14,7 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
+import kotlin.math.roundToInt
 import java.net.HttpURLConnection
 import java.net.URL
 import java.io.OutputStreamWriter
@@ -34,6 +34,7 @@ class TTSService private constructor(context: Context) {
     // TTS設置
     private var speechRate = 1.0f
     private var speechPitch = 1.0f
+    private var speechVolume = 1.0f
     private var voiceGender = VoiceGender.FEMALE
     
     // TTS初始化狀態
@@ -136,9 +137,10 @@ class TTSService private constructor(context: Context) {
     /**
      * 設置TTS參數
      */
-    fun setTTSSettings(rate: Float, pitch: Float, gender: VoiceGender) {
+    fun setTTSSettings(rate: Float, pitch: Float, volume: Float, gender: VoiceGender) {
         speechRate = rate
         speechPitch = pitch
+        speechVolume = volume
         voiceGender = gender
         
         androidTTS?.setSpeechRate(rate)
@@ -230,31 +232,21 @@ class TTSService private constructor(context: Context) {
             params["cuid"] = "interview_app"
             params["ctp"] = "1"
             params["lan"] = "zh"
-            params["spd"] = "5" // 語速
-            params["pit"] = "5" // 音調
-            params["vol"] = "15" // 音量
-            params["per"] = "1" // 發音人：0-女聲，1-男聲，3-度逍遙，4-度嬌嬌
+            
+            val userSpeed = mapRateToBaiduParam(speechRate)
+            val userPitch = mapPitchToBaiduParam(speechPitch)
+            val userVolume = mapVolumeToBaiduParam(speechVolume)
+            
+            params["spd"] = userSpeed.toString() // 語速
+            params["pit"] = userPitch.toString() // 音調
+            params["vol"] = userVolume.toString() // 音量
+            params["per"] = getBaiduSpeakerId() // 發音人
             params["aue"] = "3" // 音頻格式：3為mp3
             
             // 根據情緒調整參數
-            when (emotion) {
-                EmotionType.NERVOUS -> {
-                    params["spd"] = "4" // 較慢語速
-                    params["pit"] = "6" // 較高音調
-                }
-                EmotionType.CONFIDENT -> {
-                    params["spd"] = "5" // 正常語速
-                    params["pit"] = "5" // 正常音調
-                }
-                EmotionType.EXCITED -> {
-                    params["spd"] = "6" // 較快語速
-                    params["pit"] = "7" // 較高音調
-                }
-                else -> {
-                    params["spd"] = "5"
-                    params["pit"] = "5"
-                }
-            }
+            val adjusted = adjustBaiduForEmotion(userSpeed, userPitch, emotion)
+            params["spd"] = adjusted.first.toString()
+            params["pit"] = adjusted.second.toString()
             
             // 構建URL和請求體 - 根據百度TTS文檔使用POST方式
             val url = URL("https://tsn.baidu.com/text2audio")
@@ -315,6 +307,43 @@ class TTSService private constructor(context: Context) {
             ""
         }
     }
+
+    private fun getBaiduSpeakerId(): String {
+        return when (voiceGender) {
+            VoiceGender.MALE -> "164"   // 度阿肯-主播男聲
+            VoiceGender.FEMALE -> "4140" // 度小新-專業女主播
+        }
+    }
+
+    private fun mapRateToBaiduParam(rate: Float): Int {
+        return ((rate.coerceIn(0f, 2f)) * 5f).roundToInt().coerceIn(0, 15)
+    }
+
+    private fun mapPitchToBaiduParam(pitch: Float): Int {
+        return ((pitch.coerceIn(0f, 2f)) * 5f).roundToInt().coerceIn(0, 15)
+    }
+
+    private fun mapVolumeToBaiduParam(volume: Float): Int {
+        return ((volume.coerceIn(0f, 2f)) * 10f).roundToInt().coerceIn(0, 15)
+    }
+
+    private fun adjustBaiduForEmotion(speed: Int, pitch: Int, emotion: EmotionType): Pair<Int, Int> {
+        val speedRange = 0..15
+        val pitchRange = 0..15
+        return when (emotion) {
+            EmotionType.NERVOUS -> {
+                val adjustedSpeed = (speed - 1).coerceIn(speedRange.first, speedRange.last)
+                val adjustedPitch = (pitch + 1).coerceIn(pitchRange.first, pitchRange.last)
+                adjustedSpeed to adjustedPitch
+            }
+            EmotionType.EXCITED -> {
+                val adjustedSpeed = (speed + 1).coerceIn(speedRange.first, speedRange.last)
+                val adjustedPitch = (pitch + 1).coerceIn(pitchRange.first, pitchRange.last)
+                adjustedSpeed to adjustedPitch
+            }
+            else -> speed to pitch
+        }
+    }
     
     /**
      * 使用Android原生TTS
@@ -362,7 +391,11 @@ class TTSService private constructor(context: Context) {
                     // 根據情緒調整語音參數
                     adjustTTSForEmotion(emotion)
                     
-                    val result = androidTTS?.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+                    val speakParams = Bundle().apply {
+                        putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, speechVolume.coerceIn(0f, 1f))
+                    }
+                    
+                    val result = androidTTS?.speak(text, TextToSpeech.QUEUE_FLUSH, speakParams, utteranceId)
                     
                     if (result != TextToSpeech.SUCCESS) {
                         android.util.Log.e("TTSService", "TTS啟動失敗: $result，使用備用方案")
@@ -391,22 +424,20 @@ class TTSService private constructor(context: Context) {
      * 根據情緒調整TTS參數
      */
     private fun adjustTTSForEmotion(emotion: EmotionType) {
+        val baseRate = speechRate
+        val basePitch = speechPitch
         when (emotion) {
             EmotionType.NERVOUS -> {
-                androidTTS?.setSpeechRate(0.8f) // 較慢語速
-                androidTTS?.setPitch(1.2f) // 較高音調
-            }
-            EmotionType.CONFIDENT -> {
-                androidTTS?.setSpeechRate(1.0f) // 正常語速
-                androidTTS?.setPitch(1.0f) // 正常音調
+                androidTTS?.setSpeechRate((baseRate * 0.85f).coerceIn(0.1f, 2.0f)) // 較慢語速
+                androidTTS?.setPitch((basePitch * 1.1f).coerceIn(0.5f, 2.0f)) // 較高音調
             }
             EmotionType.EXCITED -> {
-                androidTTS?.setSpeechRate(1.2f) // 較快語速
-                androidTTS?.setPitch(1.1f) // 稍高音調
+                androidTTS?.setSpeechRate((baseRate * 1.15f).coerceIn(0.1f, 2.0f)) // 較快語速
+                androidTTS?.setPitch((basePitch * 1.1f).coerceIn(0.5f, 2.0f)) // 稍高音調
             }
             else -> {
-                androidTTS?.setSpeechRate(speechRate)
-                androidTTS?.setPitch(speechPitch)
+                androidTTS?.setSpeechRate(baseRate)
+                androidTTS?.setPitch(basePitch)
             }
         }
     }
@@ -453,6 +484,8 @@ class TTSService private constructor(context: Context) {
             mediaPlayer = MediaPlayer().apply {
                 try {
                     setDataSource(tempFile.absolutePath)
+                    val volumeLevel = speechVolume.coerceIn(0f, 1f)
+                    setVolume(volumeLevel, volumeLevel)
                     
                     setOnPreparedListener { player ->
                         android.util.Log.d("TTSService", "MediaPlayer準備完成，開始播放")
@@ -550,6 +583,13 @@ class TTSService private constructor(context: Context) {
                 )
                 .setBufferSizeInBytes(bufferSize)
                 .build()
+            
+            val volumeLevel = speechVolume.coerceIn(0f, 1f)
+            try {
+                audioTrack.setVolume(volumeLevel)
+            } catch (_: Throwable) {
+                audioTrack.setStereoVolume(volumeLevel, volumeLevel)
+            }
             
             audioTrack.play()
             audioTrack.write(audioData, 0, audioData.size)

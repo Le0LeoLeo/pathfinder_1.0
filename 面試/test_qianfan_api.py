@@ -14,12 +14,14 @@ class QianfanAPITester:
     def __init__(self):
         self.qianfan_api_key = "bce-v3/ALTAK-karvq9B488zcunFR6MY8a/63aba77346c68bd79586adce333d65e6ca9dcd61"
         self.qianfan_base_url = "https://qianfan.baidubce.com"
+        self.chat_endpoint = "/v2/chat/completions"
+        self.models_endpoint = "/v2/models"
         
     def test_qianfan_chat(self):
         """測試千帆API聊天功能"""
         print("🧪 測試千帆API聊天功能...")
         
-        url = f"{self.qianfan_base_url}/chat/completions"
+        url = f"{self.qianfan_base_url}{self.chat_endpoint}"
         
         headers = {
             "Authorization": f"Bearer {self.qianfan_api_key}",
@@ -27,7 +29,7 @@ class QianfanAPITester:
         }
         
         data = {
-            "model": "ernie-bot-turbo",
+            "model": "ernie-4.5-turbo-128k",
             "messages": [
                 {
                     "role": "user",
@@ -68,7 +70,7 @@ class QianfanAPITester:
         """測試獲取可用模型列表"""
         print("🧪 測試獲取千帆API模型列表...")
         
-        url = f"{self.qianfan_base_url}/models"
+        url = f"{self.qianfan_base_url}{self.models_endpoint}"
         
         headers = {
             "Authorization": f"Bearer {self.qianfan_api_key}",
@@ -102,7 +104,7 @@ class QianfanAPITester:
         """測試面試場景的AI對話"""
         print("🧪 測試面試場景AI對話...")
         
-        url = f"{self.qianfan_base_url}/chat/completions"
+        url = f"{self.qianfan_base_url}{self.chat_endpoint}"
         
         headers = {
             "Authorization": f"Bearer {self.qianfan_api_key}",
@@ -110,7 +112,7 @@ class QianfanAPITester:
         }
         
         data = {
-            "model": "ernie-bot-turbo",
+            "model": "ernie-4.5-turbo-128k",
             "messages": [
                 {
                     "role": "system",

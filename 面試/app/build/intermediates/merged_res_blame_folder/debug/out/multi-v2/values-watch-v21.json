@@ -4,7 +4,7 @@
             "outputFile": "com.interviewapp-mergeDebugResources-52:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\acer\\.gradle\\caches\\transforms-3\\d09e54ff04b72ba2b0d7f8f1c72e14a1\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
+                    "source": "C:\\gradle-7.5-extracted\\caches\\transforms-3\\d09e54ff04b72ba2b0d7f8f1c72e14a1\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",

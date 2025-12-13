@@ -1,170 +1,182 @@
 [
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_answer_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/answer_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_answer_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\answer_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_feedback_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/feedback_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_feedback_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\feedback_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_interview_avatar.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_interview_avatar.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_trending_up.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_trending_up.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_target.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_target.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-hdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_focus.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_focus.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xhdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_settings.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_settings.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-mdpi_ic_launcher_round.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-mdpi\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_school.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_school.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xhdpi_ic_launcher_round.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xhdpi\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ai_response_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ai_response_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_business.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_business.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_trending_up.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_trending_up.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_pause.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_pause.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_play_arrow.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_play_arrow.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_work.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_work.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xxxhdpi_ic_launcher_round.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xxxhdpi\\ic_launcher_round.xml"
     },
     {
         "merged": "com.interviewapp-merged_res-54:/layout_activity_main.xml.flat",
         "source": "com.interviewapp-main-56:/layout/activity_main.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xxhdpi_ic_launcher.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xxhdpi/ic_launcher.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xxhdpi_ic_launcher_round.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xxhdpi\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xhdpi_ic_launcher.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xhdpi/ic_launcher.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_volume_up.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_volume_up.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_work.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_work.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_interview_avatar.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_interview_avatar.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\layout_activity_settings.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_test.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_test.xml"
+    },
+    {
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xxxhdpi\\ic_launcher.xml"
     },
     {
         "merged": "com.interviewapp-merged_res-54:/layout_activity_interview.xml.flat",
         "source": "com.interviewapp-main-56:/layout/activity_interview.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-hdpi_ic_launcher.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-hdpi/ic_launcher.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_star.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_star.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xxhdpi_ic_launcher_round.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xxhdpi/ic_launcher_round.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_history.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_history.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_schedule.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_schedule.xml"
-    },
-    {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_volume_up.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_volume_up.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_person.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_person.xml"
     },
     {
         "merged": "com.interviewapp-merged_res-54:/layout_activity_settings.xml.flat",
         "source": "com.interviewapp-main-56:/layout/activity_settings.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_save.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_save.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\layout_activity_main.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_history.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_history.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_schedule.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_schedule.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-mdpi_ic_launcher_round.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-mdpi/ic_launcher_round.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ai_response_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ai_response_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xhdpi_ic_launcher_round.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xhdpi/ic_launcher_round.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\layout_activity_user_survey.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\layout\\activity_user_survey.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_stop.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_stop.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_focus.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_focus.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_star.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_star.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\layout_activity_interview.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\layout\\activity_interview.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_pause.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_pause.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_play_arrow.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_play_arrow.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_avatar_container_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/avatar_container_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\xml_backup_rules.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\xml\\backup_rules.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_question_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/question_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_mic.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_mic.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_test.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_test.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_status_indicator_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\status_indicator_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/layout_activity_user_survey.xml.flat",
-        "source": "com.interviewapp-main-56:/layout/activity_user_survey.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_settings.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/xml_backup_rules.xml.flat",
-        "source": "com.interviewapp-main-56:/xml/backup_rules.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-mdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_business.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_business.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-xxhdpi\\ic_launcher.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xxxhdpi_ic_launcher.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xxxhdpi/ic_launcher.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_interview.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_interview.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-hdpi_ic_launcher_round.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-hdpi/ic_launcher_round.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\xml\\data_extraction_rules.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-mdpi_ic_launcher.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-mdpi/ic_launcher.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_question_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\question_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_person.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_person.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_stop.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_stop.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_mic.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_mic.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_school.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_school.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/xml_data_extraction_rules.xml.flat",
-        "source": "com.interviewapp-main-56:/xml/data_extraction_rules.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_target.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_target.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_status_indicator_background.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/status_indicator_background.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_avatar_container_background.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\avatar_container_background.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/drawable_ic_interview.xml.flat",
-        "source": "com.interviewapp-main-56:/drawable/ic_interview.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\drawable_ic_save.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\drawable\\ic_save.xml"
     },
     {
-        "merged": "com.interviewapp-merged_res-54:/mipmap-xxxhdpi_ic_launcher_round.xml.flat",
-        "source": "com.interviewapp-main-56:/mipmap-xxxhdpi/ic_launcher_round.xml"
+        "merged": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-merged_res-54:\\mipmap-hdpi_ic_launcher_round.xml.flat",
+        "source": "C:\\gradle-7.5-extracted\\daemon\\8.5\\com.interviewapp-main-56:\\mipmap-hdpi\\ic_launcher_round.xml"
     }
 ]

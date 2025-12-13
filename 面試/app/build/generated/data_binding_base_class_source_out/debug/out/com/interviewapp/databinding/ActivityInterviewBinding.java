@@ -22,9 +22,6 @@ public final class ActivityInterviewBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
-  public final TextView aiResponseText;
-
-  @NonNull
   public final TextView avatarStatusText;
 
   @NonNull
@@ -37,13 +34,13 @@ public final class ActivityInterviewBinding implements ViewBinding {
   public final Button btnStartStop;
 
   @NonNull
+  public final TextView conversationText;
+
+  @NonNull
   public final TextView emotionText;
 
   @NonNull
-  public final TextView feedbackText;
-
-  @NonNull
-  public final TextView questionText;
+  public final TextView secondaryDialogText;
 
   @NonNull
   public final SimpleAvatarView simpleAvatarView;
@@ -54,28 +51,23 @@ public final class ActivityInterviewBinding implements ViewBinding {
   @NonNull
   public final TextView titleText;
 
-  @NonNull
-  public final TextView userAnswerText;
-
-  private ActivityInterviewBinding(@NonNull LinearLayout rootView, @NonNull TextView aiResponseText,
+  private ActivityInterviewBinding(@NonNull LinearLayout rootView,
       @NonNull TextView avatarStatusText, @NonNull Button btnEndInterview,
-      @NonNull Button btnPauseResume, @NonNull Button btnStartStop, @NonNull TextView emotionText,
-      @NonNull TextView feedbackText, @NonNull TextView questionText,
-      @NonNull SimpleAvatarView simpleAvatarView, @NonNull TextView statusText,
-      @NonNull TextView titleText, @NonNull TextView userAnswerText) {
+      @NonNull Button btnPauseResume, @NonNull Button btnStartStop,
+      @NonNull TextView conversationText, @NonNull TextView emotionText,
+      @NonNull TextView secondaryDialogText, @NonNull SimpleAvatarView simpleAvatarView,
+      @NonNull TextView statusText, @NonNull TextView titleText) {
     this.rootView = rootView;
-    this.aiResponseText = aiResponseText;
     this.avatarStatusText = avatarStatusText;
     this.btnEndInterview = btnEndInterview;
     this.btnPauseResume = btnPauseResume;
     this.btnStartStop = btnStartStop;
+    this.conversationText = conversationText;
     this.emotionText = emotionText;
-    this.feedbackText = feedbackText;
-    this.questionText = questionText;
+    this.secondaryDialogText = secondaryDialogText;
     this.simpleAvatarView = simpleAvatarView;
     this.statusText = statusText;
     this.titleText = titleText;
-    this.userAnswerText = userAnswerText;
   }
 
   @Override
@@ -105,12 +97,6 @@ public final class ActivityInterviewBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.aiResponseText;
-      TextView aiResponseText = ViewBindings.findChildViewById(rootView, id);
-      if (aiResponseText == null) {
-        break missingId;
-      }
-
       id = R.id.avatarStatusText;
       TextView avatarStatusText = ViewBindings.findChildViewById(rootView, id);
       if (avatarStatusText == null) {
@@ -135,21 +121,21 @@ public final class ActivityInterviewBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.conversationText;
+      TextView conversationText = ViewBindings.findChildViewById(rootView, id);
+      if (conversationText == null) {
+        break missingId;
+      }
+
       id = R.id.emotionText;
       TextView emotionText = ViewBindings.findChildViewById(rootView, id);
       if (emotionText == null) {
         break missingId;
       }
 
-      id = R.id.feedbackText;
-      TextView feedbackText = ViewBindings.findChildViewById(rootView, id);
-      if (feedbackText == null) {
-        break missingId;
-      }
-
-      id = R.id.questionText;
-      TextView questionText = ViewBindings.findChildViewById(rootView, id);
-      if (questionText == null) {
+      id = R.id.secondaryDialogText;
+      TextView secondaryDialogText = ViewBindings.findChildViewById(rootView, id);
+      if (secondaryDialogText == null) {
         break missingId;
       }
 
@@ -171,15 +157,9 @@ public final class ActivityInterviewBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.userAnswerText;
-      TextView userAnswerText = ViewBindings.findChildViewById(rootView, id);
-      if (userAnswerText == null) {
-        break missingId;
-      }
-
-      return new ActivityInterviewBinding((LinearLayout) rootView, aiResponseText, avatarStatusText,
-          btnEndInterview, btnPauseResume, btnStartStop, emotionText, feedbackText, questionText,
-          simpleAvatarView, statusText, titleText, userAnswerText);
+      return new ActivityInterviewBinding((LinearLayout) rootView, avatarStatusText,
+          btnEndInterview, btnPauseResume, btnStartStop, conversationText, emotionText,
+          secondaryDialogText, simpleAvatarView, statusText, titleText);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

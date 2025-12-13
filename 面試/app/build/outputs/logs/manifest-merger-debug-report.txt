@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
 MERGED from [androidx.databinding:databinding-adapters:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\ed8da37ff8d5b050afae5bf04bd83683\transformed\databinding-adapters-7.4.2\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.databinding:databinding-ktx:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\aa15e2e0c5bf1bcec866d7abe5591514\transformed\databinding-ktx-7.4.2\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.databinding:databinding-runtime:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\0b38f372eedbbf9d539115f76127f895\transformed\databinding-runtime-7.4.2\AndroidManifest.xml:2:1-7:12
@@ -74,91 +74,91 @@ MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\acer\.g
 MERGED from [org.tensorflow:tensorflow-lite-support-api:0.4.4] C:\Users\acer\.gradle\caches\transforms-3\a3b46be0afdd05d97cabd97281c4d3da\transformed\tensorflow-lite-support-api-0.4.4\AndroidManifest.xml:2:1-5:12
 MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] C:\Users\acer\.gradle\caches\transforms-3\200db589ccaeeda48c0f34eebb75e123\transformed\tensorflow-lite-api-2.13.0\AndroidManifest.xml:2:1-11:12
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\acer\.gradle\caches\transforms-3\49fb9b7346e9773379df066b1ff99871\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
 	package
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 	android:versionName
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 	xmlns:tools
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:3:5-51
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:3:5-51
 	android:versionCode
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:1-79:12
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:1-79:12
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.INTERNET
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:6:5-67
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:6:5-67
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:6:22-64
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:6:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:7:5-79
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:7:5-79
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:7:22-76
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:7:22-76
 uses-permission#android.permission.RECORD_AUDIO
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:10:5-71
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:10:5-71
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:10:22-68
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:10:22-68
 uses-permission#android.permission.MODIFY_AUDIO_SETTINGS
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:11:5-80
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:11:5-80
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:11:22-77
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:11:22-77
 uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:14:5-15:38
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:14:5-15:38
 	android:maxSdkVersion
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:15:9-35
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:15:9-35
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:14:22-78
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:14:22-78
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:16:5-17:38
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:16:5-17:38
 	android:maxSdkVersion
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:17:9-35
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:17:9-35
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:16:22-77
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:16:22-77
 uses-permission#android.permission.CAMERA
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:20:5-65
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:20:5-65
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:20:22-62
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:20:22-62
 uses-permission#android.permission.WAKE_LOCK
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:23:5-68
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:23:5-68
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:23:22-65
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:23:22-65
 uses-permission#android.permission.FOREGROUND_SERVICE
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:26:5-77
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:26:5-77
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:26:22-74
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:26:22-74
 uses-permission#android.permission.POST_NOTIFICATIONS
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:29:5-77
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:29:5-77
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:29:22-74
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:29:22-74
 uses-permission#android.permission.SYSTEM_ALERT_WINDOW
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:32:5-78
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:32:5-78
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:32:22-75
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:32:22-75
 uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:33:5-95
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:33:5-95
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:33:22-92
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:33:22-92
 uses-permission#android.permission.BLUETOOTH
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:36:5-68
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:36:5-68
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:36:22-65
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:36:22-65
 uses-permission#android.permission.BLUETOOTH_CONNECT
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:37:5-76
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:37:5-76
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:37:22-73
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:37:22-73
 uses-permission#android.permission.BLUETOOTH_ADMIN
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:38:5-74
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:38:5-74
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:38:22-71
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:38:22-71
 application
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:40:5-77:19
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:40:5-77:19
 MERGED from [com.karumi:dexter:6.2.3] C:\Users\acer\.gradle\caches\transforms-3\c84e5f9d89bdf6d6837d3d0bfc4896bf\transformed\dexter-6.2.3\AndroidManifest.xml:26:5-30:19
 MERGED from [com.karumi:dexter:6.2.3] C:\Users\acer\.gradle\caches\transforms-3\c84e5f9d89bdf6d6837d3d0bfc4896bf\transformed\dexter-6.2.3\AndroidManifest.xml:26:5-30:19
 MERGED from [com.google.android.material:material:1.8.0] C:\Users\acer\.gradle\caches\transforms-3\6451d64a4d80d539a167c76749c95fd8\transformed\material-1.8.0\AndroidManifest.xml:24:5-20
@@ -188,71 +188,71 @@ MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\acer\.gradle\ca
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.9.0] C:\Users\acer\.gradle\caches\transforms-3\6346458949423eaa56e7eb4f452c114b\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:47:9-35
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:47:9-35
 	android:label
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:45:9-41
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:45:9-41
 	android:fullBackupContent
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:43:9-54
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:43:9-54
 	android:roundIcon
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:46:9-54
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:46:9-54
 	tools:targetApi
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:50:9-29
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:50:9-29
 	android:icon
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:44:9-43
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:44:9-43
 	android:allowBackup
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:41:9-35
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:41:9-35
 	android:theme
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:48:9-50
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:48:9-50
 	android:dataExtractionRules
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:42:9-65
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:42:9-65
 	android:usesCleartextTraffic
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:49:9-44
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:49:9-44
 activity#com.interviewapp.MainActivity
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:52:9-60:20
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:52:9-60:20
 	android:screenOrientation
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:55:13-49
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:55:13-49
 	android:exported
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:54:13-36
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:54:13-36
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:53:13-41
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:53:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:56:13-59:29
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:56:13-59:29
 action#android.intent.action.MAIN
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:57:17-69
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:57:17-69
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:57:25-66
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:57:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:58:17-77
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:58:17-77
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:58:27-74
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:58:27-74
 activity#com.interviewapp.UserSurveyActivity
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:62:9-65:52
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:62:9-65:52
 	android:screenOrientation
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:65:13-49
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:65:13-49
 	android:exported
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:64:13-37
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:64:13-37
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:63:13-47
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:63:13-47
 activity#com.interviewapp.InterviewActivity
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:67:9-70:52
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:67:9-70:52
 	android:screenOrientation
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:70:13-49
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:70:13-49
 	android:exported
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:69:13-37
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:69:13-37
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:68:13-46
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:68:13-46
 activity#com.interviewapp.SettingsActivity
-ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:72:9-75:58
+ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:72:9-75:58
 	android:parentActivityName
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:75:13-55
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:75:13-55
 	android:exported
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:74:13-37
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:74:13-37
 	android:name
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml:73:13-45
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml:73:13-45
 uses-sdk
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 MERGED from [androidx.databinding:databinding-adapters:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\ed8da37ff8d5b050afae5bf04bd83683\transformed\databinding-adapters-7.4.2\AndroidManifest.xml:5:5-44
 MERGED from [androidx.databinding:databinding-adapters:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\ed8da37ff8d5b050afae5bf04bd83683\transformed\databinding-adapters-7.4.2\AndroidManifest.xml:5:5-44
 MERGED from [androidx.databinding:databinding-ktx:7.4.2] C:\Users\acer\.gradle\caches\transforms-3\aa15e2e0c5bf1bcec866d7abe5591514\transformed\databinding-ktx-7.4.2\AndroidManifest.xml:5:5-44
@@ -393,16 +393,16 @@ MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] C:\Users\acer\.gradle\ca
 MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] C:\Users\acer\.gradle\caches\transforms-3\200db589ccaeeda48c0f34eebb75e123\transformed\tensorflow-lite-api-2.13.0\AndroidManifest.xml:6:5-7:38
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\acer\.gradle\caches\transforms-3\49fb9b7346e9773379df066b1ff99871\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\acer\.gradle\caches\transforms-3\49fb9b7346e9773379df066b1ff99871\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		ADDED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
-		INJECTED from D:\APP_CPA\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		ADDED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
+		INJECTED from D:\pathfinder_1.0\面試\app\src\main\AndroidManifest.xml
 activity#com.karumi.dexter.DexterActivity
 ADDED from [com.karumi:dexter:6.2.3] C:\Users\acer\.gradle\caches\transforms-3\c84e5f9d89bdf6d6837d3d0bfc4896bf\transformed\dexter-6.2.3\AndroidManifest.xml:27:9-29:72
 	android:theme

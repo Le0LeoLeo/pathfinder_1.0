@@ -50,7 +50,7 @@
     <string name="emotion_neutral">平靜</string>
     <string name="end_interview">結束面試</string>
     <string name="ernie_max_tokens">2000</string>
-    <string name="ernie_model">ERNIE-4.0-8K</string>
+    <string name="ernie_model">ernie-4.5-turbo-128k</string>
     <string name="ernie_penalty_score">1.0</string>
     <string name="ernie_temperature">0.7</string>
     <string name="ernie_top_p">0.8</string>
@@ -74,7 +74,7 @@
     <string name="processing">AI正在思考...</string>
     <string name="qianfan_api_key">bce-v3/ALTAK-ujQFLeNrekvVqtoSjmoTC/339cc1ef4a0ee8ad295c3b2e31d66712aee57980</string>
     <string name="qianfan_base_url">https://qianfan.baidubce.com/</string>
-    <string name="qianfan_model">deepseek-v3.1-250821</string>
+    <string name="qianfan_model">ernie-4.5-turbo-128k</string>
     <string name="qianfan_secret_key">c249677ed66c4276b29e798ba0cd45b4</string>
     <string name="resume_interview">繼續</string>
     <string name="settings">設置</string>

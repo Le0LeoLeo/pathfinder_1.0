@@ -87,8 +87,8 @@
     <string name="tts_volume">5</string>
     <string name="tts_speaker">0</string>
     
-    <!-- 文心一言ERNIE 4.0配置 -->
-    <string name="ernie_model">ERNIE-4.0-8K</string>
+    <!-- 文心一言 ERNIE 4.5 Turbo 配置 -->
+    <string name="ernie_model">ernie-4.5-turbo-128k</string>
     <string name="ernie_temperature">0.7</string>
     <string name="ernie_max_tokens">2000</string>
     <string name="ernie_top_p">0.8</string>
@@ -101,7 +101,7 @@
     <string name="qianfan_api_key">bce-v3/ALTAK-ujQFLeNrekvVqtoSjmoTC/339cc1ef4a0ee8ad295c3b2e31d66712aee57980</string>
     <string name="qianfan_secret_key">c249677ed66c4276b29e798ba0cd45b4</string>
     <string name="qianfan_base_url">https://qianfan.baidubce.com/</string>
-    <string name="qianfan_model">deepseek-v3.1-250821</string>
+    <string name="qianfan_model">ernie-4.5-turbo-128k</string>
     
     <!-- DeepSeek API 后备配置 -->
     <string name="deepseek_api_key">sk-ea13fc4a7efe4bb786a3fc0c28bae6ce</string>

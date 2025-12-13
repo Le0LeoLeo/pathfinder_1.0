@@ -1,0 +1,36 @@
+// 模組化專案設定
+// 這個檔案定義了整個專案包含的所有模組
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // JitPack 仓库（用于 ucrop 等第三方库）
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "YouthCareerGuide"
+include ':app'
+include ':feature:home'
+include ':feature:settings'
+include ':feature:interview'
+include ':feature:ai_assistant'
+include ':feature:university'
+include ':feature:auth'
+include ':feature:resume'
+include ':feature:assessment'
+include ':core:data'
+include ':core:ui'
+include ':core:navigation'
+include ':core:common'
+include ':core:network'

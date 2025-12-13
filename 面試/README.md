@@ -122,7 +122,7 @@ val response = baiduAIService.generateInterviewResponse(
 ### 語音合成
 ```kotlin
 // 根據情緒調整語音參數
-ttsService.setTTSSettings(rate, pitch, gender)
+ttsService.setTTSSettings(rate, pitch, volume, gender)
 ttsService.speakWithAndroidTTS(text, emotion)
 ```
 
