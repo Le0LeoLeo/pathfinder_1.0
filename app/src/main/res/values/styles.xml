@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎨 APEX導師 極簡設計系統 - 樣式規範
+         
+         設計原則：
+         1. 大量留白 - 內容不貼邊，區塊間距充足
+         2. 清晰層級 - 大膽標題，柔和次要資訊
+         3. 平坦卡片 - 0dp elevation + 淺色描邊
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Base App Theme -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/gray_900</item>
+        <item name="colorAccent">@color/primary</item>
+        <!-- 🔧 修復：使用透明狀態列，讓 fitsSystemWindows 正確處理內邊距 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="fontFamily">@font/inter</item>
+        
+        <!-- Material Transitions -->
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowSharedElementEnterTransition">@transition/shared_element_transition</item>
+        <item name="android:windowSharedElementExitTransition">@transition/shared_element_transition</item>
+    </style>
+    
+    <!-- 🆕 啟動畫面專用主題 - 避免白屏閃爍 -->
+    <style name="AppTheme.Splash" parent="AppTheme">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         📦 Card Styles - 極簡平坦設計
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <!-- 默認卡片樣式 - 有描邊無陰影 -->
+    <style name="CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="strokeColor">@color/gray_200</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    
+    <!-- 無邊框卡片 - 用於淺色背景區塊 -->
+    <style name="CardView.Borderless" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/gray_100</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    
+    <!-- 強調卡片 - 用於重要內容 -->
+    <style name="CardView.Elevated" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         🔤 Text Styles - 清晰的視覺層級
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <!-- Display - 最大標題 (32sp) -->
+    <style name="TextAppearance.Display" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">@dimen/text_size_display</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    
+    <!-- Headline - 頁面標題 (28sp) -->
+    <style name="TextAppearance.Headline" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textSize">@dimen/text_size_headline</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    
+    <!-- Title - 區塊標題 (24sp) -->
+    <style name="TextAppearance.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">@dimen/text_size_title</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter_bold</item>
+    </style>
+    
+    <!-- Section - 小節標題 (20sp) -->
+    <style name="TextAppearance.Section" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">@dimen/text_size_section</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter_bold</item>
+    </style>
+    
+    <!-- Subtitle - 次標題 (14sp, 灰色) -->
+    <style name="TextAppearance.Subtitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="android:textColor">@color/gray_500</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    
+    <!-- Body - 正文 (16sp) -->
+    <style name="TextAppearance.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+    
+    <!-- Body Secondary - 次要正文 (14sp, 灰色) -->
+    <style name="TextAppearance.Body.Secondary">
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="android:textColor">@color/gray_500</item>
+    </style>
+    
+    <!-- Label - 標籤 (14sp, 中等粗細) -->
+    <style name="TextAppearance.Label" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+    
+    <!-- Caption - 說明文字 (12sp, 灰色) -->
+    <style name="TextAppearance.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/gray_500</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    
+    <!-- Overline - 上標文字 (10sp, 大寫) -->
+    <style name="TextAppearance.Overline" parent="TextAppearance.MaterialComponents.Overline">
+        <item name="android:textSize">@dimen/text_size_overline</item>
+        <item name="android:textColor">@color/gray_500</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+    
+    <!-- Badge - 徽章文字 -->
+    <style name="TextAppearance.Badge" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/gray_600</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         🔘 Button Styles
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <!-- Primary Button -->
+    <style name="Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">@dimen/radius_lg</item>
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="elevation">0dp</item>
+    </style>
+    
+    <!-- Secondary Button (Outlined) -->
+    <style name="Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/gray_200</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/gray_900</item>
+        <item name="cornerRadius">@dimen/radius_lg</item>
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="rippleColor">@color/gray_100</item>
+    </style>
+    
+    <!-- Text Button -->
+    <style name="Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">@dimen/text_size_label</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="rippleColor">@color/primary_light</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         📱 Tab Bar Item Style
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <style name="TabBarItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎨 Icon Gradient Backgrounds
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <style name="IconGradientPink">
+        <item name="android:background">@drawable/gradient_pink_rose</item>
+    </style>
+    
+    <style name="IconGradientBlue">
+        <item name="android:background">@drawable/gradient_blue_purple</item>
+    </style>
+    
+    <style name="IconGradientOrange">
+        <item name="android:background">@drawable/gradient_orange_amber</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         📰 News Card Style
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <style name="NewsCard" parent="CardView">
+        <item name="android:layout_width">@dimen/news_card_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_lg</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         ⚡ Quick Action Card Style
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <style name="QuickActionCard" parent="CardView">
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/gray_200</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎨 APEX 設計系統 - 極簡風格組件
+         ═══════════════════════════════════════════════════════════════ -->
+    
+    <!-- APEX Card: 極簡卡片 (0dp elevation + 描邊 + 16dp 圓角) -->
+    <style name="Widget.APEX.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/apex_surface</item>
+        <item name="strokeColor">@color/apex_card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    
+    <!-- APEX Card: 無邊框版本 -->
+    <style name="Widget.APEX.Card.Filled" parent="Widget.APEX.Card">
+        <item name="cardBackgroundColor">@color/apex_background</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    
+    <!-- APEX Card: 強調版本 (帶主色邊框) -->
+    <style name="Widget.APEX.Card.Accent" parent="Widget.APEX.Card">
+        <item name="strokeColor">@color/apex_accent</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+    
+    <!-- APEX Button: 藥丸形主按鈕 -->
+    <style name="Widget.APEX.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/apex_primary</item>
+        <item name="android:textColor">@color/apex_text_on_primary</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    
+    <!-- APEX Button: 亮青色強調按鈕 -->
+    <style name="Widget.APEX.Button.Accent" parent="Widget.APEX.Button">
+        <item name="backgroundTint">@color/apex_accent</item>
+        <item name="android:textColor">@color/apex_text_on_accent</item>
+    </style>
+    
+    <!-- APEX Button: 輪廓按鈕 -->
+    <style name="Widget.APEX.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/apex_card_stroke</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/apex_text_primary</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="rippleColor">@color/apex_primary_10</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+    
+    <!-- APEX Button: 文字按鈕 -->
+    <style name="Widget.APEX.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/apex_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="rippleColor">@color/apex_primary_10</item>
+    </style>
+    
+    <!-- APEX TextInputLayout: 填充式輸入框 (無底線) -->
+    <style name="Widget.APEX.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/apex_input_background</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="hintTextColor">@color/apex_text_secondary</item>
+        <item name="android:textColorHint">@color/apex_input_hint</item>
+    </style>
+    
+    <!-- APEX TextInputLayout: 輪廓式輸入框 -->
+    <style name="Widget.APEX.TextInputLayout.Outlined" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/apex_card_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="hintTextColor">@color/apex_text_secondary</item>
+    </style>
+    
+    <!-- APEX 基礎 Widget 樣式 (作為其他 Widget.APEX.* 的父樣式) -->
+    <style name="Widget.APEX" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/apex_surface</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    
+    <!-- APEX 錄音按鈕樣式 -->
+    <style name="Widget.APEX.RecordingButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:background">@drawable/bg_apex_recording_button</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    
+    <!-- APEX 聊天氣泡: 基礎樣式 -->
+    <style name="Widget.APEX.ChatBubble" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/apex_surface</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    
+    <!-- APEX 聊天氣泡: AI 訊息 -->
+    <style name="Widget.APEX.ChatBubble.AI" parent="Widget.APEX.ChatBubble">
+        <item name="cardBackgroundColor">@color/apex_background</item>
+    </style>
+    
+    <!-- APEX 聊天氣泡: 用戶訊息 -->
+    <style name="Widget.APEX.ChatBubble.User" parent="Widget.APEX.ChatBubble">
+        <item name="cardBackgroundColor">@color/apex_primary</item>
+    </style>
+</resources>

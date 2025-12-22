@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    🎬 列表項目從底部滑入動畫
+    用於 RecyclerView 的進場效果
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="350"
+    android:interpolator="@android:interpolator/decelerate_cubic">
+
+    <!-- 淡入效果 -->
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+
+    <!-- 從底部滑入 -->
+    <translate
+        android:fromYDelta="30%"
+        android:toYDelta="0" />
+
+</set>
+

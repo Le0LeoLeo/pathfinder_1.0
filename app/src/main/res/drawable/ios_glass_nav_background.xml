@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- iOS风格毛玻璃效果背景 -->
+    <solid android:color="#F5F5F7" />
+    <!-- 使用半透明白色叠加层模拟毛玻璃效果 -->
+    <corners android:radius="0dp" />
+</shape>
+

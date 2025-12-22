@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎬 APEX Motion System - Navigation Graph
+    統一的 Fragment 切換動畫配置
+    
+    動畫規範：
+    - Enter: 從右滑入 + 淡入 (nav_enter)
+    - Exit: 縮小 + 變暗 (nav_exit)
+    - Pop Enter: 放大恢復 + 淡入 (nav_pop_enter)
+    - Pop Exit: 向右滑出 + 淡出 (nav_pop_exit)
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🏠 Home Fragment
+         ═══════════════════════════════════════════════════════════════ -->
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.youthcareerguide.app.ui.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home">
+        
+        <!-- 進入 AI 助手 -->
+        <action
+            android:id="@+id/action_home_to_ai_assistant"
+            app:destination="@id/navigation_ai_assistant"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
+        
+        <!-- 進入大學資訊 -->
+        <action
+            android:id="@+id/action_home_to_university"
+            app:destination="@id/navigation_university"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
+        
+        <!-- 進入設定 -->
+        <action
+            android:id="@+id/action_home_to_settings"
+            app:destination="@id/navigation_settings"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
+    </fragment>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🤖 AI Assistant Fragment
+         ═══════════════════════════════════════════════════════════════ -->
+    <fragment
+        android:id="@+id/navigation_ai_assistant"
+        android:name="com.youthcareerguide.app.ui.ai_assistant.AiAssistantFragment"
+        android:label="@string/nav_assistant"
+        tools:layout="@layout/fragment_ai_assistant">
+        <action
+            android:id="@+id/action_ai_assistant_to_home"
+            app:destination="@id/navigation_home"
+            app:enterAnim="@anim/nav_pop_enter"
+            app:exitAnim="@anim/nav_pop_exit"
+            app:popEnterAnim="@anim/nav_enter"
+            app:popExitAnim="@anim/nav_exit" />
+    </fragment>
+
+<!-- ═══════════════════════════════════════════════════════════════
+         🎓 University Fragment
+         ═══════════════════════════════════════════════════════════════ -->
+    <fragment
+        android:id="@+id/navigation_university"
+        android:name="com.youthcareerguide.app.ui.university.UniversityFragment"
+        android:label="@string/nav_university"
+        tools:layout="@layout/fragment_university">
+        <action
+            android:id="@+id/action_university_to_home"
+            app:destination="@id/navigation_home"
+            app:enterAnim="@anim/nav_pop_enter"
+            app:exitAnim="@anim/nav_pop_exit"
+            app:popEnterAnim="@anim/nav_enter"
+            app:popExitAnim="@anim/nav_exit" />
+    </fragment>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ⚙️ Settings Fragment
+         ═══════════════════════════════════════════════════════════════ -->
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.youthcareerguide.app.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_edit_profile"
+            app:destination="@id/navigation_edit_profile"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
+    </fragment>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📋 Sub Pages
+         ═══════════════════════════════════════════════════════════════ -->
+    <fragment
+        android:id="@+id/navigation_interview_settings"
+        android:name="com.youthcareerguide.app.ui.interview.InterviewSettingsFragment"
+        android:label="面試設定"
+        tools:layout="@layout/fragment_interview_settings">
+        <action
+            android:id="@+id/action_interview_settings_to_interview"
+            app:destination="@id/navigation_interview"
+            app:enterAnim="@anim/card_expand_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/card_shrink_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_interview_history"
+        android:name="com.youthcareerguide.app.ui.interview.InterviewHistoryFragment"
+        android:label="面試記錄"
+        tools:layout="@layout/fragment_interview_history">
+        <action
+            android:id="@+id/action_interview_history_to_interview"
+            app:destination="@id/navigation_interview"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_edit_profile"
+        android:name="com.youthcareerguide.app.ui.settings.EditProfileFragment"
+        android:label="編輯個人資料"
+        tools:layout="@layout/fragment_edit_profile">
+        <action
+            android:id="@+id/action_edit_profile_to_settings"
+            app:destination="@id/navigation_settings"
+            app:enterAnim="@anim/nav_pop_enter"
+            app:exitAnim="@anim/nav_pop_exit"
+            app:popEnterAnim="@anim/nav_enter"
+            app:popExitAnim="@anim/nav_exit" />
+    </fragment>
+
+</navigation>

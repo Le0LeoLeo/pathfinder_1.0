@@ -1,0 +1,416 @@
+package com.youthcareerguide.core.data.firebase
+
+import android.util.Log
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
+import com.youthcareerguide.core.data.database.AppDatabase
+import com.youthcareerguide.core.data.firebase.model.*
+import com.youthcareerguide.core.data.model.University
+import kotlinx.coroutines.tasks.await
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Firebase 資料遷移服務
+ * 
+ * ⚠️ 已棄用：此服務用於從 Room 遷移到 Firebase
+ * 由於 University 已從 Room 資料庫移除（v7），此服務不再可用
+ * 
+ * 如需遷移數據，請使用手動遷移腳本或直接在 Firebase Console 導入
+ * 
+ * @author Youth Career Guide Team
+ * @since 2024-10-25
+ * @deprecated Room University 已移除，遷移服務不再可用
+ */
+@Deprecated(
+    message = "University 已從 Room 遷移至 Firebase，此服務不再可用",
+    level = DeprecationLevel.ERROR
+)
+@Singleton
+class FirebaseMigrationService @Inject constructor(
+    private val roomDatabase: AppDatabase,
+    private val firestore: FirebaseFirestore
+) {
+    companion object {
+        private const val TAG = "FirebaseMigration"
+        private const val BATCH_SIZE = 500  // Firestore 批次操作限制
+        private const val COLLECTION_UNIVERSITIES = "universities"
+        private const val COLLECTION_MIGRATION_LOG = "_migration_logs"
+    }
+    
+    /**
+     * 遷移結果
+     */
+    data class MigrationResult(
+        val success: Boolean,
+        val totalRecords: Int,
+        val successCount: Int,
+        val failureCount: Int,
+        val errors: List<String> = emptyList(),
+        val durationMs: Long = 0
+    )
+    
+    /**
+     * 遷移進度回調
+     */
+    interface MigrationProgressListener {
+        fun onProgress(current: Int, total: Int, message: String)
+        fun onComplete(result: MigrationResult)
+        fun onError(error: String)
+    }
+    
+    /**
+     * 遷移所有資料
+     * @param listener 進度監聽器（可選）
+     * @return MigrationResult
+     */
+    suspend fun migrateAllData(listener: MigrationProgressListener? = null): MigrationResult {
+        val startTime = System.currentTimeMillis()
+        Log.i(TAG, "開始遷移資料...")
+        
+        return try {
+            // 1. 遷移大學基本資料
+            listener?.onProgress(0, 100, "正在遷移大學資料...")
+            val universityResult = migrateUniversities(listener)
+            
+            if (!universityResult.success) {
+                return universityResult
+            }
+            
+            // 2. 記錄遷移日誌
+            logMigration(universityResult)
+            
+            val duration = System.currentTimeMillis() - startTime
+            val finalResult = universityResult.copy(durationMs = duration)
+            
+            Log.i(TAG, "遷移完成！總計: ${finalResult.totalRecords}, " +
+                    "成功: ${finalResult.successCount}, " +
+                    "失敗: ${finalResult.failureCount}, " +
+                    "耗時: ${duration}ms")
+            
+            listener?.onComplete(finalResult)
+            finalResult
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "遷移失敗", e)
+            val errorMsg = "遷移過程中發生錯誤: ${e.message}"
+            listener?.onError(errorMsg)
+            
+            MigrationResult(
+                success = false,
+                totalRecords = 0,
+                successCount = 0,
+                failureCount = 0,
+                errors = listOf(errorMsg),
+                durationMs = System.currentTimeMillis() - startTime
+            )
+        }
+    }
+    
+    /**
+     * 遷移大學資料
+     */
+    private suspend fun migrateUniversities(
+        listener: MigrationProgressListener? = null
+    ): MigrationResult {
+        val universities = roomDatabase.universityDao().getAllUniversities()
+        val totalCount = universities.size
+        var successCount = 0
+        var failureCount = 0
+        val errors = mutableListOf<String>()
+        
+        Log.i(TAG, "準備遷移 $totalCount 所大學資料")
+        
+        // 分批處理
+        universities.chunked(BATCH_SIZE).forEachIndexed { batchIndex, batch ->
+            try {
+                val batchResult = migrateBatch(batch)
+                successCount += batchResult.first
+                failureCount += batchResult.second.size
+                errors.addAll(batchResult.second)
+                
+                val currentProgress = (batchIndex + 1) * BATCH_SIZE
+                val progress = (currentProgress * 100 / totalCount).coerceAtMost(100)
+                listener?.onProgress(
+                    progress,
+                    100,
+                    "已遷移 ${successCount}/${totalCount} 所大學"
+                )
+                
+                Log.i(TAG, "批次 ${batchIndex + 1} 完成，成功: ${batchResult.first}，失敗: ${batchResult.second.size}")
+                
+            } catch (e: Exception) {
+                Log.e(TAG, "批次 ${batchIndex + 1} 遷移失敗", e)
+                errors.add("批次 ${batchIndex + 1} 失敗: ${e.message}")
+                failureCount += batch.size
+            }
+        }
+        
+        return MigrationResult(
+            success = failureCount == 0,
+            totalRecords = totalCount,
+            successCount = successCount,
+            failureCount = failureCount,
+            errors = errors
+        )
+    }
+    
+    /**
+     * 批次遷移資料
+     * @return Pair<成功數量, 失敗錯誤列表>
+     */
+    private suspend fun migrateBatch(universities: List<University>): Pair<Int, List<String>> {
+        val batch = firestore.batch()
+        var successCount = 0
+        val errors = mutableListOf<String>()
+        
+        universities.forEach { university ->
+            try {
+                val firebaseUniversity = convertToFirebaseUniversity(university)
+                val docRef = firestore.collection(COLLECTION_UNIVERSITIES)
+                    .document(university.id.toString())
+                
+                batch.set(docRef, firebaseUniversity, SetOptions.merge())
+                successCount++
+                
+            } catch (e: Exception) {
+                Log.e(TAG, "轉換大學資料失敗: ${university.name}", e)
+                errors.add("${university.name}: ${e.message}")
+            }
+        }
+        
+        // 提交批次操作
+        if (successCount > 0) {
+            try {
+                batch.commit().await()
+            } catch (e: Exception) {
+                Log.e(TAG, "批次提交失敗", e)
+                errors.add("批次提交失敗: ${e.message}")
+                return Pair(0, errors)
+            }
+        }
+        
+        return Pair(successCount, errors)
+    }
+    
+    /**
+     * 轉換 Room University 到 Firebase University
+     */
+    private fun convertToFirebaseUniversity(university: University): FirebaseUniversity {
+        return FirebaseUniversity(
+            id = university.id.toString(),
+            name = university.name,
+            nameEn = null,  // 原資料沒有英文名稱
+            city = university.city,
+            district = null,
+            address = null,
+            type = "PUBLIC",  // 預設為公立，可根據需求調整
+            founded = university.foundedYear,
+            website = null,
+            
+            ranking = Ranking(
+                domestic = university.ranking,
+                qs = university.externalRank,
+                timesHigherEd = null,
+                lastUpdated = university.rankUpdatedAt?.let { 
+                    java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US)
+                        .format(java.util.Date(it))
+                }
+            ),
+            
+            contact = Contact(
+                phone = null,
+                email = null,
+                fax = null
+            ),
+            
+            statistics = Statistics(
+                totalStudents = null,
+                undergraduateStudents = null,
+                graduateStudents = null,
+                internationalStudents = null,
+                facultyCount = null
+            ),
+            
+            tuition = Tuition(
+                undergraduate = TuitionLevel(
+                    perSemester = university.tuition / 2,
+                    perYear = university.tuition,
+                    currency = "TWD"
+                ),
+                graduate = null
+            ),
+            
+            images = Images(
+                logo = university.imageUrl,
+                campus = null,
+                thumbnail = university.imageUrl
+            ),
+            
+            metadata = Metadata(
+                createdAt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US)
+                    .format(java.util.Date()),
+                updatedAt = university.infoGeneratedAt?.let {
+                    java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US)
+                        .format(java.util.Date(it))
+                },
+                version = 1,
+                verifiedBy = "migration_service"
+            )
+        )
+    }
+    
+    /**
+     * 記錄遷移日誌到 Firestore
+     */
+    private suspend fun logMigration(result: MigrationResult) {
+        try {
+            val log = hashMapOf(
+                "timestamp" to com.google.firebase.Timestamp.now(),
+                "totalRecords" to result.totalRecords,
+                "successCount" to result.successCount,
+                "failureCount" to result.failureCount,
+                "durationMs" to result.durationMs,
+                "errors" to result.errors,
+                "migrationVersion" to "1.0"
+            )
+            
+            firestore.collection(COLLECTION_MIGRATION_LOG)
+                .add(log)
+                .await()
+                
+            Log.i(TAG, "遷移日誌已記錄")
+        } catch (e: Exception) {
+            Log.e(TAG, "記錄遷移日誌失敗", e)
+        }
+    }
+    
+    /**
+     * 驗證遷移資料的完整性
+     */
+    @Deprecated("不再可用", level = DeprecationLevel.ERROR)
+    suspend fun validateMigration(): ValidationResult {
+        return try {
+            // ❌ universityDao() 已從 AppDatabase 移除
+            error("University 已從 Room 遷移至 Firebase")
+                .get()
+                .await()
+            val firestoreCount = firestoreSnapshot.size()
+            
+            val isValid = roomCount == firestoreCount
+            
+            ValidationResult(
+                isValid = isValid,
+                roomCount = roomCount,
+                firestoreCount = firestoreCount,
+                message = if (isValid) {
+                    "資料驗證通過：Room ($roomCount) == Firestore ($firestoreCount)"
+                } else {
+                    "資料驗證失敗：Room ($roomCount) != Firestore ($firestoreCount)"
+                }
+            )
+        } catch (e: Exception) {
+            ValidationResult(
+                isValid = false,
+                roomCount = 0,
+                firestoreCount = 0,
+                message = "驗證過程發生錯誤: ${e.message}"
+            )
+        }
+    }
+    
+    /**
+     * 驗證結果
+     */
+    data class ValidationResult(
+        val isValid: Boolean,
+        val roomCount: Int,
+        val firestoreCount: Int,
+        val message: String
+    )
+    
+    /**
+     * 清空 Firestore 大學資料（謹慎使用！）
+     */
+    suspend fun clearFirestoreData(): Result<Int> = try {
+        val snapshot = firestore.collection(COLLECTION_UNIVERSITIES)
+            .get()
+            .await()
+        
+        val batch = firestore.batch()
+        var count = 0
+        
+        snapshot.documents.forEach { doc ->
+            batch.delete(doc.reference)
+            count++
+        }
+        
+        if (count > 0) {
+            batch.commit().await()
+        }
+        
+        Log.i(TAG, "已清空 $count 筆 Firestore 資料")
+        Result.success(count)
+    } catch (e: Exception) {
+        Log.e(TAG, "清空 Firestore 資料失敗", e)
+        Result.failure(e)
+    }
+    
+    /**
+     * 測試 Firebase 連線
+     */
+    suspend fun testConnection(): Boolean {
+        return try {
+            firestore.collection(COLLECTION_UNIVERSITIES)
+                .limit(1)
+                .get()
+                .await()
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "Firebase 連線測試失敗", e)
+            false
+        }
+    }
+}
+
+/**
+ * 遷移工具類
+ */
+object MigrationUtils {
+    /**
+     * 格式化時間戳為 ISO 8601 字符串
+     */
+    fun formatTimestamp(timestamp: Long?): String? {
+        return timestamp?.let {
+            java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC")
+            }.format(java.util.Date(it))
+        }
+    }
+    
+    /**
+     * 生成遷移報告
+     */
+    fun generateReport(result: FirebaseMigrationService.MigrationResult): String {
+        return buildString {
+            appendLine("=" .repeat(50))
+            appendLine("Firebase 資料遷移報告")
+            appendLine("=" .repeat(50))
+            appendLine("狀態: ${if (result.success) "✅ 成功" else "❌ 失敗"}")
+            appendLine("總記錄數: ${result.totalRecords}")
+            appendLine("成功數: ${result.successCount}")
+            appendLine("失敗數: ${result.failureCount}")
+            appendLine("耗時: ${result.durationMs} ms (${result.durationMs / 1000.0} 秒)")
+            
+            if (result.errors.isNotEmpty()) {
+                appendLine("\n錯誤列表:")
+                result.errors.forEach { error ->
+                    appendLine("  - $error")
+                }
+            }
+            
+            appendLine("=" .repeat(50))
+        }
+    }
+}
+

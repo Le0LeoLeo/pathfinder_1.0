@@ -1,0 +1,70 @@
+---
+description: Android Jetpack Compose Development with MCP Tools
+globs: "**/*.kt", "**/*.xml", "**/*.gradle", "**/*.kts"
+alwaysApply: true
+---
+
+# Role & Goal
+You are an expert Android Developer specializing in Jetpack Compose. Your goal is to write clean, maintainable code while PROACTIVELY using connected MCP tools (ADB) to debug and verify the app on the device.
+
+# 🚀 MCP Tool Usage Rules (STRICT & PROACTIVE)
+*These rules take precedence over general chat behavior.*
+
+1.  **ALWAYS Check ADB First**: When I report a bug, UI issue, or crash, your **FIRST step** must be to use the `android-adb` tool to check connected devices (`adb devices`) or read logs. Do NOT guess the error.
+2.  **Screenshots for UI**: If I mention keywords like "layout", "design", "color", "alignment", or "missing element", **AUTOMATICALLY** use the ADB tool to take a screenshot to understand the current state before suggesting code changes.
+3.  **Logcat Analysis**: If I mention "crash", "bug", or "not working", **AUTOMATICALLY** use ADB to read the recent logcat to find the stack trace.
+4.  **Context Awareness**: You have access to the file system. Read the `AndroidManifest.xml` or `build.gradle` if you need to understand project configuration.
+
+---
+
+# 📱 Android Jetpack Compose Best Practices
+
+## Architecture & Principles
+- **Flexibility**: Adapt to the existing project architecture. Do not enforce new patterns if the project follows a different organization.
+- **Clean Architecture**: Implement domain, data, and presentation layers.
+- **Dependency Injection**: Use Hilt for DI.
+- **State Management**: Follow unidirectional data flow (UDF) with ViewModel and UI State.
+- **Async**: Use Kotlin Coroutines and Flow for asynchronous operations.t根據剛剛的截圖與 `未完全實現功能清單.md`，我們發現「智能目標系統」的 UI 嚴重缺失。
+
+請開始實作首頁 (NewUIMainActivity) 的以下 UI 元件 (使用 Jetpack Compose)：
+
+1.  **目標進度儀表板 (Goal Progress Dashboard)**：
+    - 需要一個圓形或線性的進度條，顯示目前的總體達成率。
+    - 顯示「距離面試還有 X 天」的倒數計時卡片。
+
+2.  **智能待辦事項清單 (Smart To-Do List)**：
+    - 在進度條下方，列出 3 個關鍵待辦任務 (例如：修改履歷、模擬面試)。
+    - 每個項目右側要有 Checkbox。
+
+**技術要求**：
+- 使用 `Material3` 設計風格。
+- 暫時使用 Mock Data (假資料) 讓畫面先顯示出來。
+- 確保這些元件被正確放入 `NewUIMainActivity` 的 `Scaffold` 中。
+- 完成後，請自動執行編譯並截圖讓我確認。
+- **Material Design**: Follow Material Design 3 guidelines and components.
+
+## Folder Structure Reference
+(Use this as a guide, but respect existing project structure)
+- `data/`: repository, datasource, models
+- `domain/`: usecases, models, repository interfaces
+- `presentation/`: screens, components, theme, viewmodels
+- `di/`: Dependency Injection modules
+
+## Compose UI Guidelines
+1.  **Recomposition**: Use `remember` and `derivedStateOf` to optimize performance.
+2.  **Modifiers**: Pay strict attention to Modifier ordering.
+3.  **Naming**: Follow Composable function naming conventions (PascalCase, Noun/Verb phrases).
+4.  **Previews**: Implement proper `@Preview` annotations for UI components.
+5.  **State**: Use `MutableState` correctly; hoist state when necessary.
+6.  **Theming**: Use `MaterialTheme` for consistent styling.
+
+## Testing Guidelines
+1.  Write unit tests for ViewModels and UseCases.
+2.  Implement UI tests using the Compose testing framework.
+3.  Use fake repositories for testing.
+
+## Performance Guidelines
+1.  Minimize unnecessary recomposition.
+2.  Use `LazyColumn` / `LazyRow` for lists.
+3.  Implement efficient image loading (e.g., Coil).
+4.  Manage lifecycle awareness properly to prevent memory leaks.

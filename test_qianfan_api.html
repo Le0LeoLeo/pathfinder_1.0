@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百度文心 4.5T API 测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .api-info {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        .api-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .api-info p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .api-info code {
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+        .test-section {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .response {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+        .response.show {
+            display: block;
+        }
+        .response.error {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .response h4 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 18px;
+        }
+        .response pre {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #667eea;
+        }
+        .loading.show {
+            display: block;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 百度文心 4.5T API 测试工具</h1>
+        <p class="subtitle">测试百度千帆 AI API (ERNIE-4.5-Turbo) 的功能和使用方法</p>
+        
+        <div class="warning">
+            ⚠️ <strong>浏览器安全限制：</strong> 由于 CORS (跨域资源共享) 限制，浏览器无法直接调用百度千帆 API。此页面用于展示 API 请求格式和项目中的使用方法。
+        </div>
+        
+        <div class="api-info">
+            <h3>📋 API 配置信息</h3>
+            <p><strong>模型名称：</strong><code>ernie-4.5-turbo-128k</code></p>
+            <p><strong>API 端点：</strong><code>https://qianfan.baidubce.com/v2/chat/completions</code></p>
+            <p><strong>认证方式：</strong><code>Authorization: Bearer {API_KEY}</code></p>
+            <p><strong>核心功能：</strong></p>
+            <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>✅ 支持 Web Search 联网搜索最新信息</li>
+                <li>✅ 128k 上下文窗口，支持长对话</li>
+                <li>✅ 高质量中文理解能力</li>
+                <li>✅ 适合升学咨询、数据获取等场景</li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <strong>📁 项目中的 API 使用位置：</strong><br>
+            • <code>core/network/src/main/java/com/youthcareerguide/core/network/BaiduQianfanApi.kt</code><br>
+            • <code>app/src/main/java/com/youthcareerguide/app/ai/chatbot/network/QianfanApiService.kt</code><br>
+            • <code>docs/百度千帆API使用指南.md</code>
+        </div>
+        
+        <div class="test-section">
+            <label for="apiKey">🔑 API Key (格式: bce-v3/...):</label>
+            <input type="text" id="apiKey" placeholder="bce-v3/YOUR_API_KEY_HERE" value="">
+        </div>
+        
+        <div class="test-section">
+            <label for="systemPrompt">💬 系统提示词 (System Prompt):</label>
+            <textarea id="systemPrompt" placeholder="你是专业的升学顾问，请提供准确、有用的建议。">你是专业的升学顾问，请提供准确、有用的建议。</textarea>
+        </div>
+        
+        <div class="test-section">
+            <label for="userMessage">👤 用户消息 (User Message):</label>
+            <textarea id="userMessage" placeholder="请输入你的问题...">请告诉我澳门大学的最新排名信息，包括 QS 排名、THE 排名等。</textarea>
+        </div>
+        
+        <button id="testBtn" onclick="testAPI()">🚀 生成 API 请求格式</button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在生成请求格式...</p>
+        </div>
+        
+        <div class="response" id="response">
+            <h4>📥 API 请求格式：</h4>
+            <pre id="responseContent"></pre>
+        </div>
+    </div>
+    
+    <script>
+        async function testAPI() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const systemPrompt = document.getElementById('systemPrompt').value.trim();
+            const userMessage = document.getElementById('userMessage').value.trim();
+            const testBtn = document.getElementById('testBtn');
+            const loading = document.getElementById('loading');
+            const response = document.getElementById('response');
+            const responseContent = document.getElementById('responseContent');
+            
+            // 验证输入
+            if (!userMessage) {
+                alert('请输入用户消息');
+                return;
+            }
+            
+            // 显示加载状态
+            testBtn.disabled = true;
+            loading.classList.add('show');
+            response.classList.remove('show', 'error');
+            
+            try {
+                // 构建请求数据（与项目中的格式一致）
+                const requestData = {
+                    model: "ernie-4.5-turbo-128k",
+                    messages: [
+                        { role: "system", content: systemPrompt || "你是专业的升学顾问" },
+                        { role: "user", content: userMessage }
+                    ],
+                    temperature: 0.7,
+                    max_tokens: 2000,
+                    stream: false,
+                    web_search: {
+                        enable: true
+                    }
+                };
+                
+                // 模拟延迟
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                // 生成详细的响应信息
+                const responseText = `📋 HTTP 请求格式：
+
+POST https://qianfan.baidubce.com/v2/chat/completions
+Content-Type: application/json
+Authorization: Bearer ${apiKey || 'YOUR_API_KEY_HERE'}
+
+${JSON.stringify(requestData, null, 2)}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 项目中的 Kotlin 使用示例：
+
+import com.youthcareerguide.core.network.*
+
+// 1. 创建 API 客户端
+val apiKey = context.getString(R.string.qianfan_api_key)
+val qianfanApi = BaiduQianfanApi.create(apiKey)
+
+// 2. 构建请求
+val request = QianfanRequest(
+    model = "ernie-4.5-turbo-128k",
+    messages = listOf(
+        QianfanMessage(role = "system", content = "${systemPrompt.replace(/"/g, '\\"')}"),
+        QianfanMessage(role = "user", content = "${userMessage.replace(/"/g, '\\"')}")
+    ),
+    temperature = 0.7,
+    max_tokens = 2000,
+    web_search = QianfanWebSearch(enable = true)  // 🔍 启用网络搜索
+)
+
+// 3. 发送请求
+try {
+    val response = qianfanApi.chat(request)
+    
+    if (response.hasError()) {
+        Log.e("API", "错误: \${response.getErrorMessage()}")
+    } else {
+        val content = response.getContent()
+        Log.d("API", "回应: \$content")
+    }
+} catch (e: Exception) {
+    Log.e("API", "请求失败: \${e.message}", e)
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  重要提示：
+
+1. 浏览器无法直接调用 API（CORS 限制）
+2. 实际调用需要在 Android 应用中进行
+3. API Key 配置位置：app/src/main/res/values/strings.xml
+4. 项目已完整集成，可直接在应用中测试
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 项目中的实际应用场景：
+
+• AI 助手聊天功能
+• 大学排名数据获取
+• 智能目标分析
+• 内容生成和推荐`;
+                
+                responseContent.textContent = responseText;
+                response.classList.add('show');
+                
+            } catch (error) {
+                response.classList.add('error');
+                let errorDetails = `❌ 错误: ${error.message}\n\n`;
+                
+                // 检查是否是 Edge Function 错误
+                if (error.message && error.message.includes('Edge Function')) {
+                    errorDetails += `⚠️ Edge Function 错误诊断：\n\n`;
+                    errorDetails += `可能的原因：\n`;
+                    errorDetails += `1. 网络连接问题 - 请检查网络连接\n`;
+                    errorDetails += `2. CORS 跨域限制 - 浏览器无法直接调用 API\n`;
+                    errorDetails += `3. 服务暂时不可用 - 请稍后重试\n\n`;
+                    errorDetails += `💡 解决方案：\n`;
+                    errorDetails += `• 此页面仅用于展示 API 请求格式\n`;
+                    errorDetails += `• 实际 API 调用需要在 Android 应用中进行\n`;
+                    errorDetails += `• 项目已完整集成 API，可在应用中测试\n\n`;
+                }
+                
+                errorDetails += `📋 错误堆栈：\n${error.stack || '无堆栈信息'}`;
+                responseContent.textContent = errorDetails;
+            } finally {
+                testBtn.disabled = false;
+                loading.classList.remove('show');
+            }
+        }
+        
+        // 页面加载完成后的提示
+        window.addEventListener('load', () => {
+            console.log('🤖 百度文心 4.5T API 测试页面已加载');
+            console.log('📋 API 端点: https://qianfan.baidubce.com/v2/chat/completions');
+            console.log('🎯 模型: ernie-4.5-turbo-128k');
+            console.log('📁 项目代码位置: core/network/src/main/java/com/youthcareerguide/core/network/BaiduQianfanApi.kt');
+            
+            // 捕获全局错误
+            window.addEventListener('error', (event) => {
+                console.error('❌ 全局错误:', event.error);
+                if (event.error && event.error.message && event.error.message.includes('Edge Function')) {
+                    console.warn('⚠️ 检测到 Edge Function 错误，这可能是网络或 CORS 问题');
+                }
+            });
+            
+            // 捕获未处理的 Promise 拒绝
+            window.addEventListener('unhandledrejection', (event) => {
+                console.error('❌ 未处理的 Promise 拒绝:', event.reason);
+                if (event.reason && event.reason.message && event.reason.message.includes('Edge Function')) {
+                    console.warn('⚠️ 检测到 Edge Function 错误，这可能是网络或 CORS 问题');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎨 APEX導師 極簡設計系統 - 尺寸規範
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Spacing (間距) - 極簡設計使用更大的間距 -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">20dp</dimen>
+    <dimen name="spacing_2xl">24dp</dimen>
+    <dimen name="spacing_3xl">32dp</dimen>
+    <dimen name="spacing_4xl">40dp</dimen>
+    <dimen name="spacing_5xl">48dp</dimen>
+    
+    <!-- Section Spacing (區塊間距) - 極簡設計核心 -->
+    <dimen name="section_spacing">32dp</dimen>
+    <dimen name="section_spacing_large">48dp</dimen>
+    
+    <!-- Border Radius (圓角) -->
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">20dp</dimen>
+    <dimen name="radius_2xl">24dp</dimen>
+    <dimen name="radius_full">9999dp</dimen>
+    <dimen name="corner_radius_xl">20dp</dimen>
+    <dimen name="corner_radius_medium">12dp</dimen>
+    <dimen name="corner_radius_2xl">24dp</dimen>
+    
+    <!-- Icon Sizes (圖示尺寸) -->
+    <dimen name="icon_xs">16dp</dimen>
+    <dimen name="icon_sm">20dp</dimen>
+    <dimen name="icon_md">24dp</dimen>
+    <dimen name="icon_lg">32dp</dimen>
+    <dimen name="icon_xl">40dp</dimen>
+    <dimen name="icon_2xl">48dp</dimen>
+    <dimen name="icon_3xl">56dp</dimen>
+    
+    <!-- Quick Action Card (快速功能卡片) -->
+    <dimen name="quick_action_icon_size">56dp</dimen>
+    <dimen name="quick_action_icon_radius">16dp</dimen>
+    <dimen name="quick_action_padding">20dp</dimen>
+    
+    <!-- Button Heights (按鈕高度) -->
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="button_height_sm">36dp</dimen>
+    <dimen name="button_height_medium">48dp</dimen>
+    <dimen name="button_height_large">56dp</dimen>
+    
+    <!-- Card Styles (卡片樣式) - 極簡設計使用 0dp elevation -->
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="card_elevation_none">0dp</dimen>
+    <dimen name="card_stroke_width">1dp</dimen>
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    
+    <!-- Button Corner Radius -->
+    <dimen name="button_corner_radius">10dp</dimen>
+    
+    <!-- Status/Nav Bar -->
+    <dimen name="status_bar_height">56dp</dimen>
+    <dimen name="nav_bar_height">60dp</dimen>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎯 APEX Header (統一頂部欄位)
+         ═══════════════════════════════════════════════════════════════ -->
+    <dimen name="header_height">64dp</dimen>
+    <dimen name="header_title_size">20sp</dimen>
+    <dimen name="header_subtitle_size">11sp</dimen>
+    <dimen name="header_icon_size">40dp</dimen>
+    <dimen name="header_action_size">40dp</dimen>
+    <dimen name="header_divider_height">1dp</dimen>
+
+    <!-- Interview suggestions panel -->
+    <dimen name="secondary_dialog_min_height">140dp</dimen>
+    <dimen name="secondary_dialog_max_height">240dp</dimen>
+    
+    <!-- Typography (文字尺寸) - 極簡設計使用更大的標題 -->
+    <dimen name="text_size_display">32sp</dimen>
+    <dimen name="text_size_headline">28sp</dimen>
+    <dimen name="text_size_title">24sp</dimen>
+    <dimen name="text_size_section">20sp</dimen>
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_label">14sp</dimen>
+    <dimen name="text_size_caption">12sp</dimen>
+    <dimen name="text_size_overline">10sp</dimen>
+    
+    <!-- News Card -->
+    <dimen name="news_card_width">280dp</dimen>
+    <dimen name="news_card_height">180dp</dimen>
+    <dimen name="news_card_image_height">100dp</dimen>
+</resources>

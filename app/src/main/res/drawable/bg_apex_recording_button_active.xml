@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎤 APEX 錄音按鈕背景 (錄音中狀態)
+    - 紅色表示正在錄音
+    - 外圈紅色光暈
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- 外圈光暈 -->
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/apex_recording_glow" />
+        </shape>
+    </item>
+    
+    <!-- 主按鈕圓形 (紅色) -->
+    <item
+        android:left="8dp"
+        android:top="8dp"
+        android:right="8dp"
+        android:bottom="8dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/apex_recording_active" />
+        </shape>
+    </item>
+    
+</layer-list>
+
+

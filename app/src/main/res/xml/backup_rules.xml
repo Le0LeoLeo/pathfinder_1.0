@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 排除敏感資料 -->
+    <exclude domain="sharedpref" path="user_preferences.xml"/>
+    <exclude domain="database" path="youth_career_guide_database"/>
+    
+    <!-- 包含一般設定 -->
+    <include domain="sharedpref" path="app_settings.xml"/>
+    <include domain="file" path="interview_templates/"/>
+</full-backup-content>

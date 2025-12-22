@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="半透明按鈕測試"
+        android:textSize="24sp"
+        android:textColor="@color/text_primary"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <!-- 測試按鈕1: 主要按鈕 -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/test_btn_primary"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="主要按鈕 (Primary)"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@null"
+        android:background="@drawable/glass_button_primary"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 測試按鈕2: 次要按鈕 -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/test_btn_secondary"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="次要按鈕 (Secondary)"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@null"
+        android:background="@drawable/glass_button_secondary"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 測試按鈕3: 輪廓按鈕 -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/test_btn_outlined"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="輪廓按鈕 (Outlined)"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@null"
+        android:background="@drawable/glass_button_outlined"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 測試按鈕4: 成功按鈕 -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/test_btn_success"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="成功按鈕 (Success)"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@null"
+        android:background="@drawable/simple_glass_button_success"
+        android:layout_marginBottom="16dp" />
+
+</LinearLayout>

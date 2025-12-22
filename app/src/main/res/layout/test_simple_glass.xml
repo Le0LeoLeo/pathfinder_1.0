@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Simple Glass Button Test"
+        android:textSize="24sp"
+        android:textColor="@color/text_primary"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Direct MaterialButton test -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/material_btn_test"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="MaterialButton + Glass Background"
+        android:textColor="@android:color/white"
+        app:backgroundTint="@android:color/transparent"
+        app:rippleColor="@color/glass_primary_30"
+        android:background="@drawable/simple_glass_button_primary"
+        android:layout_marginBottom="16dp" />
+
+    <!-- GlassButton test -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/glass_btn_test"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="GlassButton (No XML Background)"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="16dp" />
+
+    <!-- GlassButton + XML background test -->
+    <com.youthcareerguide.app.ui.GlassButton
+        android:id="@+id/glass_btn_xml_test"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="GlassButton + XML Background"
+        android:textColor="@android:color/white"
+        app:backgroundTint="@android:color/transparent"
+        app:rippleColor="@color/glass_secondary_30"
+        android:background="@drawable/simple_glass_button_secondary"
+        android:layout_marginBottom="16dp" />
+
+</LinearLayout>

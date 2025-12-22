@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎨 APEX 填充式輸入框背景
+    - 淺灰色背景
+    - 無底線
+    - 12dp 圓角
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Focused State -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_input_focused" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    
+    <!-- Default State -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_input_background" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    
+</selector>
+
+

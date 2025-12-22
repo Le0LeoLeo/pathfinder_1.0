@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎤 APEX 錄音按鈕狀態選擇器
+    - enabled=false → 灰色
+    - selected=true → 紅色 (錄音中)
+    - 默認 → 深藍色
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:drawable="@drawable/bg_apex_recording_circle_disabled" />
+    <item android:state_selected="true" android:drawable="@drawable/bg_apex_recording_circle_active" />
+    <item android:drawable="@drawable/bg_apex_recording_circle" />
+</selector>
+
+

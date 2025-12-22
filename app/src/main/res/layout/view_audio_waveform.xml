@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    🎤 音頻聲波視覺化組件
+    用於面試錄音時顯示
+    
+    使用方式：
+    <include layout="@layout/view_audio_waveform" />
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/waveformContainer"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:visibility="gone">
+
+    <!-- 聲波視覺化 -->
+    <com.youthcareerguide.app.animation.AudioWaveformView
+        android:id="@+id/audioWaveform"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_gravity="center" />
+
+    <!-- 錄音時間 -->
+    <TextView
+        android:id="@+id/recordingTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="00:00"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter_medium"
+        android:background="@drawable/bg_recording_time"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone" />
+
+</FrameLayout>
+

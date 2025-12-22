@@ -1,0 +1,66 @@
+[
+  {
+    "name": "國立臺灣大學",
+    "englishName": "National Taiwan University",
+    "location": "台北市",
+    "type": "國立",
+    "website": "https://www.ntu.edu.tw",
+    "ranking": {
+      "qs": 68,
+      "the": 187,
+      "arwu": 201,
+      "taiwan": 1
+    },
+    "description": "國立臺灣大學是台灣第一所現代綜合大學，前身為日治時期的臺北帝國大學。校園占地廣闊，擁有豐富的學術資源和研究設施。",
+    "features": ["研究型", "綜合大學", "頂尖大學"],
+    "establishedYear": 1928,
+    "studentCount": 32000,
+    "facultyCount": 2500,
+    "campusArea": 345.0,
+    "imageUrl": "",
+    "logoUrl": ""
+  },
+  {
+    "name": "國立清華大學",
+    "englishName": "National Tsing Hua University",
+    "location": "新竹市",
+    "type": "國立",
+    "website": "https://www.nthu.edu.tw",
+    "ranking": {
+      "qs": 151,
+      "the": 301,
+      "arwu": 401,
+      "taiwan": 2
+    },
+    "description": "國立清華大學以理工科聞名，是台灣頂尖的研究型大學之一。學校與新竹科學園區關係密切，培育眾多科技人才。",
+    "features": ["研究型", "理工見長", "頂尖大學"],
+    "establishedYear": 1911,
+    "studentCount": 16000,
+    "facultyCount": 1200,
+    "campusArea": 260.0,
+    "imageUrl": "",
+    "logoUrl": ""
+  },
+  {
+    "name": "國立成功大學",
+    "englishName": "National Cheng Kung University",
+    "location": "台南市",
+    "type": "國立",
+    "website": "https://www.ncku.edu.tw",
+    "ranking": {
+      "qs": 234,
+      "the": 401,
+      "arwu": 501,
+      "taiwan": 3
+    },
+    "description": "國立成功大學是台灣南部最頂尖的綜合大學，工程、醫學等領域表現優異。",
+    "features": ["研究型", "綜合大學", "工程強校"],
+    "establishedYear": 1931,
+    "studentCount": 22000,
+    "facultyCount": 1800,
+    "campusArea": 187.0,
+    "imageUrl": "",
+    "logoUrl": ""
+  }
+]
+

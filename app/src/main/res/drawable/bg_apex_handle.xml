@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ━ APEX BottomSheet 拖曳把手
+    - 灰色圓角條
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/gray_300" />
+    <corners android:radius="2dp" />
+    <size
+        android:width="40dp"
+        android:height="4dp" />
+</shape>
+
+

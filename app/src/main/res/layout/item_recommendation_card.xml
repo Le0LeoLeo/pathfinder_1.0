@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/spacing_sm"
+    android:minHeight="200dp"
+    app:cardCornerRadius="@dimen/radius_lg"
+    app:cardElevation="@dimen/card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <!-- 頂部：圖標和匹配度徽章 -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm">
+
+            <!-- 圖標容器 -->
+            <FrameLayout
+                android:id="@+id/recommendationIconContainer"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/gradient_blue_purple"
+                android:layout_alignParentStart="true">
+
+                <TextView
+                    android:id="@+id/recommendationIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="🎯"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    android:contentDescription="推薦圖標" />
+
+            </FrameLayout>
+
+            <!-- 匹配度徽章 -->
+            <TextView
+                android:id="@+id/recommendationMatchScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="95%"
+                android:textSize="11sp"
+                android:textColor="@color/white"
+                android:fontFamily="@font/inter_bold"
+                android:background="@drawable/bg_badge"
+                android:backgroundTint="@color/purple_500"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <!-- 分類標籤 -->
+        <TextView
+            android:id="@+id/recommendationCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="大學推薦"
+            android:textSize="9sp"
+            android:textColor="@color/gray_600"
+            android:fontFamily="@font/inter_medium"
+            android:background="@drawable/bg_badge"
+            android:paddingStart="@dimen/spacing_sm"
+            android:paddingEnd="@dimen/spacing_sm"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:layout_marginBottom="@dimen/spacing_sm" />
+
+        <!-- 標題 -->
+        <TextView
+            android:id="@+id/recommendationTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="推薦標題"
+            android:textSize="15sp"
+            android:textColor="@color/gray_900"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp" />
+
+        <!-- 副標題 -->
+        <TextView
+            android:id="@+id/recommendationSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="副標題"
+            android:textSize="12sp"
+            android:textColor="@color/gray_700"
+            android:fontFamily="@font/inter_medium"
+            android:layout_marginBottom="6dp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- 描述 -->
+        <TextView
+            android:id="@+id/recommendationDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="推薦描述"
+            android:textSize="11sp"
+            android:textColor="@color/gray_600"
+            android:fontFamily="@font/inter"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+

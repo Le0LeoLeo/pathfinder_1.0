@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gray_50"
+    android:fitsSystemWindows="true">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🎯 APEX 統一頂部欄位 (使用共用組件)
+         ═══════════════════════════════════════════════════════════════ -->
+    <include
+        android:id="@+id/common_header"
+        layout="@layout/view_apex_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Content Container (Fragment) -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/common_header"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation" />
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/nav_bar_height"
+        android:orientation="horizontal"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:paddingStart="@dimen/spacing_md"
+        android:paddingEnd="@dimen/spacing_md"
+        android:paddingTop="@dimen/spacing_xs"
+        android:paddingBottom="@dimen/spacing_xs"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- AI Assistant Tab -->
+        <LinearLayout
+            android:id="@+id/tabAI"
+            style="@style/TabBarItem"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconAI"
+                android:layout_width="@dimen/icon_md"
+                android:layout_height="@dimen/icon_md"
+                android:src="@drawable/ic_message_circle"
+                android:tint="@color/gray_400"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/tab_ai" />
+
+            <TextView
+                android:id="@+id/labelAI"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_ai"
+                android:textSize="9sp"
+                android:textColor="@color/gray_400"
+                android:fontFamily="@font/inter"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+        <!-- Interview Tab -->
+        <LinearLayout
+            android:id="@+id/tabInterview"
+            style="@style/TabBarItem"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconInterview"
+                android:layout_width="@dimen/icon_md"
+                android:layout_height="@dimen/icon_md"
+                android:src="@drawable/ic_mic"
+                android:tint="@color/gray_400"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/tab_interview" />
+
+            <TextView
+                android:id="@+id/labelInterview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_interview"
+                android:textSize="9sp"
+                android:textColor="@color/gray_400"
+                android:fontFamily="@font/inter"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+        <!-- Home Tab (Center, Larger) -->
+        <LinearLayout
+            android:id="@+id/tabHome"
+            style="@style/TabBarItem"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_gray"
+                android:elevation="4dp"
+                android:layout_gravity="center_horizontal">
+
+                <ImageView
+                    android:id="@+id/iconHome"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_home"
+                    android:tint="@color/white"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/tab_home" />
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/labelHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_home"
+                android:textSize="9sp"
+                android:textColor="@color/gray_900"
+                android:fontFamily="@font/inter_medium"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+        <!-- University Tab -->
+        <LinearLayout
+            android:id="@+id/tabUniversity"
+            style="@style/TabBarItem"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconUniversity"
+                android:layout_width="@dimen/icon_md"
+                android:layout_height="@dimen/icon_md"
+                android:src="@drawable/ic_school"
+                android:tint="@color/gray_400"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/tab_university" />
+
+            <TextView
+                android:id="@+id/labelUniversity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_university"
+                android:textSize="9sp"
+                android:textColor="@color/gray_400"
+                android:fontFamily="@font/inter"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+        <!-- Settings Tab -->
+        <LinearLayout
+            android:id="@+id/tabSettings"
+            style="@style/TabBarItem"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconSettings"
+                android:layout_width="@dimen/icon_md"
+                android:layout_height="@dimen/icon_md"
+                android:src="@drawable/ic_settings"
+                android:tint="@color/gray_400"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/tab_settings" />
+
+            <TextView
+                android:id="@+id/labelSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_settings"
+                android:textSize="9sp"
+                android:textColor="@color/gray_400"
+                android:fontFamily="@font/inter"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎤 APEX 錄音按鈕背景
+    - 圓形設計
+    - 深藍色默認狀態
+    - 帶外圈光暈效果
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- 外圈光暈 (呼吸動畫時會顯示) -->
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/apex_primary_10" />
+        </shape>
+    </item>
+    
+    <!-- 主按鈕圓形 -->
+    <item
+        android:left="8dp"
+        android:top="8dp"
+        android:right="8dp"
+        android:bottom="8dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/apex_primary" />
+        </shape>
+    </item>
+    
+</layer-list>
+
+

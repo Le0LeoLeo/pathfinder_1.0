@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    🎨 APEX 藥丸形按鈕背景 (亮青色強調版)
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Pressed State -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_accent_dark" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    
+    <!-- Default State -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/apex_accent" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    
+</selector>
+
+

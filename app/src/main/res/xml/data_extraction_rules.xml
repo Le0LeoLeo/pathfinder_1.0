@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- 允許雲端備份的資料 -->
+        <include domain="sharedpref" path="app_settings.xml"/>
+        <include domain="file" path="interview_templates/"/>
+        
+        <!-- 排除敏感資料 -->
+        <exclude domain="sharedpref" path="user_preferences.xml"/>
+        <exclude domain="database" path="youth_career_guide_database"/>
+    </cloud-backup>
+    
+    <device-transfer>
+        <!-- 允許裝置轉移的資料 -->
+        <include domain="sharedpref" path="app_settings.xml"/>
+        <include domain="file" path="interview_templates/"/>
+        
+        <!-- 排除敏感資料 -->
+        <exclude domain="sharedpref" path="user_preferences.xml"/>
+        <exclude domain="database" path="youth_career_guide_database"/>
+    </device-transfer>
+</data-extraction-rules>
