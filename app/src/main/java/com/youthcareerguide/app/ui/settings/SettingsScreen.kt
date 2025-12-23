@@ -297,6 +297,24 @@ fun SettingsScreen(
             onClick = { showLanguageSheet = true }
         )
         
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        // 🧪 測試功能
+        var showTestFeaturesSheet by remember { mutableStateOf(false) }
+        SettingsItem(
+            icon = Icons.Default.Science,
+            title = "測試功能",
+            subtitle = "發現流、面試鏡頭、表情識別開關",
+            onClick = { showTestFeaturesSheet = true }
+        )
+        
+        // 測試功能底部表單
+        if (showTestFeaturesSheet) {
+            TestFeaturesBottomSheet(
+                onDismiss = { showTestFeaturesSheet = false }
+            )
+        }
+        
         Spacer(modifier = Modifier.height(24.dp))
         
         // 關於區域
@@ -475,6 +493,283 @@ private fun SettingsItem(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+    }
+}
+
+/**
+ * 測試功能底部表單
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TestFeaturesBottomSheet(
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    
+    // 讀取當前設定
+    val prefs = context.getSharedPreferences("test_features", android.content.Context.MODE_PRIVATE)
+    var discoveryFlowEnabled by remember { 
+        mutableStateOf(prefs.getBoolean("discovery_flow_enabled", true)) 
+    }
+    var interviewCameraEnabled by remember { 
+        mutableStateOf(prefs.getBoolean("interview_camera_enabled", true)) 
+    }
+    var emotionRecognitionEnabled by remember { 
+        mutableStateOf(prefs.getBoolean("emotion_recognition_enabled", true)) 
+    }
+    
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 32.dp)
+        ) {
+            // 標題
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "🧪 測試功能設定",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "關閉"
+                    )
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = "控制實驗性功能的開關",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            
+            Spacer(modifier = Modifier.height(24.dp))
+            
+            // 發現流開關
+            TestFeatureToggleItem(
+                icon = Icons.Default.Explore,
+                title = "發現流",
+                description = "首頁的個性化內容推薦流",
+                enabled = discoveryFlowEnabled,
+                onToggle = { enabled ->
+                    discoveryFlowEnabled = enabled
+                    prefs.edit().putBoolean("discovery_flow_enabled", enabled).apply()
+                    Toast.makeText(
+                        context,
+                        if (enabled) "✅ 發現流已啟用" else "❌ 發現流已關閉",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // 面試鏡頭開關
+            TestFeatureToggleItem(
+                icon = Icons.Default.Videocam,
+                title = "面試鏡頭",
+                description = "面試時顯示前置相機預覽",
+                enabled = interviewCameraEnabled,
+                onToggle = { enabled ->
+                    interviewCameraEnabled = enabled
+                    prefs.edit().putBoolean("interview_camera_enabled", enabled).apply()
+                    Toast.makeText(
+                        context,
+                        if (enabled) "✅ 面試鏡頭已啟用" else "❌ 面試鏡頭已關閉",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // 表情識別開關
+            TestFeatureToggleItem(
+                icon = Icons.Default.EmojiEmotions,
+                title = "表情識別",
+                description = "實時識別面試時的表情（需要鏡頭）",
+                enabled = emotionRecognitionEnabled,
+                onToggle = { enabled ->
+                    emotionRecognitionEnabled = enabled
+                    prefs.edit().putBoolean("emotion_recognition_enabled", enabled).apply()
+                    Toast.makeText(
+                        context,
+                        if (enabled) "✅ 表情識別已啟用" else "❌ 表情識別已關閉",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                badge = if (emotionRecognitionEnabled) "🎯 中性表情優先" else null
+            )
+            
+            Spacer(modifier = Modifier.height(24.dp))
+            
+            // 說明卡片
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = "💡 提示",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "這些功能可能影響性能和電池使用。關閉不需要的功能可以提升應用流暢度。",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 測試功能切換項目
+ */
+@Composable
+private fun TestFeatureToggleItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    description: String,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+    badge: String? = null
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (enabled) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            }
+        ),
+        shape = RoundedCornerShape(12.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // 圖標
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(
+                        if (enabled) {
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        }
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (enabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            
+            Spacer(modifier = Modifier.width(16.dp))
+            
+            // 文字內容
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    
+                    // 徽章
+                    badge?.let {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            color = MaterialTheme.colorScheme.tertiary,
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onTertiary,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
+                
+                Spacer(modifier = Modifier.height(4.dp))
+                
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            
+            Spacer(modifier = Modifier.width(16.dp))
+            
+            // 開關
+            Switch(
+                checked = enabled,
+                onCheckedChange = onToggle,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = MaterialTheme.colorScheme.primary,
+                    checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+                    uncheckedThumbColor = MaterialTheme.colorScheme.outline,
+                    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant
+                )
+            )
         }
     }
 }

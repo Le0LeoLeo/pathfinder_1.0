@@ -290,3 +290,18 @@ adb exec-out screencap -p > screenshots/career_planning_questions_final.png
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

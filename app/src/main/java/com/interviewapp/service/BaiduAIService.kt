@@ -248,7 +248,8 @@ class BaiduAIService private constructor(private val context: Context) {
                 ""
             }
             val prompt = InterviewPromptProvider.getCurrentAffairsPrompt(context, isEnglish(), profession, follow)
-            val resp = callQianfanAPI(prompt, com.interviewapp.data.EmotionType.NEUTRAL)
+            // 啟用 Web Search 獲取最新時事資訊
+            val resp = callQianfanAPI(prompt, com.interviewapp.data.EmotionType.NEUTRAL, enableWebSearch = true)
             Result.success(resp.message)
         } catch (e: Exception) {
             Result.failure(e)
@@ -322,7 +323,8 @@ class BaiduAIService private constructor(private val context: Context) {
                 ""
             }
             val prompt = InterviewPromptProvider.getTopicalNewsPrompt(context, isEnglish(), profession, follow)
-            val resp = callQianfanAPI(prompt, com.interviewapp.data.EmotionType.NEUTRAL)
+            // 啟用 Web Search 獲取最新趨勢資訊
+            val resp = callQianfanAPI(prompt, com.interviewapp.data.EmotionType.NEUTRAL, enableWebSearch = true)
             Result.success(resp.message)
         } catch (e: Exception) {
             Result.failure(e)
@@ -934,8 +936,9 @@ class BaiduAIService private constructor(private val context: Context) {
     
     /**
      * 調用百度千帆 API - 根据成功案例配置
+     * @param enableWebSearch 是否啟用網絡搜索（僅用於時事議題和熱門新聞相關問題）
      */
-    private suspend fun callQianfanAPI(prompt: String, emotion: EmotionType): AIResponse = withContext(Dispatchers.IO) {
+    private suspend fun callQianfanAPI(prompt: String, emotion: EmotionType, enableWebSearch: Boolean = false): AIResponse = withContext(Dispatchers.IO) {
         try {
             android.util.Log.d("BaiduAIService", "開始調用百度千帆 API")
             
@@ -967,10 +970,12 @@ class BaiduAIService private constructor(private val context: Context) {
                 put("temperature", 0.1)
                 put("max_tokens", 200)
                 put("stream", false)
-                // 启用网络搜索功能
-                put("web_search", JSONObject().apply {
-                    put("enable", true)
-                })
+                // 僅在需要時啟用網絡搜索功能（時事議題、熱門新聞）
+                if (enableWebSearch) {
+                    put("web_search", JSONObject().apply {
+                        put("enable", true)
+                    })
+                }
             }
             
             android.util.Log.d("BaiduAIService", "發送千帆 API請求: $requestData")

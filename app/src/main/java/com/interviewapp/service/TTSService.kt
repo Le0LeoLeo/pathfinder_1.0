@@ -6,6 +6,8 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 // import com.baidu.aip.speech.AipSpeech
@@ -62,8 +64,7 @@ class TTSService private constructor(context: Context) {
     
     init {
         this.context = context.applicationContext
-        // aipSpeech = AipSpeech.getInstance()
-        
+
         // 初始化Android TTS
         loadSavedSettings()
         try {
@@ -74,7 +75,6 @@ class TTSService private constructor(context: Context) {
                         setupAndroidTTS()
                         isTTSReady = true
                         android.util.Log.d("TTSService", "TTS初始化成功")
-                        // 執行所有等待的回調
                         ttsInitializationCallbacks.forEach { it() }
                         ttsInitializationCallbacks.clear()
                     }
@@ -294,70 +294,101 @@ class TTSService private constructor(context: Context) {
             val startedAt = System.currentTimeMillis()
             
             // 設置播放狀態
-            _isSpeaking.value = true
+            withContext(Dispatchers.Main) {
+                _isSpeaking.value = true
+            }
 
             // 播放並在完成後保存到持久化
             kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
-                mediaPlayer?.release()
                 mediaPlayer = MediaPlayer().apply {
-                    try {
-                        setDataSource(tempFile.absolutePath)
-                        val volumeLevel = speechVolume.coerceIn(0f, 1f)
-                        setVolume(volumeLevel, volumeLevel)
-                        setOnPreparedListener { player ->
-                            runCatching { player.start() }.onFailure {
-                                _isSpeaking.value = false
-                                if (continuation.isActive) continuation.resume(Unit)
-                            }
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                }
+                try {
+                    mediaPlayer?.setDataSource(tempFile.absolutePath)
+                    val volumeLevel = speechVolume.coerceIn(0f, 1f)
+                    mediaPlayer?.setVolume(volumeLevel, volumeLevel)
+
+                    mediaPlayer?.setOnPreparedListener { player ->
+                        runCatching { player.start() }.onFailure {
+                            // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                            _isSpeaking.value = false
+                            android.util.Log.d("TTSService", "speakWithBaiduTTSSaving 啟動失敗，已設置 _isSpeaking = false")
+                            if (continuation.isActive) continuation.resume(Unit)
                         }
-                        setOnCompletionListener { player ->
-                            val duration = runCatching { player.duration.toLong() }.getOrDefault(0L)
-                            // 複製到持久化位置
-                            runCatching {
-                                val dir = File(context.filesDir, "interviews/$logId")
-                                if (!dir.exists()) dir.mkdirs()
-                                val target = File(dir, "ai_${startedAt}.mp3")
-                                tempFile.copyTo(target, overwrite = true)
-                                // 寫DB - 需要在協程中調用 suspend 函數
-                                kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
-                                    runCatching {
-                                        val db = com.youthcareerguide.core.data.database.AppDatabase.getDatabase(context)
-                                        db.interviewAudioDao().insert(
-                                            com.youthcareerguide.core.data.model.InterviewAudio(
-                                                id = java.util.UUID.randomUUID().toString(),
-                                                logId = logId,
-                                                role = "ai",
-                                                filePath = target.absolutePath,
-                                                startedAt = startedAt,
-                                                durationMs = duration,
-                                                messageId = messageId
-                                            )
+                    }
+
+                    mediaPlayer?.setOnCompletionListener { player ->
+                        val duration = runCatching { player.duration.toLong() }.getOrDefault(0L)
+                        // 複製到持久化位置
+                        runCatching {
+                            val dir = File(context.filesDir, "interviews/$logId")
+                            if (!dir.exists()) dir.mkdirs()
+                            val target = File(dir, "ai_${startedAt}.mp3")
+                            tempFile.copyTo(target, overwrite = true)
+                            // 寫DB
+                            kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
+                                runCatching {
+                                    val db = com.youthcareerguide.core.data.database.AppDatabase.getDatabase(context)
+                                    db.interviewAudioDao().insert(
+                                        com.youthcareerguide.core.data.model.InterviewAudio(
+                                            id = java.util.UUID.randomUUID().toString(),
+                                            logId = logId,
+                                            role = "ai",
+                                            filePath = target.absolutePath,
+                                            startedAt = startedAt,
+                                            durationMs = duration,
+                                            messageId = messageId
                                         )
-                                    }
+                                    )
                                 }
                             }
-                            runCatching { tempFile.delete() }
-                            _isSpeaking.value = false
-                            if (continuation.isActive) continuation.resume(Unit)
                         }
-                        setOnErrorListener { _, _, _ ->
-                            runCatching { tempFile.delete() }
-                            _isSpeaking.value = false
-                            if (continuation.isActive) continuation.resume(Unit)
-                            false
-                        }
-                        prepareAsync()
-                    } catch (e: Exception) {
                         runCatching { tempFile.delete() }
+                        // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
                         _isSpeaking.value = false
+                        android.util.Log.d("TTSService", "speakWithBaiduTTSSaving 播放完成，已設置 _isSpeaking = false")
+                        player.release()
+                        mediaPlayer = null
                         if (continuation.isActive) continuation.resume(Unit)
                     }
-                }
-                continuation.invokeOnCancellation {
+
+                    mediaPlayer?.setOnErrorListener { _, _, _ ->
+                        runCatching { tempFile.delete() }
+                        // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                        _isSpeaking.value = false
+                        android.util.Log.d("TTSService", "speakWithBaiduTTSSaving 播放錯誤，已設置 _isSpeaking = false")
+                        mediaPlayer?.release()
+                        mediaPlayer = null
+                        if (continuation.isActive) continuation.resume(Unit)
+                        false
+                    }
+
+                    mediaPlayer?.prepareAsync()
+
+                } catch (e: Exception) {
+                    runCatching { tempFile.delete() }
+                    // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
                     _isSpeaking.value = false
-                    runCatching { mediaPlayer?.stop() }
-                    runCatching { mediaPlayer?.release() }
+                    android.util.Log.d("TTSService", "speakWithBaiduTTSSaving 設置失敗，已設置 _isSpeaking = false")
+                    mediaPlayer?.release()
                     mediaPlayer = null
+                    if (continuation.isActive) continuation.resume(Unit)
+                }
+
+                continuation.invokeOnCancellation {
+                    // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                    _isSpeaking.value = false
+                    android.util.Log.d("TTSService", "speakWithBaiduTTSSaving 播放取消，已設置 _isSpeaking = false")
+                    runCatching { 
+                        if (mediaPlayer?.isPlaying == true) mediaPlayer?.stop()
+                        mediaPlayer?.release()
+                        mediaPlayer = null
+                    }
                     runCatching { tempFile.delete() }
                 }
             }
@@ -569,23 +600,33 @@ class TTSService private constructor(context: Context) {
                 return@withContext Result.success(Unit)
             }
             
+            _isSpeaking.value = true
             suspendCancellableCoroutine { continuation ->
                 val utteranceId = "tts_${System.currentTimeMillis()}"
                 
                 val listener = object : UtteranceProgressListener() {
                     override fun onStart(utteranceId: String?) {
                         android.util.Log.d("TTSService", "TTS開始播放")
+                        kotlinx.coroutines.CoroutineScope(Dispatchers.Main).launch {
+                            _isSpeaking.value = true
+                        }
                     }
                     
                     override fun onDone(utteranceId: String?) {
                         android.util.Log.d("TTSService", "TTS播放完成")
-                        continuation.resume(Result.success(Unit))
+                        kotlinx.coroutines.CoroutineScope(Dispatchers.Main).launch {
+                            _isSpeaking.value = false
+                        }
+                        if (continuation.isActive) continuation.resume(Result.success(Unit))
                     }
                     
                     override fun onError(utteranceId: String?) {
                         android.util.Log.e("TTSService", "TTS播放錯誤")
+                        kotlinx.coroutines.CoroutineScope(Dispatchers.Main).launch {
+                            _isSpeaking.value = false
+                        }
                         // 即使播放失敗，也返回成功，避免阻塞應用
-                        continuation.resume(Result.success(Unit))
+                        if (continuation.isActive) continuation.resume(Result.success(Unit))
                     }
                 }
                 
@@ -660,7 +701,9 @@ class TTSService private constructor(context: Context) {
             }
             
             // 設置播放狀態為 true
-            _isSpeaking.value = true
+            withContext(Dispatchers.Main) {
+                _isSpeaking.value = true
+            }
             
             // 检查音频数据格式并处理
             val headerBytes = audioData.take(10).joinToString(" ") { "%02X".format(it) }
@@ -673,12 +716,21 @@ class TTSService private constructor(context: Context) {
             // 如果是PCM或其他格式，尝试使用AudioTrack播放
             if (audioFormat == "PCM" || audioFormat == "RAW") {
                 try {
-                    // PCM 播放為同步阻塞，返回即代表播放完成
-                    playPCMAudio(audioData)
-                    _isSpeaking.value = false
+                    playPCMAudio(audioData) {
+                        // 使用 Handler 在主線程更新狀態
+                        Handler(Looper.getMainLooper()).post {
+                            _isSpeaking.value = false
+                            android.util.Log.d("TTSService", "PCM播放完成，已設置 _isSpeaking = false")
+                        }
+                    }
                     return
                 } catch (e: Exception) {
                     android.util.Log.w("TTSService", "PCM播放失败，尝试其他方式: ${e.message}")
+                    // 確保在主線程更新狀態
+                    Handler(Looper.getMainLooper()).post {
+                        _isSpeaking.value = false // 如果播放失败，也要确保状态被重置
+                        android.util.Log.d("TTSService", "PCM播放失敗，已設置 _isSpeaking = false")
+                    }
                 }
             }
             
@@ -690,72 +742,79 @@ class TTSService private constructor(context: Context) {
             
             // 使用MediaPlayer播放音頻並等待完成
             kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
-                mediaPlayer?.release()
                 mediaPlayer = MediaPlayer().apply {
-                    try {
-                        setDataSource(tempFile.absolutePath)
-                        val volumeLevel = speechVolume.coerceIn(0f, 1f)
-                        setVolume(volumeLevel, volumeLevel)
-                        
-                        setOnPreparedListener { player ->
-                            android.util.Log.d("TTSService", "MediaPlayer準備完成，開始播放")
-                            try {
-                                player.start()
-                            } catch (e: Exception) {
-                                android.util.Log.e("TTSService", "MediaPlayer啟動失敗: ${e.message}")
-                                if (continuation.isActive) continuation.resume(Unit)
-                            }
-                        }
-                        
-                        setOnCompletionListener {
-                            android.util.Log.d("TTSService", "音頻播放完成")
-                            _isSpeaking.value = false
-                            try {
-                                tempFile.delete()
-                            } catch (e: Exception) {
-                                android.util.Log.w("TTSService", "刪除臨時文件失敗: ${e.message}")
-                            }
-                            if (continuation.isActive) continuation.resume(Unit)
-                        }
-                        
-                        setOnErrorListener { _, what, extra ->
-                            android.util.Log.e("TTSService", "音頻播放錯誤: what=$what, extra=$extra")
-                            _isSpeaking.value = false
-                            try {
-                                tempFile.delete()
-                            } catch (e: Exception) {
-                                android.util.Log.w("TTSService", "刪除臨時文件失敗: ${e.message}")
-                            }
-                            if (continuation.isActive) continuation.resume(Unit)
-                            false
-                        }
-                        
-                        // 使用異步準備
-                        prepareAsync()
-                        android.util.Log.d("TTSService", "MediaPlayer異步準備已開始")
-                    } catch (e: Exception) {
-                        android.util.Log.e("TTSService", "MediaPlayer設置失敗: ${e.message}")
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                }
+                try {
+                    mediaPlayer?.setDataSource(tempFile.absolutePath)
+                    val volumeLevel = speechVolume.coerceIn(0f, 1f)
+                    mediaPlayer?.setVolume(volumeLevel, volumeLevel)
+
+                    mediaPlayer?.setOnPreparedListener { player ->
+                        android.util.Log.d("TTSService", "MediaPlayer準備完成，開始播放")
                         try {
-                            tempFile.delete()
-                        } catch (deleteException: Exception) {
-                            android.util.Log.w("TTSService", "刪除臨時文件失敗: ${deleteException.message}")
+                            player.start()
+                        } catch (e: Exception) {
+                            android.util.Log.e("TTSService", "MediaPlayer啟動失敗: ${e.message}")
+                            // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                            _isSpeaking.value = false
+                            android.util.Log.d("TTSService", "MediaPlayer啟動失敗，已設置 _isSpeaking = false")
+                            if (continuation.isActive) continuation.resume(Unit)
                         }
+                    }
+
+                    mediaPlayer?.setOnCompletionListener { player ->
+                        android.util.Log.d("TTSService", "音頻播放完成")
+                        // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                        _isSpeaking.value = false
+                        android.util.Log.d("TTSService", "已設置 _isSpeaking = false")
+                        runCatching { tempFile.delete() }
+                        player.release()
+                        mediaPlayer = null
                         if (continuation.isActive) continuation.resume(Unit)
                     }
-                }
-                
-                continuation.invokeOnCancellation {
-                    _isSpeaking.value = false
-                    try {
-                        mediaPlayer?.stop()
-                    } catch (_: Exception) {}
-                    try {
+
+                    mediaPlayer?.setOnErrorListener { _, what, extra ->
+                        android.util.Log.e("TTSService", "音頻播放錯誤: what=$what, extra=$extra")
+                        // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                        _isSpeaking.value = false
+                        android.util.Log.d("TTSService", "播放錯誤時已設置 _isSpeaking = false")
+                        runCatching { tempFile.delete() }
                         mediaPlayer?.release()
-                    } catch (_: Exception) {}
+                        mediaPlayer = null
+                        if (continuation.isActive) continuation.resume(Unit)
+                        false
+                    }
+
+                    mediaPlayer?.prepareAsync()
+                    android.util.Log.d("TTSService", "MediaPlayer異步準備已開始")
+
+                } catch (e: Exception) {
+                    android.util.Log.e("TTSService", "MediaPlayer設置失敗: ${e.message}")
+                    runCatching { tempFile.delete() }
+                    // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                    _isSpeaking.value = false
+                    android.util.Log.d("TTSService", "設置失敗時已設置 _isSpeaking = false")
+                    mediaPlayer?.release()
                     mediaPlayer = null
-                    try {
-                        tempFile.delete()
-                    } catch (_: Exception) {}
+                    if (continuation.isActive) continuation.resume(Unit)
+                }
+
+                continuation.invokeOnCancellation {
+                    // 立即在主線程設置狀態，不使用 CoroutineScope.launch 避免延遲
+                    _isSpeaking.value = false
+                    android.util.Log.d("TTSService", "playAudioDataAwait 播放取消，已設置 _isSpeaking = false")
+                    runCatching { 
+                        if (mediaPlayer?.isPlaying == true) mediaPlayer?.stop()
+                        mediaPlayer?.release()
+                        mediaPlayer = null
+                    }
+                    runCatching { tempFile.delete() }
                 }
             }
             
@@ -788,18 +847,19 @@ class TTSService private constructor(context: Context) {
     /**
      * 播放PCM音频数据
      */
-    private fun playPCMAudio(audioData: ByteArray) {
+    private fun playPCMAudio(audioData: ByteArray, onCompletion: () -> Unit) {
+        var audioTrack: AudioTrack? = null
         try {
             android.util.Log.d("TTSService", "使用AudioTrack播放PCM音频")
-            
+
             val sampleRate = 16000 // 百度TTS默认采样率
             val channelConfig = AudioFormat.CHANNEL_OUT_MONO
             val audioFormat = AudioFormat.ENCODING_PCM_16BIT
-            
+
             val minBufferSize = AudioTrack.getMinBufferSize(sampleRate, channelConfig, audioFormat)
             val bufferSize = maxOf(minBufferSize, audioData.size)
-            
-            val audioTrack = AudioTrack.Builder()
+
+            audioTrack = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -815,24 +875,24 @@ class TTSService private constructor(context: Context) {
                 )
                 .setBufferSizeInBytes(bufferSize)
                 .build()
-            
+
             val volumeLevel = speechVolume.coerceIn(0f, 1f)
             try {
                 audioTrack.setVolume(volumeLevel)
             } catch (_: Throwable) {
                 audioTrack.setStereoVolume(volumeLevel, volumeLevel)
             }
-            
+
             audioTrack.play()
             audioTrack.write(audioData, 0, audioData.size)
             audioTrack.stop()
-            audioTrack.release()
-            
             android.util.Log.d("TTSService", "PCM音频播放完成")
-            
         } catch (e: Exception) {
             android.util.Log.e("TTSService", "PCM音频播放失败: ${e.message}")
             throw e
+        } finally {
+            audioTrack?.release()
+            onCompletion()
         }
     }
     
@@ -855,12 +915,14 @@ class TTSService private constructor(context: Context) {
                 if (player.isPlaying) {
                     player.stop()
                 }
+                player.setOnCompletionListener(null)
+                player.setOnErrorListener(null)
+                player.setOnPreparedListener(null)
                 player.release()
+                mediaPlayer = null
             }
         } catch (e: Exception) {
             android.util.Log.w("TTSService", "停止MediaPlayer失敗: ${e.message}")
-        } finally {
-            mediaPlayer = null
         }
     }
     
@@ -880,11 +942,15 @@ class TTSService private constructor(context: Context) {
         }
         
         try {
-            mediaPlayer?.release()
+            mediaPlayer?.apply {
+                setOnCompletionListener(null)
+                setOnErrorListener(null)
+                setOnPreparedListener(null)
+                release()
+            }
+            mediaPlayer = null
         } catch (e: Exception) {
             android.util.Log.w("TTSService", "MediaPlayer release失敗: ${e.message}")
-        } finally {
-            mediaPlayer = null
         }
     }
 }

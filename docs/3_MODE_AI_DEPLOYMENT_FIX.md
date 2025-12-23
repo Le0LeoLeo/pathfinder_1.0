@@ -163,3 +163,18 @@ adb exec-out screencap -p > screenshots/ai_assistant_fixed.png
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

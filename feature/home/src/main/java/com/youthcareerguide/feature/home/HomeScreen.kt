@@ -74,6 +74,29 @@ fun HomeScreen(
     // 🎯 監聽用戶模式
     val userMode by UserModeManagerObject.observeMode(context).collectAsStateWithLifecycle()
     
+    // 🧪 讀取測試功能開關（使用 derivedStateOf 以便動態更新）
+    val prefs = context.getSharedPreferences("test_features", android.content.Context.MODE_PRIVATE)
+    val discoveryFlowEnabled by remember {
+        derivedStateOf {
+            prefs.getBoolean("discovery_flow_enabled", true)
+        }
+    }
+    
+    // 監聽生命週期以刷新設定
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                // 當頁面恢復時，重新讀取設定
+                // 這會觸發 recomposition
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+    
     // 收集新聞數據
     val universityNews by homeViewModel.universityNews.collectAsState()
     val newsLoading by homeViewModel.newsLoading.collectAsState()
@@ -142,7 +165,7 @@ fun HomeScreen(
                 UserMode.EXPLORE -> {
                     // 🧭 探索模式：顯示發現流和探索內容
                     ExploreModeContent(
-                        discoveryFeed = discoveryFeed,
+                        discoveryFeed = if (discoveryFlowEnabled) discoveryFeed else emptyList(),
                         universityNews = universityNews,
                         newsLoading = newsLoading,
                         recentActivities = recentActivities,

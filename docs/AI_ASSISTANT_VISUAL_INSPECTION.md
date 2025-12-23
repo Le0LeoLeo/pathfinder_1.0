@@ -187,3 +187,18 @@ adb shell am start -n com.youthcareerguide.app/.NewUIMainActivity
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

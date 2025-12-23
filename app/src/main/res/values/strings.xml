@@ -197,6 +197,13 @@
     <string name="interview_stt_file_lost">❌ 錄音檔案已遺失，請重新錄音</string>
     <string name="interview_please_rerecord">🎤 請重新錄音</string>
     <string name="interview_generating_ai_response">🤖 正在生成AI回應...</string>
+    
+    <!-- 表情識別相關 -->
+    <string name="interview_no_emotion_data">暫無表情數據</string>
+    <string name="interview_emotion_summary">表情統計摘要</string>
+    <string name="interview_most_common_emotion">最常見表情：%1$s (%2$d%%)</string>
+    <string name="interview_avg_confidence">平均置信度：%1$d%%</string>
+    <string name="interview_emotion_distribution">表情分布：</string>
     <string name="interview_realtime_suggestion_title">💡 即時建議</string>
     <string name="interview_realtime_suggestion_loading">即時建議生成中...</string>
     <string name="interview_no_realtime_suggestion">暫無即時建議</string>

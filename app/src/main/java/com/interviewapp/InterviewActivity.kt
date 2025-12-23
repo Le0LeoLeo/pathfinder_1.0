@@ -1,6 +1,14 @@
 package com.interviewapp
 
 import android.Manifest
+import android.graphics.Bitmap
+import android.graphics.Matrix
+import androidx.camera.core.ImageProxy
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.Preview
+import androidx.camera.core.CameraSelector
+import androidx.camera.lifecycle.ProcessCameraProvider
+import com.interviewapp.emotion.EmotionDetector
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.MediaRecorder
@@ -60,6 +68,14 @@ class InterviewActivity : BaseActivity() {
     private lateinit var binding: ActivityInterviewBinding
     private lateinit var baiduAIService: BaiduAIService
     private lateinit var ttsService: TTSService
+    private lateinit var emotionDetector: EmotionDetector
+    
+    // 表情識別相關
+    private var currentEmotion: EmotionDetector.EmotionResult? = null
+    private val emotionHistory = mutableListOf<EmotionDetector.EmotionResult>()
+    private var lastEmotionUpdateTime = 0L
+    private val EMOTION_UPDATE_INTERVAL = 1000L // 每秒更新一次
+    
     private var interviewMode: InterviewMode = InterviewMode.TEST
     private var testDifficulty: TestDifficulty = TestDifficulty.MEDIUM
     private var interviewLanguage: InterviewLanguage = InterviewLanguage.MANDARIN
@@ -508,6 +524,19 @@ class InterviewActivity : BaseActivity() {
         
         ttsService = TTSService.getInstance(this)
         ttsService.setLanguageMode(_languageMode.value) // 設定 TTS 語言模式
+        
+        // 初始化表情識別器
+        emotionDetector = EmotionDetector(this)
+        lifecycleScope.launch(Dispatchers.IO) {
+            val initialized = emotionDetector.initialize()
+            withContext(Dispatchers.Main) {
+                if (initialized) {
+                    android.util.Log.d(TAG, "表情識別器初始化成功")
+                } else {
+                    android.util.Log.w(TAG, "表情識別器初始化失敗")
+                }
+            }
+        }
 
         // 設置API密鑰
         setupApiKeys()
@@ -573,8 +602,9 @@ class InterviewActivity : BaseActivity() {
         }
         
         // 監聽 TTS 播放狀態，播放時禁用錄音按鈕
-        lifecycleScope.launch {
+        lifecycleScope.launch(Dispatchers.Main) {
             ttsService.isSpeaking.collect { isSpeaking ->
+                android.util.Log.d("InterviewActivity", "收到 TTS 狀態變化: isSpeaking=$isSpeaking")
                 updateRecordButtonForTTS(isSpeaking)
             }
         }
@@ -587,11 +617,13 @@ class InterviewActivity : BaseActivity() {
         when (state) {
             RecordingState.IDLE -> {
                 // 如果 TTS 正在播放，保持按鈕禁用狀態
+                android.util.Log.d("InterviewActivity", "updateUIForState IDLE: isTTSSpeaking=$isTTSSpeaking")
                 if (isTTSSpeaking) {
                     binding.btnStartStop.apply {
                         isEnabled = false
                         alpha = 0.5f
                     }
+                    android.util.Log.d("InterviewActivity", "IDLE狀態：TTS播放中，按鈕已禁用")
                     binding.statusText.text = localizedRes(R.string.interview_status_tts_speaking, "🔊 Interviewer speaking...")
                 } else {
                     binding.btnStartStop.apply {
@@ -599,6 +631,8 @@ class InterviewActivity : BaseActivity() {
                         alpha = 1.0f
                         setImageResource(R.drawable.ic_mic)
                     }
+                    val buttonEnabled = binding.btnStartStop.isEnabled
+                    android.util.Log.d("InterviewActivity", "IDLE狀態：TTS未播放，按鈕已啟用，isEnabled=$buttonEnabled")
                     binding.statusText.text = localizedRes(R.string.interview_status_idle, "Ready, tap to start recording")
                 }
                 binding.reviewButtonsGroup.visibility = View.GONE
@@ -715,6 +749,7 @@ class InterviewActivity : BaseActivity() {
      * TTS 播放時禁用錄音按鈕，避免用戶在 AI 說話時開始錄音
      */
     private fun updateRecordButtonForTTS(isSpeaking: Boolean) {
+        android.util.Log.d("InterviewActivity", "updateRecordButtonForTTS: isSpeaking=$isSpeaking, currentState=${_recordingState.value}, isTTSSpeaking=$isTTSSpeaking")
         isTTSSpeaking = isSpeaking
         
         if (isSpeaking) {
@@ -723,24 +758,24 @@ class InterviewActivity : BaseActivity() {
                 isEnabled = false
                 alpha = 0.5f
             }
+            android.util.Log.d("InterviewActivity", "TTS播放中，已禁用錄音按鈕")
             binding.statusText.text = localizedRes(
                 R.string.interview_status_tts_speaking,
                 "🔊 The interviewer is speaking, please wait..."
             )
         } else {
             // TTS 播放完成，恢復按鈕狀態（根據當前錄音狀態）
+            android.util.Log.d("InterviewActivity", "TTS播放完成，當前錄音狀態: ${_recordingState.value}, isTTSSpeaking=$isTTSSpeaking")
+            // 確保按鈕狀態與當前錄音狀態一致
+            updateUIForState(_recordingState.value)
+            // 如果狀態是 IDLE，顯示問題完成提示
             if (_recordingState.value == RecordingState.IDLE) {
-                binding.btnStartStop.apply {
-                    isEnabled = true
-                    alpha = 1.0f
-                    setImageResource(R.drawable.ic_mic)
-                }
                 binding.statusText.text = localizedRes(
                     R.string.interview_status_question_finished,
                     "✅ Question finished, please start your answer..."
                 )
+                android.util.Log.d("InterviewActivity", "TTS完成，錄音按鈕應已啟用，isEnabled=${binding.btnStartStop.isEnabled}")
             }
-            // 其他狀態由 updateUIForState 處理
         }
     }
     
@@ -748,6 +783,9 @@ class InterviewActivity : BaseActivity() {
      * 設置UI
      */
     private fun setupUI() {
+        // 啟動相機用於表情識別
+        startCamera()
+        
         binding.apply {
             // ========== 🎯 APEX 統一 Header 設置 ==========
             commonHeader.apply {
@@ -2179,6 +2217,14 @@ class InterviewActivity : BaseActivity() {
                             // 等最後一段播放完
                             lastSpeakJob?.join()
 
+                            // 等待所有TTS播放完成（包括建議的播放）
+                            // 使用輪詢方式等待，最多等待30秒
+                            var waitCount = 0
+                            while (ttsService.isSpeaking.value && waitCount < 300) {
+                                kotlinx.coroutines.delay(100)
+                                waitCount++
+                            }
+
                             // 記錄並結束本輪（用預先分配的訊息ID）
                             addAssistantMessageWithId(aiMessageId, finalAll.trim())
                             currentQuestion = currentQuestion?.copy(
@@ -2192,6 +2238,9 @@ class InterviewActivity : BaseActivity() {
                                 ),
                                 emotion = emotion
                             )
+
+                            // 所有TTS播放完成後，將狀態轉換回 IDLE，啟用錄音按鈕
+                            _recordingState.value = RecordingState.IDLE
 
                             binding.statusText.text = if (autoProceedToNextQuestionAfterResponse) {
                                 proceedToNextPart()
@@ -2485,6 +2534,239 @@ class InterviewActivity : BaseActivity() {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * 初始化並啟動相機預覽
+     */
+    private fun startCamera() {
+        // 檢查設定中的開關
+        val prefs = getSharedPreferences("test_features", MODE_PRIVATE)
+        val cameraEnabled = prefs.getBoolean("interview_camera_enabled", true)
+        val emotionEnabled = prefs.getBoolean("emotion_recognition_enabled", true)
+        
+        if (!cameraEnabled) {
+            android.util.Log.d(TAG, "面試鏡頭已在設定中關閉")
+            binding.cameraPreviewView.visibility = View.GONE
+            binding.emotionResultCard.visibility = View.GONE
+            return
+        }
+        
+        // 檢查相機權限
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            != PackageManager.PERMISSION_GRANTED) {
+            android.util.Log.w(TAG, "相機權限未授予")
+            return
+        }
+        
+        try {
+            val cameraProviderFuture = androidx.camera.lifecycle.ProcessCameraProvider.getInstance(this)
+            
+            cameraProviderFuture.addListener({
+                try {
+                    val cameraProvider = cameraProviderFuture.get()
+                    
+                    // 設置預覽
+                    val preview = androidx.camera.core.Preview.Builder()
+                        .build()
+                        .also {
+                            it.setSurfaceProvider(binding.cameraPreviewView.surfaceProvider)
+                        }
+                    
+                    // 設置圖像分析（用於表情識別）
+                    val imageAnalysis = androidx.camera.core.ImageAnalysis.Builder()
+                        .setBackpressureStrategy(androidx.camera.core.ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build()
+                        .also {
+                            it.setAnalyzer(java.util.concurrent.Executors.newSingleThreadExecutor()) { imageProxy ->
+                                processImageForEmotion(imageProxy)
+                            }
+                        }
+                    
+                    // 選擇前置相機
+                    val cameraSelector = androidx.camera.core.CameraSelector.DEFAULT_FRONT_CAMERA
+                    
+                    // 解綁所有用例
+                    cameraProvider.unbindAll()
+                    
+                    // 綁定用例到生命週期
+                    cameraProvider.bindToLifecycle(
+                        this,
+                        cameraSelector,
+                        preview,
+                        imageAnalysis
+                    )
+                    
+                    android.util.Log.d(TAG, "相機啟動成功")
+                    
+                } catch (e: Exception) {
+                    android.util.Log.e(TAG, "相機啟動失敗: ${e.message}", e)
+                }
+            }, ContextCompat.getMainExecutor(this))
+            
+        } catch (e: Exception) {
+            android.util.Log.e(TAG, "初始化相機失敗: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * 處理圖像進行表情識別
+     */
+    private fun processImageForEmotion(imageProxy: ImageProxy) {
+        try {
+            // 檢查表情識別開關
+            val prefs = getSharedPreferences("test_features", MODE_PRIVATE)
+            val emotionEnabled = prefs.getBoolean("emotion_recognition_enabled", true)
+            
+            if (!emotionEnabled) {
+                imageProxy.close()
+                // 隱藏表情卡片
+                runOnUiThread {
+                    binding.emotionResultCard.visibility = View.GONE
+                }
+                return
+            }
+            
+            // 限制更新頻率
+            val currentTime = System.currentTimeMillis()
+            if (currentTime - lastEmotionUpdateTime < EMOTION_UPDATE_INTERVAL) {
+                imageProxy.close()
+                return
+            }
+            
+            // 將 ImageProxy 轉換為 Bitmap
+            val bitmap = imageProxyToBitmap(imageProxy)
+            
+            if (bitmap != null) {
+                // 執行表情識別
+                emotionDetector.detectEmotion(bitmap) { result ->
+                    if (result != null) {
+                        lastEmotionUpdateTime = currentTime
+                        currentEmotion = result
+                        emotionHistory.add(result)
+                        
+                        // 限制歷史記錄大小
+                        if (emotionHistory.size > 100) {
+                            emotionHistory.removeAt(0)
+                        }
+                        
+                        // 更新 UI
+                        runOnUiThread {
+                            updateEmotionUI(result)
+                        }
+                        
+                        // 保存到數據庫
+                        saveEmotionToDb(result)
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            android.util.Log.e(TAG, "表情識別處理失敗: ${e.message}")
+        } finally {
+            imageProxy.close()
+        }
+    }
+    
+    /**
+     * 更新表情識別 UI
+     */
+    private fun updateEmotionUI(result: EmotionDetector.EmotionResult) {
+        EmotionUIHelper.updateEmotionUI(this, binding, result, isEnglishInterview())
+    }
+    
+    /**
+     * 保存表情數據到數據庫
+     */
+    private fun saveEmotionToDb(result: EmotionDetector.EmotionResult) {
+        val logId = sessionLogId ?: return
+        
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val db = AppDatabase.getDatabase(this@InterviewActivity)
+                db.interviewEmotionDao().insert(
+                    com.youthcareerguide.core.data.model.InterviewEmotion(
+                        id = java.util.UUID.randomUUID().toString(),
+                        logId = logId,
+                        emotion = result.emotion,
+                        emotionEn = result.emotionEn,
+                        confidence = result.confidence,
+                        timestamp = System.currentTimeMillis()
+                    )
+                )
+            } catch (e: Exception) {
+                android.util.Log.e(TAG, "保存表情數據失敗: ${e.message}")
+            }
+        }
+    }
+
+    /**
+     * 將 ImageProxy 轉換為 Bitmap（修復版本）
+     */
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
+    private fun imageProxyToBitmap(imageProxy: ImageProxy): Bitmap? {
+        return try {
+            val image = imageProxy.image
+            if (image == null) {
+                android.util.Log.e(TAG, "ImageProxy.image 為 null")
+                return null
+            }
+            
+            // 使用 YUV_420_888 格式轉換
+            if (imageProxy.format == android.graphics.ImageFormat.YUV_420_888) {
+                val yBuffer = image.planes[0].buffer
+                val uBuffer = image.planes[1].buffer
+                val vBuffer = image.planes[2].buffer
+                
+                val ySize = yBuffer.remaining()
+                val uSize = uBuffer.remaining()
+                val vSize = vBuffer.remaining()
+                
+                val nv21 = ByteArray(ySize + uSize + vSize)
+                
+                yBuffer.get(nv21, 0, ySize)
+                vBuffer.get(nv21, ySize, vSize)
+                uBuffer.get(nv21, ySize + vSize, uSize)
+                
+                val yuvImage = android.graphics.YuvImage(
+                    nv21,
+                    android.graphics.ImageFormat.NV21,
+                    imageProxy.width,
+                    imageProxy.height,
+                    null
+                )
+                
+                val out = java.io.ByteArrayOutputStream()
+                yuvImage.compressToJpeg(
+                    android.graphics.Rect(0, 0, imageProxy.width, imageProxy.height),
+                    100,
+                    out
+                )
+                
+                val imageBytes = out.toByteArray()
+                val bitmap = android.graphics.BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                
+                // 旋轉圖像以匹配顯示方向
+                val matrix = Matrix()
+                matrix.postRotate(imageProxy.imageInfo.rotationDegrees.toFloat())
+                
+                return Bitmap.createBitmap(
+                    bitmap,
+                    0,
+                    0,
+                    bitmap.width,
+                    bitmap.height,
+                    matrix,
+                    true
+                )
+            }
+            
+            android.util.Log.e(TAG, "不支持的圖像格式: ${imageProxy.format}")
+            null
+            
+        } catch (e: Exception) {
+            android.util.Log.e(TAG, "ImageProxy 轉換失敗: ${e.message}", e)
+            null
         }
     }
 

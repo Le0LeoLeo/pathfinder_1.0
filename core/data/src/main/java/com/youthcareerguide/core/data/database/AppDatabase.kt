@@ -12,6 +12,7 @@ import com.youthcareerguide.core.data.model.InterviewLog
 import com.youthcareerguide.core.data.model.InterviewMessage
 import com.youthcareerguide.core.data.model.InterviewSuggestion
 import com.youthcareerguide.core.data.model.InterviewAudio
+import com.youthcareerguide.core.data.model.InterviewEmotion
 // import com.youthcareerguide.core.data.model.University  // 已遷移至 Firebase
 // import com.youthcareerguide.core.data.model.UniversityFavorite  // 已遷移至 Firebase
 // import com.youthcareerguide.core.data.model.UniversityNews  // 已遷移至 Firebase
@@ -25,6 +26,7 @@ import com.youthcareerguide.core.data.model.TargetEntity
 import com.youthcareerguide.core.data.model.MilestoneEntity
 import com.youthcareerguide.core.data.database.dao.UserDao
 import com.youthcareerguide.core.data.database.dao.InterviewDao
+import com.youthcareerguide.core.data.dao.InterviewEmotionDao
 // import com.youthcareerguide.core.data.database.dao.UniversityDao  // 已遷移至 Firebase
 // import com.youthcareerguide.core.data.database.dao.UniversityFavoriteDao  // 已遷移至 Firebase
 // import com.youthcareerguide.core.data.database.dao.UniversityNewsDao  // 已遷移至 Firebase
@@ -44,6 +46,10 @@ import com.youthcareerguide.core.data.database.converter.MilestoneConverters
 /**
  * 應用程式資料庫
  * 使用 Room 進行本地資料存儲
+ * 
+ * ⚠️ 版本 18 更新：
+ * - 修復 Room 數據完整性錯誤（schema 變化）
+ * - 解決 hash mismatch 問題（Expected: 0a1b5619e44cfc4b558012a95b8d8d82, Found: c11d3ee40637a9e14d84d8f6134e4fd6）
  * 
  * ⚠️ 版本 17 更新：
  * - 修復 Room 數據完整性錯誤（schema 變化）
@@ -70,6 +76,7 @@ import com.youthcareerguide.core.data.database.converter.MilestoneConverters
         InterviewMessage::class,
         InterviewSuggestion::class,
         InterviewAudio::class,
+        InterviewEmotion::class,
         // ❌ University::class,  // 已遷移至 Firebase
         // ❌ UniversityFavorite::class,  // 已遷移至 Firebase
         // ❌ UniversityNews::class,  // 已遷移至 Firebase
@@ -83,7 +90,7 @@ import com.youthcareerguide.core.data.database.converter.MilestoneConverters
         TargetEntity::class,
         MilestoneEntity::class
     ],
-    version = 17,  // 🔥 修復 Room 數據完整性錯誤：升級版本號 16 → 17
+    version = 18,  // 🔥 修復 Room 數據完整性錯誤：升級版本號 17 → 18
     exportSchema = false
 )
 @TypeConverters(
@@ -101,6 +108,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun interviewMessageDao(): com.youthcareerguide.core.data.database.dao.InterviewMessageDao
     abstract fun interviewSuggestionDao(): com.youthcareerguide.core.data.database.dao.InterviewSuggestionDao
     abstract fun interviewAudioDao(): com.youthcareerguide.core.data.database.dao.InterviewAudioDao
+    abstract fun interviewEmotionDao(): InterviewEmotionDao
     // ❌ abstract fun universityDao(): UniversityDao  // 已遷移至 Firebase
     // ❌ abstract fun universityFavoriteDao(): UniversityFavoriteDao  // 已遷移至 Firebase
     // ❌ abstract fun universityNewsDao(): UniversityNewsDao  // 已遷移至 Firebase

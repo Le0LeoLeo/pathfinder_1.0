@@ -163,7 +163,7 @@
                             android:layout_height="160dp"
                             android:indeterminate="false"
                             android:max="100"
-                            android:progress="85"
+                            android:progress="0"
                             android:progressDrawable="@drawable/progress_ring_score"
                             android:rotation="-90" />
 
@@ -179,7 +179,7 @@
                                 android:id="@+id/tvScore"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="85"
+                                android:text="--"
                                 android:textColor="@color/apex_primary"
                                 android:textSize="48sp"
                                 android:textStyle="bold"
@@ -206,8 +206,8 @@
                         android:paddingHorizontal="20dp"
                         android:paddingVertical="8dp"
                         android:background="@drawable/bg_apex_score_label"
-                        android:text="優秀表現"
-                        android:textColor="@color/apex_success"
+                        android:text="評估中"
+                        android:textColor="@color/apex_text_secondary"
                         android:textSize="14sp"
                         android:fontFamily="@font/inter_medium" />
 
@@ -312,13 +312,14 @@
             </com.google.android.material.card.MaterialCardView>
 
             <!-- ═══════════════════════════════════════════════════════
-                 分項評分
+                 分項評分 (暫時隱藏 - 未實現)
                  ═══════════════════════════════════════════════════════ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/detailScoresCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:visibility="gone"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
